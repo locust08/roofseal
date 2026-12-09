@@ -34,7 +34,7 @@ export function EnquiryPage({ kind, site, page }: { kind: "contact" | "quote"; s
   const label = isQuote ? "quotation request" : "enquiry";
   return <main>
     <Breadcrumbs items={[{ label: title }]} />
-    {!isQuote && <Banner title={content.banner_title} node="28352:1837" edit={edit.banner_title} />}
+    {!isQuote && <Banner title={content.banner_title} node="28352:1837" imageSrc="/sites/roofseal/banners/dekstop-banner-contact-us.webp" edit={edit.banner_title} />}
     <section className={`${styles.intro} wide`}>
       <Plain value={isQuote ? content.quote_eyebrow : content.contact_eyebrow} edit={isQuote ? edit.quote_eyebrow : edit.contact_eyebrow} className={styles.eyebrow} />
       <Heading as={isQuote ? "h1" : "h2"} value={isQuote ? content.quote_heading : content.contact_heading} edit={isQuote ? edit.quote_heading : edit.contact_heading} />

@@ -16,7 +16,7 @@ Every fixed page, old address, unknown address, product, category, resource and 
 
 ## Root tests (the 12 HTTP test files in `tests/`, run against the new site)
 
-28 tests failed on the first run. None was dropped. `retired` = checks Payload or Next internals; the behaviour is covered by the test named.
+26 tests failed on the first run (the planning run's count of 28 counted two test files that failed as a whole). None was dropped. `retired` = checks Payload or Next internals; the behaviour is covered by the test named.
 
 | File | Test | Result | Covered by |
 | --- | --- | --- | --- |
@@ -26,21 +26,32 @@ Every fixed page, old address, unknown address, product, category, resource and 
 | bugherd-47-57 | old materials URLs redirect with 308 | acceptable | 301 is also permanent; `parity.test.mjs` |
 | bugherd-47-57 | Insulation uses the four category photos | retired | `ported-images.test.mjs` (/categories/insulation, same bytes) |
 | bugherd-58-64 | blog category redirects with 308 | acceptable | As above |
-| bugherd-58-64 | main and child pages use their banners | retired | `ported-images.test.mjs` |
+| bugherd-58-64 | main and child pages use their banners | retired | `ported-images.test.mjs`: every category and subcategory page, the division pages, Contact, Home. This found a real defect (Contact showed the wrong 17 MB banner), fixed |
 | bugherd-58-64 | Gutter cards use four photographs | retired | `ported-images.test.mjs` |
 | catalog-feedback | reapproved skylights published | ported | `ported-behaviour.test.mjs` |
-| cms (7) | catalogue API; anonymous create; admin layout; drafts private; editor roles | retired | Payload API and admin. Roles: `studio-enquiries.test.mjs`; drafts: `routes.test.mjs` |
-| cms | Deck762 page links a real catalogue file | ported | `ported-behaviour.test.mjs` (PDF) |
-| cms | resource downloads are local files | ported | `ported-behaviour.test.mjs` (PDF) |
+| cms | catalogue API serves published products | retired | Payload REST API. Product pages: `parity.test.mjs`, `migration.test.mjs` |
+| cms | anonymous visitors cannot create records | retired | Payload REST API. EmDash admin is closed to visitors: `studio-enquiries.test.mjs`, `app.test.mjs` |
+| cms | admin has its own layout | retired | Payload admin |
+| cms | Deck762 page uses a real catalogue download | ported | `ported-behaviour.test.mjs` (same PDF bytes as live, every catalogue) |
+| cms | drafts private until published | retired | Payload versions. `routes.test.mjs`, `parity.test.mjs` |
+| cms | editors cannot create administrators | retired | Payload roles. EmDash roles: `studio-enquiries.test.mjs` (editor refused) |
+| cms | resource downloads are local files, materials table | ported | `ported-behaviour.test.mjs` (PDF bytes); materials text equals live in `materials.test.mjs` |
 | division-pages | Why Roofseal shows nine benefits | ported | `ported-behaviour.test.mjs` (text equals live) |
 | fastener-content | five fastener pages with tables | ported | `ported-behaviour.test.mjs` |
 | careers-http | placeholders expandable, applications closed | ported | `ported-behaviour.test.mjs` |
-| careers-http | public career API exposes no drafts | retired | Payload API. Draft careers: `parity.test.mjs` |
-| drive-updates (6) | removed products absent; drafts flagged; Sealframe PDF; review notes unchanged; draft preview; skylights | ported / retired | Removed and draft products: `parity.test.mjs`. Notes: `ported-behaviour.test.mjs`. PDF: same. Preview: `editing.test.mjs`. API-only parts retired |
+| careers-http | public career API exposes no drafts | retired | Payload REST API. The source has no draft career, so there is nothing further to test |
+| drive-updates | removed products unpublished and absent | retired | Payload API part. Routes: `parity.test.mjs` (every product slug, same status as live) |
+| drive-updates | missing Drive products stay private drafts | retired | Payload API part. Draft slugs 404: `parity.test.mjs`; notes: `ported-behaviour.test.mjs` |
+| drive-updates | Sealframe product and resource use the Drive PDF | ported | `ported-behaviour.test.mjs` (same PDF bytes as live) |
+| drive-updates | technical claims unchanged with review notes | ported | `ported-behaviour.test.mjs` (notes equal) |
+| drive-updates | draft preview handles pending imagery | retired | Payload preview. EmDash preview: `editing.test.mjs` |
+| drive-updates | only the two reapproved skylights restored | ported | `ported-behaviour.test.mjs` |
 
 ## Defect found and fixed
 
-Catalogue and blog list cards loaded the full-size picture (about 2.3 MB on `/catalogues`, live 1.4 MB) because the live site stored resized copies. They now ask for a 640 px WebP through the image service (`astro/src/lib/thumb.ts`), checked by `thumbnails.test.mjs`. Every other compared page serves the same picture bytes as live (`ported-images.test.mjs`).
+Catalogue and blog list cards loaded the full-size picture (about 2.3 MB on `/catalogues`, live 1.4 MB) because the live site stored resized copies. They now ask for a 640 px WebP through the image service (`astro/src/lib/thumb.ts`), checked by `thumbnails.test.mjs`. Every other compared page (about 40, including all category pages, Contact and Home) serves the same picture bytes as live (`ported-images.test.mjs`). Cards show live's 640 px width at the original aspect ratio; live cropped them to 640x480 or 310x310. Boxes match (layout sweep), the crop is done by `object-fit` in both.
+
+Catalogue and blog cards depend on `/_image` working in production. It works in the built Worker run locally (`wrangler dev`, IMAGES binding) and is a smoke check in the runbook before any import.
 
 ## Layout (375, 768 and 1920 px; headless Chromium, new site against live)
 

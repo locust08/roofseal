@@ -12,6 +12,8 @@ The proxy is hosted through Sites, matching Intergo Furniture's custom-domain se
 
 `worker.ts` is the typed proxy source. Run `node scripts/cloudflare/prepare-domain-proxy.mjs` to update the Sites checkout's `worker/index.js`, then use the Sites skill's source workflow to build, push, package, save and deploy the new version. If the ignored checkout is missing, open the existing Site source with a fresh Sites source credential; do not register another Site.
 
+`UPSTREAM_ORIGIN` (optional variable) replaces the Worker the proxy forwards to. It must be a bare https origin, with no path and no trailing slash; any other value makes the proxy answer 503. Unset, it forwards to `https://roofseal.easondev.workers.dev`. The new Astro site is switched on by setting it; removing it switches back.
+
 `ROOFSEAL_PROXY_SECRET` must match in the Sites runtime and original Worker's secrets. Never commit its value. The proxy authenticates the visitor address with a short-lived HMAC bound to the request method and path. The enquiry backend ignores forged, stale or missing signatures and falls back to its configured Cloudflare address header. Only explicitly configured website origins can submit enquiries.
 
 DNS in the `locus-t.com` zone:

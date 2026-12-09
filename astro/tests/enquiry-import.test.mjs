@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {execFileSync} from 'node:child_process';
+import {execFileSync, spawnSync} from 'node:child_process';
 import {mkdtempSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -55,7 +55,7 @@ test('importing twice stores each enquiry once, with notes, delivery state, time
     sqlLocal(ENQUIRY_TABLE_SQL[0]);
     sqlLocal("DELETE FROM rf_enquiries WHERE reference LIKE 'IMPORT-TEST-%'");
     const first = run();
-    assert.deepEqual(first, {enquiries: 4, byStatus: {new: 2, closed: 1, 'in-progress': 1}, byKind: {contact: 2, quote: 2}});
+    assert.deepEqual(first, {enquiries: 4, byStatus: {new: 2, closed: 1, 'in-progress': 1}, byKind: {contact: 2, quote: 2}, stored: 4, missing: 0});
     run();
     const rows = sqlLocal("SELECT * FROM rf_enquiries WHERE reference LIKE 'IMPORT-TEST-%' ORDER BY reference");
     assert.equal(rows.length, 4);
@@ -102,4 +102,14 @@ test('the export reads enquiries and their products from a database file, read-o
   const saved = JSON.parse(readFileSync(out, 'utf8'));
   assert.equal(saved.enquiries[0].reference, 'R1');
   assert.equal(saved.products[0].slug, 'sheet');
+});
+
+test('the import fails loudly when a row did not reach the database', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'enq-'));
+  const file = join(dir, 'export.json');
+  // A row without a reference is refused by the table; INSERT OR IGNORE hides that, so the check afterwards must catch it.
+  writeFileSync(file, JSON.stringify({enquiries: [row(9, {reference: null})], products: []}));
+  const result = spawnSync('node', ['scripts/import-enquiries.mjs', '--local', '--file', file], {cwd: new URL('..', import.meta.url), encoding: 'utf8'});
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /not stored/i);
 });

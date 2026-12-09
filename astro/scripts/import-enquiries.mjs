@@ -6,7 +6,7 @@ import {execFileSync} from 'node:child_process';
 import {readFile, writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {enquiryImportSql, summarise} from './lib/enquiry-sql.mjs';
+import {enquiryImportSql, sqlLiteral, summarise} from './lib/enquiry-sql.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const site = fileURLToPath(new URL('..', import.meta.url));
@@ -20,4 +20,22 @@ const data = JSON.parse(await readFile(file, 'utf8'));
 const sqlFile = resolve(root, '.data/enquiries-import.sql');
 await writeFile(sqlFile, enquiryImportSql(data));
 if (!args.includes('--dry-run')) execFileSync('node_modules/.bin/wrangler', ['d1', 'execute', 'DB', `--${target}`, '--file', sqlFile], {cwd: site, stdio: ['ignore', 'ignore', 'inherit']});
-console.log(JSON.stringify(summarise(data)));
+const summary = summarise(data);
+if (args.includes('--dry-run')) {
+  console.log(JSON.stringify(summary));
+} else {
+  // INSERT OR IGNORE keeps the first copy and also hides a row the table refused, so ask the database what it holds.
+  const present = new Set();
+  const references = data.enquiries.map((row) => row.reference);
+  for (let start = 0; start < references.length; start += 40) {
+    const list = references.slice(start, start + 40).map(sqlLiteral).join(', ');
+    const out = execFileSync('node_modules/.bin/wrangler', ['d1', 'execute', 'DB', `--${target}`, '--json', '--command', `SELECT reference FROM rf_enquiries WHERE reference IN (${list})`], {cwd: site, encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'inherit']});
+    for (const found of JSON.parse(out).at(-1).results) present.add(found.reference);
+  }
+  const missing = references.filter((reference) => !present.has(reference));
+  console.log(JSON.stringify({...summary, stored: present.size, missing: missing.length}));
+  if (missing.length) {
+    console.error(`${missing.length} of ${references.length} enquiries were not stored.`);
+    process.exit(1);
+  }
+}

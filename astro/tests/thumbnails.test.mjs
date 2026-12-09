@@ -13,7 +13,12 @@ const weight = async (origin) => {
   const body = await (await fetch(origin + '/catalogues')).text();
   const srcs = [...new Set([...body.matchAll(/<img\b[^>]*?\ssrc="([^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, '&')).filter((s) => !/^data:|@vite|_next\/static/.test(s)))];
   let bytes = 0;
-  for (const src of srcs) bytes += (await (await fetch(new URL(src, origin))).arrayBuffer()).byteLength;
+  for (const src of srcs) {
+    const r = await fetch(new URL(src, origin));
+    assert.equal(r.status, 200, src);
+    assert.match(r.headers.get('content-type') ?? '', /^image\//, src);
+    bytes += (await r.arrayBuffer()).byteLength;
+  }
   return bytes;
 };
 
@@ -28,4 +33,10 @@ test('the catalogue grid rule outranks the product grid rule that loads after it
   const rules = css.match(/\.catalogueGrid[^{]*\{[^}]*(display: grid|grid-template-columns)/g) ?? [];
   assert.ok(rules.length >= 5, 'five grid rules');
   for (const rule of rules) assert.match(rule, /\.catalogueGrid\.catalogueGrid/);
+});
+
+test('the deploy script refuses to run without the public address', async () => {
+  const {readFile} = await import('node:fs/promises');
+  const scripts = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8')).scripts;
+  assert.match(scripts.deploy, /\$\{EMDASH_SITE_URL:\?/);
 });

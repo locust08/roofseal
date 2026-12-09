@@ -1,5 +1,6 @@
 // Behaviour the root HTTP tests protected, written against the new site.
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import {adminCookie, base, html, listAll, live, mainText} from './helpers.mjs';
@@ -39,16 +40,21 @@ test('the careers page shows each placeholder position as a closed, expandable e
   assert.match(page, /name="robots" content="[^"]*noindex/);
 });
 
-test('every catalogue page links its PDF and the PDF downloads', async () => {
+test('every published catalogue downloads the same PDF as on the live site', async () => {
   const catalogues = content.resources.filter((r) => r.type === 'catalogue' && r._status === 'published' && r.file_id);
   assert.ok(catalogues.length > 5);
-  for (const row of catalogues.slice(0, 5)) {
-    const r = await fetch(`${base}/resources/${row.slug}`, {redirect: 'follow'});
-    assert.equal(r.status, 200, row.slug);
-    assert.match(r.headers.get('content-type') ?? '', /application\/pdf/, row.slug);
-    assert.equal(Buffer.from(await r.arrayBuffer()).subarray(0, 5).toString(), '%PDF-', row.slug);
+  const sha = async (origin, slug) => {
+    const r = await fetch(`${origin}/resources/${slug}`, {redirect: 'follow'});
+    const bytes = Buffer.from(await r.arrayBuffer());
+    return r.status === 200 && bytes.subarray(0, 5).toString() === '%PDF-' ? createHash('sha256').update(bytes).digest('hex') : `HTTP ${r.status}`;
+  };
+  const wrong = [];
+  for (const row of catalogues) {
+    const [ours, theirs] = [await sha(base, row.slug), await sha(live, row.slug)];
+    if (ours !== theirs || !/^[0-9a-f]{64}$/.test(ours)) wrong.push(`${row.slug}: ours ${ours.slice(0, 12)} live ${theirs.slice(0, 12)}`);
   }
-});
+  assert.deepEqual(wrong, []);
+}, {timeout: 600_000});
 
 test('Why Roofseal shows the same nine benefits as the live site', async () => {
   const [ours, theirs] = await Promise.all([html('/why-roofseal'), fetch(live + '/why-roofseal').then((r) => r.text())]);

@@ -13,7 +13,7 @@
     "build": "astro build",
     "typecheck": "astro check",
     "check:bundle": "node scripts/check-bundle.mjs",
-    "deploy": "astro build && node scripts/check-bundle.mjs && wrangler deploy --config dist/server/wrangler.json --var EMDASH_SITE_URL:$EMDASH_SITE_URL",
+    "deploy": "astro build && node scripts/check-bundle.mjs && wrangler deploy --config dist/server/wrangler.json --var EMDASH_SITE_URL:${EMDASH_SITE_URL:?set EMDASH_SITE_URL to the public address}",
     "test": "node --test --test-force-exit --test-concurrency=1 tests/*.test.mjs",
     "postinstall": "node scripts/patch-emdash.mjs"
   },

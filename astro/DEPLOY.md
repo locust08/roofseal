@@ -30,22 +30,24 @@ The account must be on Workers Paid: the upload is about 5.4 MiB gzip and the fr
 
 ## Order
 
+The passkey is tied to the address in `EMDASH_SITE_URL`, so the first deploy uses the Worker's own `workers.dev` address and the public address is set only at the switch.
+
 1. `npm run build && npm run check:bundle` in `astro/`. Size under the limit.
-2. Create the D1 database, R2 bucket and KV namespace; put the ids in `wrangler.jsonc`.
-3. `EMDASH_SITE_URL=https://roofseal.sites.locus-t.com npm run deploy`. Then set the two secrets.
-4. Open the Worker's `workers.dev` address (GET only): `/` answers 200; `/studio/enquiries` 403; `/api/submit-enquiry` GET 405; a POST from another origin 403.
-5. Create a first administrator (passkey) on the `workers.dev` address and a personal access token (admin → API tokens). Put the token in your own shell as `EMDASH_TOKEN`.
-6. From `astro/`, with `ALLOW_REMOTE=yes EMDASH_TOKEN=… BASE=https://<worker>.workers.dev`: `node scripts/seed-content.mjs`, then `node scripts/migrate.mjs`. The migration prints counts that must equal the source.
-7. `node scripts/export-enquiries.mjs --live`, then `ALLOW_REMOTE=yes node scripts/import-enquiries.mjs --remote --dry-run`, check the counts, run without `--dry-run`, run again and check nothing was added.
-8. Check the `workers.dev` address against the live site: `ASTRO_BASE=https://<worker>.workers.dev node --test tests/parity.test.mjs tests/ported-images.test.mjs` from `astro/`.
-9. Freeze edits on the old site. Re-run steps 6 and 7 (they create only what is missing).
-10. Switch: set the proxy's `UPSTREAM_ORIGIN` variable to the new Worker's address, run `node scripts/cloudflare/prepare-domain-proxy.mjs` from the repository root, and redeploy the proxy through the Sites source workflow (see `infrastructure/roofseal-proxy/README.md`).
-11. On the public address: run the same parity tests; send one enquiry from the public site and delete it in the admin screen; check that a POST with another origin is refused.
-12. Delete the throwaway administrator and token from the new database; the owner creates the real administrator and editor accounts on the public address (passkeys are tied to the address).
+2. Create the D1 database, R2 bucket and KV namespace. Put their ids in `wrangler.jsonc` (see the comment there; the KV entry is `"kv_namespaces": [{ "binding": "SESSION", "id": "<id>" }]`).
+3. `EMDASH_SITE_URL=https://<worker>.workers.dev npm run deploy`. The script stops if the variable is empty. Then `wrangler secret put ENQUIRY_LIMIT_SECRET` (and `ROOFSEAL_PROXY_SECRET` at the switch).
+4. Open the `workers.dev` address (GET only): `/` answers 200; `/studio/enquiries` 403; `/api/submit-enquiry` GET 405; a POST from another origin 403; and a card picture, `/_image?href=%2F_emdash%2Fapi%2Fmedia%2Ffile%2F<a stored picture key>&w=640&f=webp`, answers 200 with `image/webp`. If the picture request is not 200, stop: the catalogue covers would be broken.
+5. Create a first administrator (passkey) on the `workers.dev` address. In the admin create a personal access token with the administrator scope (the migration writes redirects and content). In your own shell, `export EMDASH_TOKEN` (type it at the prompt or read it from a file; do not put it on a command line).
+6. From `astro/`, with `ALLOW_REMOTE=yes BASE=https://<worker>.workers.dev` and the exported token: `node scripts/seed-content.mjs`, then `node scripts/migrate.mjs`. The migration prints counts that must equal the source.
+7. Check the new site against the live one: `ASTRO_BASE=https://<worker>.workers.dev node --test tests/parity.test.mjs tests/ported-images.test.mjs tests/ported-behaviour.test.mjs`.
+8. **Freeze edits on the old site** (content and enquiries). The migration creates only what is missing and never changes what is there, so content edited on the old site after step 6 is not copied again: re-run step 6 on an empty database if edits were made, or repeat them by hand.
+9. Enquiries, once, after the freeze: `node scripts/export-enquiries.mjs --live`, then `ALLOW_REMOTE=yes node scripts/import-enquiries.mjs --remote --dry-run` and compare the counts with the old admin screen, then run it without `--dry-run`. It prints `stored` and `missing` counted in the new database and exits 1 if any enquiry is missing. An enquiry already there is kept as it is (its status and notes are not overwritten), so do not import early and again. Delete `.data/enquiries-export.json` and `.data/enquiries-import.sql` afterwards: they hold personal data.
+10. Switch. Redeploy the Worker with the public address: `EMDASH_SITE_URL=https://roofseal.sites.locus-t.com npm run deploy`, then `wrangler secret put ROOFSEAL_PROXY_SECRET` (the value the proxy already has). Check the site-address setting in the admin (Settings) shows the public address. Then set the proxy's `UPSTREAM_ORIGIN` variable (a bare https origin, no path, no trailing slash: anything else makes the whole site answer 503) to the new Worker's address, run `node scripts/cloudflare/prepare-domain-proxy.mjs` from the repository root, and redeploy the proxy through the Sites source workflow (see `infrastructure/roofseal-proxy/README.md`).
+11. On the public address, compare against the **old** Worker, not the public address (both would be the new site): `BASELINE=https://roofseal.easondev.workers.dev ASTRO_BASE=https://roofseal.sites.locus-t.com node --test tests/parity.test.mjs tests/ported-images.test.mjs`. Send one enquiry from the public site and delete it in the admin screen; check that a POST with another origin is refused. Do not run the whole suite against the public address after the switch: its live comparisons would compare the site with itself.
+12. Remove the throwaway access: in the admin, delete the throwaway administrator (Users) and revoke the token (Settings, API tokens). To be certain, `wrangler d1 execute DB --remote --command "DELETE FROM _emdash_api_tokens"` removes every token. The owner then creates the real administrator and editor accounts on the public address.
 
 ## Roll back
 
-Point the proxy's `UPSTREAM_ORIGIN` back to `https://roofseal.easondev.workers.dev` (or remove the variable) and redeploy it. The old Worker, database and bucket were never changed. Enquiries received on the new site meanwhile are in `rf_enquiries`; export them first with the admin screen or `wrangler d1 execute DB --remote --command "SELECT * FROM rf_enquiries"`.
+Point the proxy's `UPSTREAM_ORIGIN` back to `https://roofseal.easondev.workers.dev` (or remove the variable) and redeploy it. The old Worker, database and bucket were never changed. Enquiries received on the new site meanwhile are in `rf_enquiries`. Save them first to a file in `.data/` (git-ignored; it holds personal data): `wrangler d1 export DB --remote --table rf_enquiries --output ../.data/new-site-enquiries.sql`. There is no automatic way to put them back into the old site: read them from the file or the admin screen.
 
 ## What the owner does
 

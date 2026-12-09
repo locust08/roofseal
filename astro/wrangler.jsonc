@@ -4,6 +4,8 @@
   "main": "./src/worker.ts",
   "compatibility_date": "2026-10-23",
   "compatibility_flags": ["nodejs_compat"],
+  // Cloudflare ids go in at the first deploy (astro/DEPLOY.md step 2): "database_id" on the D1 entry below, and a
+  // "kv_namespaces": [{ "binding": "SESSION", "id": "<id>" }] entry. Adding them makes local development use an empty database.
   // No database_id yet: adding one later switches local development to an empty database.
   "d1_databases": [{ "binding": "DB", "database_name": "roofseal-astro" }],
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "roofseal-astro-media" }]

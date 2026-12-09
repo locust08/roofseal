@@ -11,6 +11,7 @@ const probe = async (origin, path) => {
     try {
       const r = await fetch(origin + path, {redirect: 'manual'});
       await r.body?.cancel();
+      if (r.status >= 500) throw new Error(`${origin}${path}: ${r.status}`);
       const location = r.headers.get('location');
       const target = location && new URL(location, origin);
       // A catalogue address moves to its file; the file's address differs by design (EmDash media ids), so compare only that it is a file.
@@ -71,20 +72,23 @@ test('a position address, which only EmDash preview links use, shows the careers
 test('every media file the live site serves is served by the new site too', async () => {
   const paths = content.media.map((r) => `/api/media/file/${encodeURIComponent(r.filename)}`);
   const wrong = [];
+  let served = 0;
   let next = 0;
   await Promise.all(Array.from({length: 8}, async () => {
     while (next < paths.length) {
       const path = paths[next++];
       const [ours, theirs] = await Promise.all([fetch(base + path), fetch(live + path)]);
       await Promise.all([ours.body?.cancel(), theirs.body?.cancel()]);
+      if (theirs.status === 200) served++;
       if (theirs.status === 200 && ours.status !== 200) wrong.push(`${path}: ours ${ours.status}`);
     }
   }));
   assert.deepEqual(wrong.sort(), []);
+  assert.ok(served > 100, `the live site served ${served} media files`);
 }, {timeout: 900_000});
 
 test('fixed pages have the live title and the same search-engine rule', async () => {
-  const pages = ['/', '/about', '/why-roofseal', '/metal-roofing-division', '/doors-frames-division', '/roof-covering', '/metal-roof-system', '/materials-from-bluescope-malaysia', '/catalogues', '/resources', '/blogs', '/portfolio/metal-roof', '/portfolio/metal-doors-frames', '/career', '/contact-us', '/quote-list', '/privacy-policy', '/terms-and-conditions'];
+  const pages = ['/', '/about', '/why-roofseal', '/metal-roofing-division', '/doors-frames-division', '/roof-covering', '/metal-roof-system', '/materials-from-bluescope-malaysia', '/catalogues', '/resources', '/blogs', '/blogs/articles', '/blogs/news', '/blogs/events', '/portfolio/metal-roof', '/portfolio/metal-doors-frames', '/career', '/contact-us', '/quote-list', '/privacy-policy', '/terms-and-conditions'];
   const hidden = (body) => /<meta name="robots" content="noindex/.test(body);
   const wrong = [];
   for (const path of pages) {
