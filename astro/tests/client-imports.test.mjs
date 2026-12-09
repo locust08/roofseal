@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 
 // Components run in the browser. One runtime import of a module that reads the CMS breaks the production build.
 const src = fileURLToPath(new URL('../src', import.meta.url));
-const serverOnly = (path) => /from "(emdash|astro:[a-z]+)"/.test(readFileSync(path, 'utf8'));
+const serverOnly = (path) => /from "(emdash|astro:[a-z]+|cloudflare:[a-z]+|node:[a-z/]+)"/.test(readFileSync(path, 'utf8'));
 
 test('no component imports a server-only module at runtime', () => {
   const wrong = [];

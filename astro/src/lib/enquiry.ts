@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 
-export const ENQUIRY_CONSENT = "I agree to Roofseal collecting and using my information to respond to this enquiry.";
-export const ENQUIRY_TYPES = ["General Enquiry", "Product Enquiry", "Partnership / Business Enquiry", "Other"] as const;
-export const PROJECT_TYPES = ["Residential", "Commercial", "Industrial", "Government", "Other"] as const;
+import { ENQUIRY_TYPES, PROJECT_TYPES } from "./enquiry-options.ts";
+
+export { ENQUIRY_CONSENT, ENQUIRY_TYPES, PROJECT_TYPES } from "./enquiry-options.ts";
 
 export type EnquiryInput = {
   reference: string;

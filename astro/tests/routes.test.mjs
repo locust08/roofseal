@@ -32,7 +32,7 @@ const fixed = [
   ['/roof-covering', false], ['/metal-roof-system', false], ['/materials-from-bluescope-malaysia', false], ['/catalogues', false],
   ['/resources', false], ['/blogs', false], ['/blogs/articles', false], ['/blogs/news', false], ['/blogs/events', false],
   ['/portfolio/metal-roof', false], ['/portfolio/metal-doors-frames', false],
-  ['/career', true], ['/privacy-policy', true], ['/terms-and-conditions', true],
+  ['/contact-us', false], ['/quote-list', false], ['/career', true], ['/privacy-policy', true], ['/terms-and-conditions', true],
 ];
 
 test('every fixed page answers 200, and only the careers and legal pages are kept out of search', async () => {
@@ -55,14 +55,11 @@ test('the old addresses still move, and development-only or unbuilt pages are 40
   for (const path of ['/draft-content/privacy', '/portfolio/nothing', '/products/nothing', '/categories/nothing']) assert.equal((await fetch(base + path)).status, 404, path);
 });
 
-// The enquiry pages are the next stage.
-const later = new Set(['/contact-us', '/quote-list']);
 test('every address linked from the home page, header and footer exists', async () => {
   const page = await html('/');
   const links = new Set([...page.matchAll(/href="(\/[^"#?]*)/g)].map((m) => m[1]).filter((href) => !/^\/(_emdash|sites|_astro|src|@)/.test(href) && !/\.[a-z0-9]{2,4}$/i.test(href)));
   const missing = [];
   for (const href of links) {
-    if (later.has(href)) continue;
     const response = await fetch(base + href, {redirect: 'manual'});
     if (response.status >= 400) missing.push(`${href}: ${response.status}`);
   }

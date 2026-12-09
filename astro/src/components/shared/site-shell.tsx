@@ -7,7 +7,8 @@ import { PageFades } from "./PageFades";
 import { Plain } from "./Text";
 import { DiagonalButton, Icon } from "./ui";
 
-export type EnquiryDraft = { fields?: Record<string, string> & { consent?: boolean }; attempt?: { fingerprint: string; reference: string } };
+export type EnquiryFields = { [K in "name" | "email" | "phone" | "company" | "message" | "enquiryType" | "state" | "projectType" | "projectLocation" | "estimatedRequirements"]?: string } & { consent?: boolean };
+export type EnquiryDraft = { fields?: EnquiryFields; attempt?: { fingerprint: string; reference: string } };
 type DraftKind = "contact" | "quote";
 const DRAFT_KEY = "roofseal-enquiry-drafts";
 
