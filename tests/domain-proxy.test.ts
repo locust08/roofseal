@@ -56,3 +56,20 @@ test("proxy signatures expire and untrusted visitor headers do not bypass rate l
     return new Response();
   });
 });
+
+test("the upstream can be switched by a variable, and a value that is not an https address is refused", async () => {
+  const next = "https://roofseal-astro.example.workers.dev";
+  let seen = "";
+  const response = await proxyRequest(new Request(`${site}/about`), { ...env, UPSTREAM_ORIGIN: next }, async (input) => {
+    seen = (input as Request).url;
+    return new Response(null, { status: 301, headers: { location: `${next}/blogs/articles` } });
+  });
+  assert.equal(seen, `${next}/about`);
+  assert.equal(response.headers.get("location"), `${site}/blogs/articles`);
+  for (const bad of ["http://roofseal-astro.example.workers.dev", "not a url", "https://roofseal-astro.example.workers.dev/path"]) {
+    let fetched = false;
+    const refused = await proxyRequest(new Request(`${site}/`), { ...env, UPSTREAM_ORIGIN: bad }, async () => { fetched = true; return new Response(); });
+    assert.equal(refused.status, 503, bad);
+    assert.equal(fetched, false);
+  }
+});
