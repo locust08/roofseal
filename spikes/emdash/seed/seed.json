@@ -13,7 +13,8 @@
       "urlPattern": "/notes/{slug}",
       "supports": [
         "drafts",
-        "revisions"
+        "revisions",
+        "preview"
       ],
       "fields": [
         {

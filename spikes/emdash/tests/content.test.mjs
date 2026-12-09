@@ -43,3 +43,16 @@ test('uploaded image renders and is served to visitors', async () => {
   assert.ok(src, 'no image in page');
   assert.equal((await fetch(base + src)).status, 200);
 });
+
+// The draft has no photo or points: EmDash returns null for empty fields, not undefined.
+test('preview link shows a draft with empty fields to a visitor', async () => {
+  const r = await fetch(base + '/_emdash/api/content/notes/secret/preview-url', {
+    method: 'POST',
+    headers: {cookie: await editorCookie(), 'X-EmDash-Request': '1', origin: base, 'content-type': 'application/json'},
+    body: '{}',
+  });
+  const {data} = await r.json();
+  const page = await fetch(base + data.url);
+  assert.equal(page.status, 200);
+  assert.match(await page.text(), /<h1[^>]*>Secret<\/h1>/);
+});

@@ -5,6 +5,6 @@
   "main": "./src/worker.ts",
   "compatibility_date": "2026-10-23",
   "compatibility_flags": ["nodejs_compat"],
-  "d1_databases": [{ "binding": "DB", "database_name": "roofseal-spike" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "roofseal-spike", "database_id": "06731b65-eb7f-4161-8e84-6ae720623ab8" }],
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "roofseal-spike-media" }]
 }
