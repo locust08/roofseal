@@ -41,3 +41,14 @@ Every fixed page, old address, unknown address, product, category, resource and 
 ## Defect found and fixed
 
 Catalogue and blog list cards loaded the full-size picture (about 2.3 MB on `/catalogues`, live 1.4 MB) because the live site stored resized copies. They now ask for a 640 px WebP through the image service (`astro/src/lib/thumb.ts`), checked by `thumbnails.test.mjs`. Every other compared page serves the same picture bytes as live (`ported-images.test.mjs`).
+
+## Layout (375, 768 and 1920 px; headless Chromium, new site against live)
+
+Method: for each page, scroll height, page width and the box (left, top, width, height) of up to 120 headings, sections, figures, tables, buttons, links and images, compared with a tolerance of 3 px. 25 pages at three widths.
+
+- Same height and same boxes: home, About, Why Roofseal, Doors and Frames, three categories, two products (one a fastener with its table), Resources, the three blog lists, BlueScope materials, both portfolios, Careers, Contact, Quote List, Privacy, Terms.
+- Same height (box lists not compared: the live page has no `<main>`): Metal Roofing Division, Roof Covering, Metal Roof System.
+- **Defect found and fixed:** `/catalogues` at 768 and 1920 px was 22,056 and 49,709 px tall (live 8,604 and 5,113). The catalogue grid rule lost to the product grid rule because of stylesheet order, so each card was full width. Fixed with a doubled class selector; now the same height and boxes at all three widths (`thumbnails.test.mjs` guards the rule).
+- **Ruled acceptable:** the not-found page. Live shows the plain Next.js default ("404 | This page could not be found."); the new site shows its own styled page ("Page not found", "Back to Home"). Cost if wrong: one unstyled default page not copied.
+
+Interactions on the new site, headless: no page error on 24 routes at 1920; add to quote then remove; desktop product menu opens (4 category links); mobile navigation opens.

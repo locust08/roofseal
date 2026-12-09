@@ -39,11 +39,12 @@
   .posts { grid-template-columns: 1fr; } .article { padding: 45px 0; }
 }
 
-/* Catalogue-specific density; other resource and product grids retain their layout. */
-.catalogueGrid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); align-items: stretch; }
+/* Catalogue-specific density; other resource and product grids retain their layout.
+   Doubled class: the product grid's stylesheet loads after this one here and would win with a single class. */
+.catalogueGrid.catalogueGrid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); align-items: stretch; }
 .catalogueGrid > a { width: 100%; min-width: 0; }
 .catalogueGrid h3 { overflow-wrap: anywhere; }
-@media (max-width: 1200px) { .catalogueGrid { grid-template-columns: repeat(4,minmax(0,1fr)); } }
-@media (max-width: 1000px) { .catalogueGrid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
-@media (max-width: 800px) { .catalogueGrid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
-@media (max-width: 500px) { .catalogueGrid { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 1200px) { .catalogueGrid.catalogueGrid { grid-template-columns: repeat(4,minmax(0,1fr)); } }
+@media (max-width: 1000px) { .catalogueGrid.catalogueGrid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (max-width: 800px) { .catalogueGrid.catalogueGrid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 500px) { .catalogueGrid.catalogueGrid { grid-template-columns: minmax(0,1fr); } }

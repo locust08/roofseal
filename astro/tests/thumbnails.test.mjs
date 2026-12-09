@@ -21,3 +21,11 @@ test('the catalogue list loads no more picture weight than the live site (plus a
   const [ours, theirs] = [await weight(base), await weight(live)];
   assert.ok(ours <= theirs * 1.25, `ours ${Math.round(ours / 1024)} KB, live ${Math.round(theirs / 1024)} KB`);
 }, {timeout: 120_000});
+
+test('the catalogue grid rule outranks the product grid rule that loads after it', async () => {
+  const {readFile} = await import('node:fs/promises');
+  const css = await readFile(new URL('../src/components/resources/resources.module.css', import.meta.url), 'utf8');
+  const rules = css.match(/\.catalogueGrid[^{]*\{[^}]*(display: grid|grid-template-columns)/g) ?? [];
+  assert.ok(rules.length >= 5, 'five grid rules');
+  for (const rule of rules) assert.match(rule, /\.catalogueGrid\.catalogueGrid/);
+});
