@@ -12,7 +12,7 @@ export function ProductPage({ product, related, edit }: { product: ProductView; 
   const [selected, setSelected] = useState(0);
   const { addQuote, items } = useQuote();
   const images = product.gallery.length ? product.gallery : product.image ? [{ url: product.image, alt: product.title }] : [];
-  const quoted = items.some((item) => item.id === product.id);
+  const quoted = items.some((item) => item.slug === product.slug);
   return (
     <main>
       <Breadcrumbs items={[{ label: "Products", href: "/metal-roofing-division" }, ...product.categories, { label: product.title }]} />

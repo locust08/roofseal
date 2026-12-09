@@ -7,7 +7,13 @@ import { PageFades } from "./PageFades";
 import { Plain } from "./Text";
 import { DiagonalButton, Icon } from "./ui";
 
+export type EnquiryDraft = { fields?: Record<string, string> & { consent?: boolean }; attempt?: { fingerprint: string; reference: string } };
+type DraftKind = "contact" | "quote";
+const DRAFT_KEY = "roofseal-enquiry-drafts";
+
 type QuoteContextValue = {
+  drafts: Record<DraftKind, EnquiryDraft>;
+  setDraft: (kind: DraftKind, draft: EnquiryDraft) => void;
   items: QuoteItem[];
   addQuote: (product: QuoteItem) => void;
   notify: (text: string) => void;
@@ -16,7 +22,7 @@ type QuoteContextValue = {
   clearQuote: () => void;
 };
 const QuoteContext = createContext<QuoteContextValue>({
-  items: [], addQuote: () => {}, notify: () => {}, ready: false, removeQuote: () => {}, clearQuote: () => {},
+  items: [], addQuote: () => {}, notify: () => {}, ready: false, removeQuote: () => {}, clearQuote: () => {}, drafts: { contact: {}, quote: {} }, setDraft: () => {},
 });
 export const useQuote = () => useContext(QuoteContext);
 
@@ -24,11 +30,21 @@ export function SiteShell({ site, pathname, children }: { site: Site; pathname: 
   const [items, setItems] = useState<QuoteItem[]>([]);
   const [ready, setReady] = useState(false);
   const [notice, setNotice] = useState("");
+  const [drafts, setDrafts] = useState<Record<DraftKind, EnquiryDraft>>({ contact: {}, quote: {} });
   const noticeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => {
     let saved: QuoteItem[] = [];
     try { saved = parseQuoteItems(localStorage.getItem("roofseal-quote")); } catch {}
-    const frame = requestAnimationFrame(() => { setItems(saved); setReady(true); });
+    let savedDrafts: Record<DraftKind, EnquiryDraft> | null = null;
+    try {
+      const parsed: unknown = JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? "null");
+      if (parsed && typeof parsed === "object") {
+        const { contact, quote } = parsed as Record<DraftKind, unknown>;
+        const draft = (value: unknown): EnquiryDraft => (value && typeof value === "object" && !Array.isArray(value) ? (value as EnquiryDraft) : {});
+        savedDrafts = { contact: draft(contact), quote: draft(quote) };
+      }
+    } catch {}
+    const frame = requestAnimationFrame(() => { setItems(saved); if (savedDrafts) setDrafts(savedDrafts); setReady(true); });
     return () => cancelAnimationFrame(frame);
   }, []);
   useEffect(() => () => { if (noticeTimer.current) clearTimeout(noticeTimer.current); }, []);
@@ -42,14 +58,21 @@ export function SiteShell({ site, pathname, children }: { site: Site; pathname: 
     if (noticeTimer.current) clearTimeout(noticeTimer.current);
     noticeTimer.current = setTimeout(() => setNotice(""), 5000);
   }
+  function setDraft(kind: DraftKind, draft: EnquiryDraft) {
+    setDrafts((previous) => {
+      const next = { ...previous, [kind]: draft };
+      try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(next)); } catch {}
+      return next;
+    });
+  }
   function addQuote(product: QuoteItem) {
-    if (!items.some((item) => item.id === product.id)) {
+    if (!items.some((item) => item.slug === product.slug)) {
       persist([...items, { id: product.id, title: product.title, slug: product.slug, image: product.image }]);
     }
     notify(`${product.title} added to your quote list.`);
   }
   return (
-    <QuoteContext.Provider value={{ items, addQuote, notify, ready, removeQuote: (id) => persist(items.filter((item) => item.id !== id)), clearQuote: () => persist([]) }}>
+    <QuoteContext.Provider value={{ items, addQuote, notify, ready, removeQuote: (id) => persist(items.filter((item) => item.id !== id)), clearQuote: () => persist([]), drafts, setDraft }}>
       <EnquiryContext.Provider value={openEnquiry}>
       <Header primary={site.menus.primary} pathname={pathname} quoteCount={items.length} />
       <PageFades pathname={pathname}>{children}</PageFades>
