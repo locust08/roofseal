@@ -1,0 +1,85 @@
+---
+import { env } from "cloudflare:workers";
+import { requireAdmin, requireSameOrigin } from "../../../lib/admin-guard";
+import { deleteEnquiry, findEnquiry, parseProducts, STATUSES, updateEnquiry } from "../../../lib/enquiry-admin";
+import { ensureEnquiryTables, type D1Database } from "../../../lib/enquiry-store";
+
+// Outside /_emdash this page must refuse by itself: enquiries hold personal data.
+const refused = requireAdmin(Astro.locals);
+if (refused) return refused;
+const db = (env as unknown as { DB: D1Database }).DB;
+await ensureEnquiryTables(db);
+const enquiry = await findEnquiry(db, Astro.params.id ?? "");
+if (!enquiry) return new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store" } });
+
+if (Astro.request.method === "POST") {
+  const crossSite = requireSameOrigin(Astro.request, Astro.url);
+  if (crossSite) return crossSite;
+  const form = await Astro.request.formData();
+  const action = form.get("action");
+  if (action === "delete") {
+    await deleteEnquiry(db, enquiry.id);
+    return new Response(null, { status: 303, headers: { Location: "/studio/enquiries", "Cache-Control": "no-store" } });
+  }
+  if (action === "update" && (await updateEnquiry(db, enquiry.id, form))) {
+    return new Response(null, { status: 303, headers: { Location: `/studio/enquiries/${enquiry.id}`, "Cache-Control": "no-store" } });
+  }
+  return new Response("Invalid request", { status: 400, headers: { "Cache-Control": "no-store" } });
+}
+
+Astro.response.headers.set("Cache-Control", "no-store");
+const products = parseProducts(enquiry.products);
+const submitted: [string, unknown][] = [
+  ["Reference", enquiry.reference], ["Received", enquiry.created_at], ["Type", enquiry.kind], ["Name", enquiry.name], ["Email", enquiry.email], ["Phone", enquiry.phone],
+  ["Company", enquiry.company], ["Enquiry type", enquiry.enquiry_type], ["State / location", enquiry.state], ["Project type", enquiry.project_type],
+  ["Project location", enquiry.project_location], ["Estimated requirements", enquiry.estimated_requirements], ["Message", enquiry.message],
+  ["Consent given", enquiry.consent_at], ["Consent text", enquiry.consent_text],
+];
+const delivery = ["email", "sheet"].map((channel) => ({
+  channel,
+  fields: ["status", "attempts", "last_attempt_at", "next_attempt_at", "last_error", "provider_id"].map((name): [string, unknown] => [name.replaceAll("_", " "), enquiry[`${channel}_${name}`]]),
+}));
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Enquiry {enquiry.reference}</title>
+    <style>
+      body { font: 15px/1.5 system-ui, sans-serif; margin: 2rem; max-width: 52rem; color: #1a1a1a; }
+      dl { display: grid; grid-template-columns: 12rem 1fr; gap: .3rem 1rem; }
+      dt { color: #555; } dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+      textarea { width: 100%; min-height: 8rem; } fieldset { margin: 1.5rem 0; }
+    </style>
+  </head>
+  <body>
+    <p><a href="/studio/enquiries">All enquiries</a></p>
+    <h1>Enquiry</h1>
+    <dl>
+      {submitted.map(([label, value]) => <><dt>{label}</dt><dd>{String(value ?? "")}</dd></>)}
+      <dt>Products</dt>
+      <dd>{products.length ? products.map((product) => <div><a href={`/products/${product.slug}`}>{product.title}</a></div>) : "None"}</dd>
+    </dl>
+    <h2>Delivery</h2>
+    {delivery.map(({ channel, fields }) => (
+      <>
+        <h3>{channel}</h3>
+        <dl>{fields.map(([label, value]) => <><dt>{label}</dt><dd>{String(value ?? "")}</dd></>)}</dl>
+      </>
+    ))}
+    <h2>Handling</h2>
+    <form method="post">
+      <input type="hidden" name="action" value="update" />
+      <fieldset>
+        <label>Status <select name="status">{STATUSES.map((value) => <option value={value} selected={value === enquiry.status}>{value}</option>)}</select></label>
+        <p><label>Internal notes<br /><textarea name="internal_notes" maxlength="5000">{String(enquiry.internal_notes ?? "")}</textarea></label></p>
+        <button type="submit">Save</button>
+      </fieldset>
+    </form>
+    <form method="post" onsubmit="return confirm('Delete this enquiry permanently?')">
+      <input type="hidden" name="action" value="delete" />
+      <button type="submit">Delete enquiry</button>
+    </form>
+  </body>
+</html>
