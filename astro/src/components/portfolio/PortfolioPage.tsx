@@ -8,10 +8,11 @@ export function PortfolioPage({ site, division, divisions, banner, bannerImage, 
   const { edit } = banner;
   return <main>
     <Breadcrumbs items={[{ label: "Portfolio", href: "/#projects" }, { label: division.title }]} />
-    <Banner title={title} node="28352:1837" imageSrc={bannerImage || undefined} edit={edit.title} />
+    <Banner title={title} node="28352:1837" imageSrc={bannerImage || undefined} />
     <section className={`wide ${styles.portfolio}`}>
       <Heading value={heading} edit={edit.heading} />
-      <Plain value={intro} edit={edit.intro} />
+      {/* Title and intro are stored with {Division} placeholders and shown filled, so saving the shown text would overwrite them: no in-page edit. */}
+      <Plain value={intro} edit={{}} />
       <nav aria-label="Portfolio division" className={styles.filters}>
         {divisions.map((item) => <a key={item.slug} href={`/portfolio/${item.slug}`} aria-current={item.slug === division.slug ? "page" : undefined}>{item.title}</a>)}
       </nav>

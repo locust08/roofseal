@@ -50,3 +50,18 @@ for (const [collection, slug, field] of [['page_about', 'about', 'team_heading']
     }
   });
 }
+
+test('saving an edited banner title cannot swallow the Back link', async () => {
+  for (const path of ['/roof-covering', '/metal-roof-system']) {
+    const page = await html(path, {cookie: cookie + '; emdash-edit-mode=true'});
+    const found = page.match(new RegExp(`<(\\w+)\\b[^>]*${ref('banner_title')}[^>]*>([\\s\\S]*?)</\\1>`));
+    assert.ok(found, `${path} has no editable banner title`);
+    assert.doesNotMatch(found[2], /Back|<a /, path);
+  }
+});
+
+test('a filled portfolio title or intro is never offered for in-page editing', async () => {
+  const page = await html('/portfolio/metal-roof', {cookie: cookie + '; emdash-edit-mode=true'});
+  assert.doesNotMatch(page, new RegExp(ref('title')));
+  assert.doesNotMatch(page, new RegExp(ref('intro')));
+});

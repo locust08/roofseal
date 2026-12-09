@@ -5,7 +5,7 @@ import type { EditAttr } from "../../content/defaults";
 import type { Site } from "../../content/types";
 import { asset } from "./assets";
 import { useEnquiry } from "./enquiry-context";
-import { Heading, Plain } from "./Text";
+import { Heading, isEditing, Plain, Raw } from "./Text";
 
 export function Icon({
   name,
@@ -190,7 +190,7 @@ export function Banner({
   headingLevel?: "h1" | "h2";
 }) {
   return (
-    <section className={`page-banner ${variant ? `${variant}-banner` : ""} ${imageSrc ? "supplied-banner" : ""}`} {...edit}>
+    <section className={`page-banner ${variant ? `${variant}-banner` : ""} ${imageSrc ? "supplied-banner" : ""}`}>
       <div className="banner-source">
         <img className="banner-photo" src={imageSrc || asset(node, "imgSectionBackground")} alt="" />
         {variant === "covering" && !imageSrc && <img className="banner-overlay" src={asset(node, "imgSectionBackground1")} alt="" />}
@@ -201,7 +201,9 @@ export function Banner({
           <Icon name="chevron-left" /> Back
         </a>
       )}
-      <BlurHeading as={headingLevel} className="wide">{title}</BlurHeading>
+      {edit && isEditing(edit)
+        ? <Raw as={headingLevel} value={title} edit={edit} className="wide" />
+        : <BlurHeading as={headingLevel} className="wide">{title}</BlurHeading>}
       <div className="banner-cut" />
     </section>
   );
