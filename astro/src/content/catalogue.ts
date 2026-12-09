@@ -140,3 +140,9 @@ export async function loadCategory(slug: string) {
     edit: edits(entry.edit, CATEGORY_EDITS),
   };
 }
+
+/** Of these category slugs, the ones a visitor (or this preview) may see. */
+export async function publishedCategorySlugs(slugs: string[]): Promise<Set<string>> {
+  const found = await Promise.all(slugs.map(async (slug) => ((await getEmDashEntry("categories", slug)).entry ? slug : null)));
+  return new Set(found.filter((slug): slug is string => slug !== null));
+}
