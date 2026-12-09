@@ -34,12 +34,13 @@ export async function listAll(cookie, path) {
 }
 
 export const live = process.env.BASELINE ?? 'https://roofseal.sites.locus-t.com';
-// Visible text of <main>, ignoring markup and whitespace.
-export const mainText = (body) => (body.match(/<main[\s\S]*<\/main>/)?.[0] ?? '')
+// Visible text of <main>, ignoring markup and whitespace. The live catalogue pages have no <main>: for those, from the breadcrumb to the footer.
+const region = (body) => body.match(/<main[\s\S]*<\/main>/)?.[0] ?? body.match(/<nav[^>]*aria-label="Breadcrumb"[\s\S]*?(?=<footer)/)?.[0] ?? '';
+export const mainText = (body) => region(body)
   .replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, '');
 
 // A page title with the live site's repeated suffix ("X | Roofseal | Roofseal") collapsed.
-export const titleOf = (body) => (body.match(/<title>([^<]*)<\/title>/)?.[1] ?? '').replace(/(\| Roofseal)+$/, '| Roofseal');
+export const titleOf = (body) => (body.match(/<title>([^<]*)<\/title>/)?.[1] ?? '').replace(/( \| Roofseal)+$/, ' | Roofseal');
 
 // Change fields of a fixed entry, run the check, put the old values back.
 export async function withEntry(cookie, collection, slug, data, check) {

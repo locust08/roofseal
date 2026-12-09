@@ -37,3 +37,8 @@ export function Copy({ value, edit }: { value: string; edit: EditAttr }) {
     ? <Raw as="p" value={value} edit={edit} />
     : <>{paragraphs(value).map((part, index) => <p key={index}>{inline(part)}</p>)}</>;
 }
+
+/** A smaller heading with highlighted words, not animated. */
+export function Title({ value, edit, as: Tag = "h3" }: { value: string; edit: EditAttr; as?: "h3" | "h4" }) {
+  return isEditing(edit) ? <Raw as={Tag} value={value} edit={edit} /> : <Tag>{inline(value)}</Tag>;
+}

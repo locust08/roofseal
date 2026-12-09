@@ -105,6 +105,9 @@ export type CategoryView = {
 const CATEGORY_EDITS = ["title", "heading", "description", "banner_image", "info_columns"] as const;
 export type CategoryEdit = Record<(typeof CATEGORY_EDITS)[number], EditAttr>;
 
+/** A category as a card in a grid. */
+export const categoryCard = (data: Data) => ({ id: data.id, title: text(data.title), href: categoryHref(data.slug), image: mediaSrc(data.card_image, "") });
+
 /** Null when there is no category a visitor (or this preview) may see. */
 export async function loadCategory(slug: string) {
   const { entry, error } = await getEmDashEntry("categories", slug);
@@ -132,9 +135,8 @@ export async function loadCategory(slug: string) {
   };
   return {
     view,
-    subcategories: subcategories.sort(byOrder).map((child) => ({
-      id: child.id, title: text(child.title), href: categoryHref(child.slug), image: mediaSrc(child.card_image, ""),
-    })),
+    subcategories: subcategories.sort(byOrder).map(categoryCard),
+    faqs: list(data.faqs).map((faq) => ({ question: text(faq.question), answer: text(faq.answer), group: text(faq.group) })),
     products: await Promise.all(products.sort(byOrder).map((product) => productCard(product))),
     seo: { title: text(data.seo_title) || view.title, description: text(data.seo_description) || undefined },
     edit: edits(entry.edit, CATEGORY_EDITS),

@@ -1,0 +1,13 @@
+---
+// Base comes first: it imports the global styles, which component styles must override.
+import Base from "../layouts/Base.astro";
+import { CatalogPageRoot } from "../components/catalog/CatalogPageRoot";
+import { loadCovering } from "../content/catalog-pages";
+import { loadSite } from "../content/site";
+
+const [site, page] = await Promise.all([loadSite(), loadCovering()]);
+if (!page) return new Response(null, { status: 404 });
+---
+<Base title={page.content.seo_title} description={page.content.seo_description}>
+  <CatalogPageRoot client:load site={site} pathname={Astro.url.pathname} kind="covering" page={page} />
+</Base>

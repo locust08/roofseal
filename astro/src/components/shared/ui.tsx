@@ -178,20 +178,29 @@ export function Banner({
   imageSrc,
   edit,
   headingLevel = "h1",
+  variant,
 }: {
   title: string;
   node: string;
+  /** The two catalogue pages with a Back link, and their own banner styling. */
+  variant?: "covering" | "system";
   /** Finished, already darkened artwork; without it the page keeps the stock photo and shade. */
   imageSrc?: string;
   edit?: EditAttr;
   headingLevel?: "h1" | "h2";
 }) {
   return (
-    <section className={`page-banner ${imageSrc ? "supplied-banner" : ""}`} {...edit}>
+    <section className={`page-banner ${variant ? `${variant}-banner` : ""} ${imageSrc ? "supplied-banner" : ""}`} {...edit}>
       <div className="banner-source">
         <img className="banner-photo" src={imageSrc || asset(node, "imgSectionBackground")} alt="" />
+        {variant === "covering" && !imageSrc && <img className="banner-overlay" src={asset(node, "imgSectionBackground1")} alt="" />}
       </div>
       {!imageSrc && <div className="banner-shade" />}
+      {variant && (
+        <a className="banner-back wide" href={variant === "covering" ? "/metal-roofing-division" : "/roof-covering"}>
+          <Icon name="chevron-left" /> Back
+        </a>
+      )}
       <BlurHeading as={headingLevel} className="wide">{title}</BlurHeading>
       <div className="banner-cut" />
     </section>
