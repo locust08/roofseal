@@ -65,3 +65,9 @@ test('every address linked from the home page, header and footer exists', async 
   }
   assert.deepEqual(missing, []);
 });
+
+test('the enquiry route takes only POST, and the enquiries screen is closed to a visitor', async () => {
+  assert.equal((await fetch(base + '/api/submit-enquiry')).status, 405);
+  assert.equal((await fetch(base + '/studio/enquiries')).status, 403);
+  assert.equal((await fetch(base + '/studio/enquiries/1')).status, 403);
+});
