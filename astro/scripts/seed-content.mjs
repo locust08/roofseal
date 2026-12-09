@@ -1,12 +1,16 @@
 // Fills a local database with the current site content. Usage: BASE=http://localhost:4322 node scripts/seed-content.mjs
 // Creates entries only when they do not exist, so it never overwrites an editor's work.
+// After changing seed/seed.json, delete .wrangler and restart the dev server.
 import {readFile} from 'node:fs/promises';
 import {basename, extname} from 'node:path';
 
 const base = process.env.BASE ?? 'http://localhost:4322';
 if (!['localhost', '127.0.0.1'].includes(new URL(base).hostname)) throw new Error('Local sites only: this script uses the development sign-in.');
 
-const signIn = await fetch(base + '/_emdash/api/setup/dev-bypass?redirect=/x', {redirect: 'manual'});
+// First-time setup applies the seed; run it only on an empty database, because applying the seed again resets every menu.
+const devBypass = (path) => fetch(base + path + '?redirect=/x', {redirect: 'manual'});
+let signIn = await devBypass('/_emdash/api/auth/dev-bypass');
+if (signIn.status === 409) signIn = await devBypass('/_emdash/api/setup/dev-bypass');
 const cookie = signIn.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ');
 const headers = {cookie, origin: base, 'X-EmDash-Request': '1'};
 

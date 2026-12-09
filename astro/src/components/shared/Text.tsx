@@ -28,7 +28,7 @@ export function Heading({ value, edit, as = "h2" }: { value: string; edit: EditA
 
 /** An unformatted text field. */
 export function Plain({ value, edit, as: Tag = "p", className }: { value: string; edit: EditAttr; as?: ElementType; className?: string }) {
-  return isEditing(edit) ? <Raw as={Tag} value={value} edit={edit} className={className} /> : <Tag className={className}>{value}</Tag>;
+  return isEditing(edit) ? <Raw as={Tag} value={value} edit={edit} className={className} /> : <Tag className={className} style={{ whiteSpace: "pre-line" }}>{value}</Tag>;
 }
 
 /** Copy with bold words and blank-line paragraphs. While editing it is one paragraph holding the stored string. */

@@ -1,9 +1,12 @@
 export const base = process.env.ASTRO_BASE ?? 'http://localhost:4322';
 export const html = async (path, headers) => (await fetch(base + path, {headers})).text();
 
-// Dev-only sign-in (exists only under `astro dev`). Also runs first-time setup with the seed.
+// Dev-only sign-in (exists only under `astro dev`). First-time setup applies the seed;
+// it runs only on an empty database, because applying the seed again resets every menu.
 export async function adminCookie() {
-  const r = await fetch(base + '/_emdash/api/setup/dev-bypass?redirect=/x', {redirect: 'manual'});
+  const signIn = (path) => fetch(base + path + '?redirect=/x', {redirect: 'manual'});
+  let r = await signIn('/_emdash/api/auth/dev-bypass');
+  if (r.status === 409) r = await signIn('/_emdash/api/setup/dev-bypass');
   const jar = r.headers.getSetCookie().map((c) => c.split(';')[0]);
   if (!jar.length) throw new Error('dev sign-in returned no cookie: ' + r.status);
   return jar.join('; ');
