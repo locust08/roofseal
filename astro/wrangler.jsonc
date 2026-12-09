@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "roofseal-astro",
+  "main": "./src/worker.ts",
+  "compatibility_date": "2026-10-23",
+  "compatibility_flags": ["nodejs_compat"],
+  // No database_id yet: adding one later switches local development to an empty database.
+  "d1_databases": [{ "binding": "DB", "database_name": "roofseal-astro" }],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "roofseal-astro-media" }]
+}

@@ -1,0 +1,25 @@
+---
+import "../styles/fonts.css";
+import "../styles/globals.css";
+import "../styles/roofseal.css";
+import icon from "../assets/icon.svg?url";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = "Metal roofing, doors and frames manufacturer in Malaysia." } = Astro.props;
+---
+<!doctype html>
+<html lang="en" data-scroll-behavior="smooth" class="h-full antialiased">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | Roofseal</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={icon} type="image/svg+xml" />
+  </head>
+  <body class="min-h-full">
+    <slot />
+  </body>
+</html>

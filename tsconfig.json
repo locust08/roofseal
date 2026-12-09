@@ -41,7 +41,7 @@
   ],
   "exclude": [
     "node_modules",
-    "spikes",
+    "spikes", "astro",
     "temp",
     ".data",
     ".open-next",
