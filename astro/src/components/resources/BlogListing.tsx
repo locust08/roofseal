@@ -6,6 +6,7 @@ import { BlurHeading } from "../shared/BlurHeading";
 import { Heading, Plain } from "../shared/Text";
 import { Banner, Breadcrumbs, Cta } from "../shared/ui";
 import styles from "./resources.module.css";
+import { thumb } from "../../lib/thumb";
 
 function cardExcerpt(value: string) {
   return value.length <= 180 ? value : `${value.slice(0, 177).replace(/\s+\S*$/, "")}…`;
@@ -29,7 +30,7 @@ export function BlogListing({ site, category, posts, banner }: BlogListingProps 
         <div>
           <div className={styles.posts}>
             {posts.map((post) => <a data-fade key={post.id} href={resourceHref(post)} className={styles.card}>
-              <img src={post.cover || asset("28352:1837", "imgSectionBackground")} alt={post.title} />
+              <img src={post.cover ? thumb(post.cover, 640) : asset("28352:1837", "imgSectionBackground")} alt={post.title} />
               <div className={styles.cardBody}><p className={styles.eyebrow}>{blogCategories.find((item) => item.value === post.category)?.label || "Articles"}</p><h3>{post.title}</h3>{post.excerpt && <p>{cardExcerpt(post.excerpt)}</p>}</div>
             </a>)}
           </div>

@@ -5,6 +5,7 @@ import { Heading, Plain } from "../shared/Text";
 import { Banner, Breadcrumbs, Cta, Icon } from "../shared/ui";
 import catalog from "../catalog/catalog.module.css";
 import styles from "./resources.module.css";
+import { thumb } from "../../lib/thumb";
 
 const sections = [
   { label: "Catalogues", href: "/catalogues" },
@@ -28,7 +29,7 @@ export function ResourceListing({ site, kind, resources, banner }: ResourceListi
       </div>
       {!catalogues && <nav className={styles.navigation} aria-label="Resource sections">{sections.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}</nav>}
       <div className={`${catalog.products} ${catalogues ? styles.catalogueGrid : ""}`}>{resources.map((resource) => <a data-fade className={catalog.product} href={resourceHref(resource)} target={resource.type === "catalogue" ? "_blank" : undefined} rel={resource.type === "catalogue" ? "noopener noreferrer" : undefined} key={resource.id}>
-        {resource.cover ? <img src={resource.cover} alt={resource.title} /> : <div className={styles.fileIcon}><Icon name={resource.type === "article" ? "comments" : "download"} /></div>}
+        {resource.cover ? <img src={thumb(resource.cover, 640)} alt={resource.title} /> : <div className={styles.fileIcon}><Icon name={resource.type === "article" ? "comments" : "download"} /></div>}
         <div className={catalog.productCopy}><span>{resource.type === "article" ? "Article" : resource.type}</span><h3>{resource.title}</h3></div>
       </a>)}</div>
       {!resources.length && <p className={styles.empty}>New resources will appear here when available.</p>}
