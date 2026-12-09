@@ -5,10 +5,13 @@
 import {readFile} from 'node:fs/promises';
 import {basename, extname} from 'node:path';
 import {connect} from './lib/api.mjs';
+import {toPortableText} from './lib/lexical.mjs';
 
 const source = new URL('../../.data/migration-source/', import.meta.url);
 const content = JSON.parse(await readFile(new URL('content.json', source), 'utf8'));
 const code = JSON.parse(await readFile(new URL('../src/content/catalogue-code-content.json', import.meta.url), 'utf8'));
+// Convert all rich text first, so unsupported content stops the run before anything is written.
+const richText = new Map(content.resources.map((row) => [row.id, toPortableText(row.content ? JSON.parse(row.content) : null, `resources/${row.slug}`)]));
 const {call, list} = await connect();
 
 const types = {'.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.pdf': 'application/pdf'};
@@ -100,6 +103,27 @@ for (const row of content.products) {
 }
 await publish('products', content.products, products);
 
+const resourceRels = (id, path) => rows('resources_rels', 'parent_id', id).filter((r) => r.path === path);
+const resources = await create('resources', content.resources, async (row) => ({
+  data: {
+    title: row.title, type: row.type, post_category: row.post_category, excerpt: row.excerpt, content: richText.get(row.id),
+    file: file(row.file_id), cover_image: image(row.cover_image_id),
+    images: resourceRels(row.id, 'images').map((r) => ({image: image(r.media_id)})),
+    attachments: resourceRels(row.id, 'attachments').map((r, index) => ({_type: 'attachment', _version: 1, _key: `a${index + 1}`, file: file(r.media_id)})),
+    materials: rows('resources_materials', '_parent_id', row.id).map((m) => filled({name: m.name, coating_mass: m.coating_mass, warranty: m.warranty})),
+    seo_title: row.seo_title, seo_description: row.seo_description, editorial_notes: row.editorial_notes, source_url: row.source_url,
+  },
+  references: {products: resourceRels(row.id, 'products').map((r) => productId.get(r.products_id))},
+}));
+await publish('resources', content.resources, resources);
+
+const careers = await create('careers', content.careers, async (row) => ({data: {
+  title: row.title, is_placeholder: Boolean(row.is_placeholder), department: row.department, location: row.location, employment_type: row.employment_type,
+  summary: row.summary, description: row.description, responsibilities: row.responsibilities, requirements: row.requirements,
+  display_order: row.display_order, editorial_notes: row.editorial_notes,
+}}));
+await publish('careers', content.careers, careers);
+
 // Old media addresses, including the resized names, keep working.
 const redirects = new Set((await list('/redirects')).map((r) => r.source));
 let wanted = 0;
@@ -116,7 +140,7 @@ for (const {item, filename, sizes_card_filename, sizes_large_filename} of media.
 // Report, and fail on any difference from the source.
 const report = {};
 let wrong = 0;
-for (const collection of ['categories', 'products']) {
+for (const collection of ['categories', 'products', 'resources', 'careers']) {
   const moved = new Map((await list(`/content/${collection}`)).map((item) => [item.slug, item]));
   const count = (status) => [content[collection].filter((r) => r._status === status).length, content[collection].filter((r) => moved.get(r.slug)?.status === status).length];
   const [published, publishedMoved] = count('published'), [draft, draftMoved] = count('draft');

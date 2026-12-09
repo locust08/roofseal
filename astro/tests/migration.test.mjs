@@ -113,3 +113,44 @@ test('a second run changes nothing and keeps an edit', async () => {
     await api(cookie, 'POST', `/content/products/${slug}/publish`, {});
   }
 }, {timeout: 600_000});
+
+test('resources and careers keep status, type, category and files', async () => {
+  const resources = await entries('resources'), careers = await entries('careers');
+  const media = byId('media');
+  for (const row of content.resources) {
+    const item = resources.get(row.slug);
+    assert.ok(item, row.slug);
+    assert.deepEqual([item.status, item.data.type, item.data.post_category ?? null], [row._status, row.type, row.post_category ?? null], row.slug);
+    assert.equal(item.data.file?.filename ?? null, row.file_id ? media.get(row.file_id).filename : null, row.slug + ' file');
+  }
+  for (const row of content.careers) {
+    const item = careers.get(row.slug);
+    assert.deepEqual([item?.status, item?.data.responsibilities, item?.data.display_order], [row._status, row.responsibilities, row.display_order], row.slug);
+  }
+}, {timeout: 600_000});
+
+test('the converted article text equals the source text', async () => {
+  const resources = await entries('resources');
+  const words = (node) => (node.text ?? '') + (node.children ?? []).map(words).join('');
+  for (const row of content.resources.filter((r) => r.content)) {
+    const {data} = (await api(cookie, 'GET', `/content/resources/${resources.get(row.slug).id}`)).item;
+    assert.equal((data.content ?? []).map((b) => b.children.map((c) => c.text).join('')).join(''), words(JSON.parse(row.content).root), row.slug);
+  }
+}, {timeout: 600_000});
+
+test('attachments, images, materials and product links keep their order', async () => {
+  const resources = await entries('resources');
+  const media = byId('media'), product = byId('products');
+  for (const row of content.resources) {
+    const rels = rows('resources_rels', 'parent_id', row.id);
+    const materials = rows('resources_materials', '_parent_id', row.id);
+    if (!rels.length && !materials.length) continue;
+    const {id} = resources.get(row.slug);
+    const {data} = (await api(cookie, 'GET', `/content/resources/${id}`)).item;
+    const of = (path) => rels.filter((r) => r.path === path);
+    assert.deepEqual((data.attachments ?? []).map((b) => b.file.filename), of('attachments').map((r) => media.get(r.media_id).filename), row.slug + ' attachments');
+    assert.deepEqual((data.images ?? []).map((i) => i.image.alt), of('images').map((r) => media.get(r.media_id).alt), row.slug + ' images');
+    assert.deepEqual((data.materials ?? []).map((m) => m.name), materials.map((m) => m.name), row.slug + ' materials');
+    assert.deepEqual((await linked('resources', id, 'resource_products', 'children')).map((p) => p.slug), of('products').map((r) => product.get(r.products_id).slug), row.slug + ' products');
+  }
+}, {timeout: 600_000});
