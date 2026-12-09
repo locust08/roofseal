@@ -1,0 +1,23 @@
+---
+import { env } from "cloudflare:workers";
+
+// Outside /_emdash, EmDash only looks the user up; this page must refuse by itself.
+if (!(Astro.locals.user && Astro.locals.user.role >= 50)) {
+  return new Response("Forbidden", { status: 403, headers: { "Cache-Control": "no-store" } });
+}
+const { results } = await env.DB.prepare(
+  "SELECT reference, name, created_at FROM rf_enquiries ORDER BY id DESC LIMIT 50",
+).all<{ reference: string; name: string; created_at: string }>();
+Astro.response.headers.set("Cache-Control", "no-store");
+---
+<html lang="en">
+  <head><meta charset="utf-8" /><meta name="robots" content="noindex" /><title>Enquiries</title></head>
+  <body>
+    <h1>Enquiries</h1>
+    <table>
+      <tbody>
+        {results.map((row) => <tr><td>{row.reference}</td><td>{row.name}</td><td>{row.created_at}</td></tr>)}
+      </tbody>
+    </table>
+  </body>
+</html>
