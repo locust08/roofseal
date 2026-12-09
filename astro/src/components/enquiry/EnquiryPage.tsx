@@ -66,7 +66,7 @@ export function EnquiryPage({ kind, site, page }: { kind: "contact" | "quote"; s
           <p className={styles.required}>Fields marked * are required.</p>
           {isQuote && (!ready || !items.length)
             ? ready ? <Plain value={content.quote_form_blocked_text} edit={edit.quote_form_blocked_text} /> : <p>Loading your selected products…</p>
-            : <EnquiryForm kind={kind} productSlugs={isQuote ? items.map((item) => item.slug) : []} draft={drafts[kind]} onDraftChange={(draft) => setDraft(kind, draft)} onPendingChange={setPending}
+            : <EnquiryForm key={ready ? "saved" : "server"} kind={kind} productSlugs={isQuote ? items.map((item) => item.slug) : []} draft={drafts[kind]} onDraftChange={(draft) => setDraft(kind, draft)} onPendingChange={setPending}
                 onSuccess={(saved) => { setDraft(kind, {}); if (isQuote) clearQuote(); setReference(saved); }} />}
         </>}
       </div>

@@ -57,3 +57,8 @@ test('a visitor gets no edit attributes', async () => {
   assert.doesNotMatch(await html('/contact-us'), /data-emdash-ref/);
   assert.ok(base);
 });
+
+test('the form mounts again once the saved draft is read, so selects and the checkbox take it', async () => {
+  const source = await (await import('node:fs/promises')).readFile(new URL('../src/components/enquiry/EnquiryPage.tsx', import.meta.url), 'utf8');
+  assert.match(source, /<EnquiryForm key=\{ready \?/);
+});
