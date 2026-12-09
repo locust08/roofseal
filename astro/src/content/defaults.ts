@@ -15,10 +15,16 @@ export function withDefaults<T extends Record<string, unknown>>(
   ) as T;
 }
 
+/** `value` is an EmDash image, or a bundled path coming from the defaults. */
 export function mediaSrc(value: unknown, fallback: string): string {
+  if (typeof value === "string" && value.startsWith("/")) return value;
   if (!value || typeof value !== "object") return fallback;
   const media = value as { id?: string; src?: string; provider?: string; meta?: { storageKey?: string } };
   if (media.provider === "external" && media.src) return media.src;
   const key = media.meta?.storageKey ?? media.id;
   return key ? `/_emdash/api/media/file/${key}` : fallback;
+}
+
+export function mediaAlt(value: unknown, fallback: string): string {
+  return (value as { alt?: string } | null | undefined)?.alt || fallback;
 }

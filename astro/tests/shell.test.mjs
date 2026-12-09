@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {before, test} from 'node:test';
 import {adminCookie, api, html} from './helpers.mjs';
 
-const page = '/shell-check';
+const page = '/about';
 let cookie;
 before(async () => { cookie = await adminCookie(); });
 

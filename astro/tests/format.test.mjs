@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {parseInline, paragraphs} from '../src/content/format.ts';
-import {withDefaults, mediaSrc} from '../src/content/defaults.ts';
+import {withDefaults, mediaSrc, mediaAlt} from '../src/content/defaults.ts';
 
 test('emphasis and bold are split out', () => assert.deepEqual(parseInline('A *roof* by **us**'),
   [{text: 'A '}, {text: 'roof', mark: 'em'}, {text: ' by '}, {text: 'us', mark: 'strong'}]));
@@ -20,4 +20,10 @@ test('image values resolve to the media file address', () => {
   assert.equal(mediaSrc({id: 'X'}, '/f.png'), '/_emdash/api/media/file/X');
   assert.equal(mediaSrc({provider: 'external', id: 'X', src: 'https://a/b.png'}, '/f.png'), 'https://a/b.png');
   assert.equal(mediaSrc(null, '/f.png'), '/f.png');
+});
+
+test('a bundled image path is used as it is, and alt text falls back', () => {
+  assert.equal(mediaSrc('/sites/roofseal/a.png', '/f.png'), '/sites/roofseal/a.png');
+  assert.equal(mediaAlt({id: 'X', alt: 'New'}, 'Old'), 'New');
+  assert.equal(mediaAlt({id: 'X', alt: ''}, 'Old'), 'Old');
 });

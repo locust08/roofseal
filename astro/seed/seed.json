@@ -108,6 +108,239 @@
           "type": "text"
         }
       ]
+    },
+    {
+      "slug": "page_about",
+      "label": "About page",
+      "labelSingular": "About page",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview"
+      ],
+      "urlPattern": "/about",
+      "fields": [
+        {
+          "slug": "seo_title",
+          "label": "Browser title",
+          "type": "string"
+        },
+        {
+          "slug": "seo_description",
+          "label": "Search description",
+          "type": "string"
+        },
+        {
+          "slug": "intro_heading",
+          "label": "Intro heading (*highlighted words*)",
+          "type": "string"
+        },
+        {
+          "slug": "read_more_label",
+          "label": "Read more button",
+          "type": "string"
+        },
+        {
+          "slug": "read_less_label",
+          "label": "Read less button",
+          "type": "string"
+        },
+        {
+          "slug": "collage_top",
+          "label": "Intro image, top",
+          "type": "image"
+        },
+        {
+          "slug": "collage_bottom",
+          "label": "Intro image, bottom",
+          "type": "image"
+        },
+        {
+          "slug": "collage_right",
+          "label": "Intro image, right",
+          "type": "image"
+        },
+        {
+          "slug": "values_heading",
+          "label": "Core values heading (*highlighted words*)",
+          "type": "string"
+        },
+        {
+          "slug": "values",
+          "label": "Core values",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "label",
+                "label": "Label",
+                "type": "string"
+              }
+            ],
+            "minItems": 6,
+            "maxItems": 6
+          }
+        },
+        {
+          "slug": "vision_title",
+          "label": "Vision title",
+          "type": "string"
+        },
+        {
+          "slug": "vision_text",
+          "label": "Vision",
+          "type": "text"
+        },
+        {
+          "slug": "mission_title",
+          "label": "Mission title",
+          "type": "string"
+        },
+        {
+          "slug": "mission_text",
+          "label": "Mission",
+          "type": "text"
+        },
+        {
+          "slug": "team_photo",
+          "label": "Team photo",
+          "type": "image"
+        },
+        {
+          "slug": "team_heading",
+          "label": "Team heading (*highlighted words*)",
+          "type": "string"
+        },
+        {
+          "slug": "team_text",
+          "label": "Team text",
+          "type": "text"
+        },
+        {
+          "slug": "certs_heading",
+          "label": "Quality heading (*highlighted words*)",
+          "type": "string"
+        },
+        {
+          "slug": "certs_text",
+          "label": "Quality text",
+          "type": "text"
+        },
+        {
+          "slug": "cert_logos",
+          "label": "Certification logos",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "image",
+                "label": "Logo",
+                "type": "image"
+              },
+              {
+                "slug": "alt",
+                "label": "Description",
+                "type": "string"
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3
+          }
+        },
+        {
+          "slug": "certificates",
+          "label": "Certificates",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "image",
+                "label": "Certificate",
+                "type": "image"
+              },
+              {
+                "slug": "alt",
+                "label": "Description",
+                "type": "string"
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        {
+          "slug": "milestones_heading",
+          "label": "Milestones heading (*highlighted words*)",
+          "type": "string"
+        },
+        {
+          "slug": "milestones_text",
+          "label": "Milestones text",
+          "type": "text"
+        },
+        {
+          "slug": "milestones",
+          "label": "Milestones",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "year",
+                "label": "Year",
+                "type": "string"
+              },
+              {
+                "slug": "text",
+                "label": "Text",
+                "type": "text"
+              },
+              {
+                "slug": "image",
+                "label": "Image",
+                "type": "image"
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 12
+          }
+        },
+        {
+          "slug": "esg_heading",
+          "label": "ESG heading (*highlighted words*)",
+          "type": "string"
+        },
+        {
+          "slug": "esg_text",
+          "label": "ESG text",
+          "type": "text"
+        },
+        {
+          "slug": "esg",
+          "label": "ESG panels",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "title",
+                "label": "Title",
+                "type": "string"
+              },
+              {
+                "slug": "bullets",
+                "label": "Points, one per line",
+                "type": "text"
+              },
+              {
+                "slug": "image",
+                "label": "Image",
+                "type": "image"
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3
+          }
+        }
+      ]
     }
   ],
   "menus": [
