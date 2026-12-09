@@ -1,16 +1,27 @@
-// A small client for a local EmDash site.
+// A small client for an EmDash site.
+// Local sites (localhost) use the development sign-in. Any other site needs a personal access token
+// (EMDASH_TOKEN) and an explicit ALLOW_REMOTE=yes; the token is never printed.
 
-export async function connect(base = process.env.BASE ?? 'http://localhost:4322') {
-  if (!['localhost', '127.0.0.1'].includes(new URL(base).hostname)) throw new Error('Local sites only: this uses the development sign-in.');
-  // First-time setup applies the seed; run it only on an empty database, because applying the seed again resets every menu.
-  const devBypass = (path) => fetch(base + path + '?redirect=/x', {redirect: 'manual'});
-  let signIn = await devBypass('/_emdash/api/auth/dev-bypass');
-  if (signIn.status === 409) signIn = await devBypass('/_emdash/api/setup/dev-bypass');
-  const cookie = signIn.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ');
-  const headers = {cookie, origin: base, 'X-EmDash-Request': '1'};
+export async function connect(base = process.env.BASE ?? 'http://localhost:4322', {
+  token = process.env.EMDASH_TOKEN, allowRemote = process.env.ALLOW_REMOTE, fetchImpl = fetch,
+} = {}) {
+  const local = ['localhost', '127.0.0.1'].includes(new URL(base).hostname);
+  let headers;
+  if (local) {
+    // First-time setup applies the seed; run it only on an empty database, because applying the seed again resets every menu.
+    const devBypass = (path) => fetchImpl(base + path + '?redirect=/x', {redirect: 'manual'});
+    let signIn = await devBypass('/_emdash/api/auth/dev-bypass');
+    if (signIn.status === 409) signIn = await devBypass('/_emdash/api/setup/dev-bypass');
+    const cookie = signIn.headers.getSetCookie().map((c) => c.split(';')[0]).join('; ');
+    headers = {cookie, origin: base, 'X-EmDash-Request': '1'};
+  } else {
+    if (allowRemote !== 'yes') throw new Error(`${new URL(base).host} is not a local site: set ALLOW_REMOTE=yes to use it.`);
+    if (!token) throw new Error(`${new URL(base).host} is not a local site: set EMDASH_TOKEN to a personal access token.`);
+    headers = {Authorization: `Bearer ${token}`, origin: new URL(base).origin, 'X-EmDash-Request': '1'};
+  }
 
   async function call(method, path, {json, form, allow404} = {}) {
-    const r = await fetch(base + '/_emdash/api' + path, {
+    const r = await fetchImpl(base + '/_emdash/api' + path, {
       method,
       headers: json ? {...headers, 'content-type': 'application/json'} : headers,
       body: form ?? (json && JSON.stringify(json)),

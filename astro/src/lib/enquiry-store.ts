@@ -21,7 +21,8 @@ const DELIVERY = ["email", "sheet"].flatMap((channel) => [
   `${channel}_provider_id TEXT`,
 ]);
 
-const TABLES = [
+/** The statements that create the two tables; the import script runs them before it writes. */
+export const ENQUIRY_TABLE_SQL = [
   `CREATE TABLE IF NOT EXISTS rf_enquiries (
     id INTEGER PRIMARY KEY,
     reference TEXT UNIQUE NOT NULL,
@@ -54,7 +55,7 @@ const ready = new WeakSet<D1Database>();
 /** Creates the two tables when they are missing; safe to call on every request. */
 export async function ensureEnquiryTables(db: D1Database): Promise<void> {
   if (ready.has(db)) return;
-  await db.batch(TABLES.map((sql) => db.prepare(sql)));
+  await db.batch(ENQUIRY_TABLE_SQL.map((sql) => db.prepare(sql)));
   ready.add(db);
 }
 
