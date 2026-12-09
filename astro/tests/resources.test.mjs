@@ -89,3 +89,35 @@ test('a new resource: file labels, rich text and materials; a catalogue without 
 test('category pages name their canonical address', async () => {
   for (const path of ['/blogs/articles', '/blogs/news', '/blogs/events']) assert.ok((await html(path)).includes(`rel="canonical" href="${path}"`), path);
 });
+
+test('catalogue PDFs open in the browser instead of downloading', async () => {
+  const catalogue = content.resources.find((r) => r.type === 'catalogue' && r.file_id && published(r));
+  const url = (await get(`/resources/${catalogue.slug}`)).headers.get('location');
+  const file = await fetch(base + url);
+  assert.equal(file.headers.get('content-type'), 'application/pdf');
+  assert.match(file.headers.get('content-disposition') ?? '', /^inline/);
+  assert.equal(file.headers.get('x-content-type-options'), 'nosniff');
+});
+
+test('the preview link of a draft article shows it', async () => {
+  const draft = content.resources.find((r) => r.type === 'article' && !published(r));
+  const {item} = await api(cookie, 'GET', `/content/resources/${draft.slug}`);
+  const {url} = await api(cookie, 'POST', `/content/resources/${item.id}/preview-url`, {});
+  const response = await fetch(new URL(url, base));
+  assert.equal(response.status, 200, url);
+  assert.ok(main(await response.text()).includes('Draft for client review'));
+});
+
+test('a picture or gallery added to an article is shown', async () => {
+  const picture = (await listAll(cookie, '/media')).find((m) => m.mimeType.startsWith('image/'));
+  const image = (key) => ({_type: 'image', _key: key, asset: {_ref: picture.id, url: `/_emdash/api/media/file/${picture.storageKey}`}, alt: `Alt ${key}`, caption: `Caption ${key}`});
+  const {item} = await api(cookie, 'POST', '/content/resources', {slug: `pictures-${Date.now()}`, data: {title: 'Pictures', type: 'article', content: [image('one'), {_type: 'gallery', _key: 'g', images: [image('two')]}]}});
+  try {
+    await api(cookie, 'POST', `/content/resources/${item.id}/publish`, {});
+    const body = main(await html(`/blogs/${item.slug}`));
+    for (const wanted of ['alt="Alt one"', 'Caption one', 'alt="Alt two"', picture.storageKey]) assert.ok(body.includes(wanted), wanted);
+  } finally {
+    await api(cookie, 'DELETE', `/content/resources/${item.id}`);
+    await api(cookie, 'DELETE', `/content/resources/${item.id}/permanent`);
+  }
+});

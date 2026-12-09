@@ -109,3 +109,30 @@ test('unpublishing and republishing keeps links made from the other end', async 
     }
   }
 });
+
+test('restoring an older category revision keeps its products and subcategories', async () => {
+  const stamp = `restore-${Date.now()}`;
+  const make = async (collection, body) => (await api(cookie, 'POST', `/content/${collection}`, body)).item;
+  const category = await make('categories', {slug: stamp, data: {title: 'Restore', description: 'first'}});
+  await publish('categories', category.id);
+  const product = await make('products', {slug: `${stamp}-p`, data: {title: 'Kept product'}, references: {categories: [category.id]}});
+  const child = await make('categories', {slug: `${stamp}-c`, data: {title: 'Kept child'}, references: {parent: [category.id]}});
+  try {
+    await publish('products', product.id);
+    await publish('categories', child.id);
+    const {items} = await api(cookie, 'GET', `/content/categories/${category.id}/revisions`);
+    await api(cookie, 'PUT', `/content/categories/${category.id}`, {data: {description: 'second'}});
+    await publish('categories', category.id);
+    await api(cookie, 'POST', `/revisions/${items.at(-1).id}/restore`, {});
+    await publish('categories', category.id);
+    const body = await page(`/categories/${category.slug}`);
+    assert.ok(body.includes('first'), 'the text was not restored');
+    assert.ok(body.includes(`href="/products/${product.slug}"`), 'the product link was lost');
+    assert.ok(body.includes(`href="/categories/${child.slug}"`), 'the subcategory was lost');
+  } finally {
+    for (const [collection, id] of [['products', product.id], ['categories', child.id], ['categories', category.id]]) {
+      await api(cookie, 'DELETE', `/content/${collection}/${id}`);
+      await api(cookie, 'DELETE', `/content/${collection}/${id}/permanent`);
+    }
+  }
+});

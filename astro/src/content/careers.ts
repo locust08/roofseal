@@ -1,4 +1,4 @@
-import { getEmDashCollection } from "emdash";
+import { getEmDashCollection, getEmDashEntry } from "emdash";
 import { byOrder, text, type Data } from "./catalogue";
 
 export type CareerPosition = {
@@ -23,7 +23,18 @@ export async function loadCareers(): Promise<CareerPosition[]> {
     all.push(...page.entries.map((entry) => entry.data as unknown as Data));
     if (!(cursor = page.nextCursor)) break;
   }
-  return all.sort(byOrder).map((data) => ({
+  return all.sort(byOrder).map(view);
+}
+
+/** One position a visitor, or this preview, may see. */
+export async function loadPosition(slug: string): Promise<CareerPosition | null> {
+  const { entry, error } = await getEmDashEntry("careers", slug);
+  if (error) throw error;
+  return entry ? view(entry.data as unknown as Data) : null;
+}
+
+function view(data: Data): CareerPosition {
+  return {
     id: data.id,
     slug: data.slug,
     title: text(data.title),
@@ -34,5 +45,5 @@ export async function loadCareers(): Promise<CareerPosition[]> {
     description: text(data.description),
     responsibilities: text(data.responsibilities),
     requirements: text(data.requirements),
-  }));
+  };
 }

@@ -9,7 +9,9 @@ const found = await loadResource(Astro.params.slug!);
 const resource = found?.resource;
 if (!found || !resource || resource.type === "gallery" || (resource.type === "catalogue" && !resource.file)) return new Response(null, { status: 404 });
 const canonical = resourceHref(resource);
-if (canonical !== `/resources/${resource.slug}`) return Astro.redirect(canonical, 308);
+// A preview link keeps its token on the way, and is not remembered as a permanent move.
+const preview = Astro.url.searchParams.has("_preview");
+if (canonical !== `/resources/${resource.slug}`) return Astro.redirect(preview ? canonical + Astro.url.search : canonical, preview ? 307 : 308);
 const site = await loadSite();
 ---
 <Base title={found.seo.title} description={found.seo.description}>

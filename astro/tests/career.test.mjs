@@ -41,3 +41,18 @@ test('a draft position is hidden, and writing needs a sign-in', async () => {
   const anonymous = await fetch(`${base}/_emdash/api/content/careers`, {method: 'POST', headers: {'content-type': 'application/json', 'X-EmDash-Request': '1', origin: base}, body: JSON.stringify({slug: 'nobody', data: {title: 'x'}})});
   assert.ok([401, 403].includes(anonymous.status), String(anonymous.status));
 });
+
+test('the preview link of a draft position shows it, and only with the link', async () => {
+  const {item} = await api(cookie, 'POST', '/content/careers', {slug: `draft-role-${Date.now()}`, data: {title: 'Unannounced role', summary: 'Soon'}});
+  try {
+    const {url} = await api(cookie, 'POST', `/content/careers/${item.id}/preview-url`, {});
+    const response = await fetch(new URL(url, base));
+    assert.equal(response.status, 200, url);
+    assert.ok((await response.text()).includes('Unannounced role'));
+    assert.equal((await fetch(`${base}/careers/${item.id}`)).status, 404);
+    assert.ok(!(await html('/career')).includes('Unannounced role'));
+  } finally {
+    await api(cookie, 'DELETE', `/content/careers/${item.id}`);
+    await api(cookie, 'DELETE', `/content/careers/${item.id}/permanent`);
+  }
+});

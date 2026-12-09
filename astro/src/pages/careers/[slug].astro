@@ -1,0 +1,17 @@
+---
+// The address EmDash gives a position, so that its preview link works.
+// Base comes first: it imports the global styles, which component styles must override.
+import Base from "../../layouts/Base.astro";
+import { CareerRoot } from "../../components/career/CareerRoot";
+import { loadCareers, loadPosition } from "../../content/careers";
+import { loadSite } from "../../content/site";
+
+const position = await loadPosition(Astro.params.slug!);
+if (!position) return new Response(null, { status: 404 });
+const [published, site] = await Promise.all([loadCareers(), loadSite()]);
+// The previewed version takes the place of the published one.
+const positions = [position, ...published.filter((other) => other.id !== position.id)];
+---
+<Base title="Careers" noindex>
+  <CareerRoot client:load site={site} pathname="/career" positions={positions} />
+</Base>
