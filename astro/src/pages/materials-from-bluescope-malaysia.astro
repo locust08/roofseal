@@ -1,0 +1,13 @@
+---
+// Base comes first: it imports the global styles, which component styles must override.
+import Base from "../layouts/Base.astro";
+import { MaterialsRoot } from "../components/materials/MaterialsRoot";
+import { loadMaterials } from "../content/materials";
+import { loadSite } from "../content/site";
+
+const [site, page] = await Promise.all([loadSite(), loadMaterials()]);
+if (!page) return new Response(null, { status: 404 });
+---
+<Base title={page.seo.title} description={page.seo.description} canonical="/materials-from-bluescope-malaysia">
+  <MaterialsRoot client:load site={site} pathname={Astro.url.pathname} page={page} />
+</Base>
