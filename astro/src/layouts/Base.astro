@@ -9,15 +9,17 @@ interface Props {
   description?: string;
   canonical?: string;
   noindex?: boolean;
+  /** The title as given, without the site name added. */
+  bare?: boolean;
 }
-const { title, description = "Metal roofing, doors and frames manufacturer in Malaysia.", canonical, noindex } = Astro.props;
+const { title, description = "Metal roofing, doors and frames manufacturer in Malaysia.", canonical, noindex, bare } = Astro.props;
 ---
 <!doctype html>
 <html lang="en" data-scroll-behavior="smooth" class="h-full antialiased">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} | Roofseal</title>
+    <title>{bare ? title : `${title} | Roofseal`}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
     {noindex && <meta name="robots" content="noindex, nofollow" />}

@@ -1000,7 +1000,7 @@
         },
         {
           "slug": "first_marker",
-          "label": "Marker open on load (marker key, empty for none)",
+          "label": "Marker open on load (marker key, or none)",
           "type": "string"
         },
         {
