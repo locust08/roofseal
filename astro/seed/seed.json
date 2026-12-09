@@ -342,6 +342,534 @@
           }
         }
       ]
+    },
+    {
+      "slug": "categories",
+      "label": "Categories",
+      "labelSingular": "Category",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "parent",
+          "label": "Parent category",
+          "type": "reference",
+          "validation": {
+            "relation": "category_tree",
+            "relationSide": "child"
+          }
+        },
+        {
+          "slug": "division",
+          "label": "Division",
+          "type": "select",
+          "validation": {
+            "options": [
+              "metal",
+              "doors"
+            ]
+          }
+        },
+        {
+          "slug": "display_order",
+          "label": "Display order",
+          "type": "integer"
+        },
+        {
+          "slug": "heading",
+          "label": "Heading",
+          "type": "string"
+        },
+        {
+          "slug": "description",
+          "label": "Description",
+          "type": "text"
+        },
+        {
+          "slug": "card_image",
+          "label": "Card image",
+          "type": "image"
+        },
+        {
+          "slug": "banner_image",
+          "label": "Banner image",
+          "type": "image"
+        },
+        {
+          "slug": "products",
+          "label": "Products",
+          "type": "reference",
+          "validation": {
+            "relation": "category_products",
+            "relationSide": "parent"
+          }
+        },
+        {
+          "slug": "faqs",
+          "label": "Questions",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "question",
+                "label": "Question",
+                "type": "string",
+                "required": true
+              },
+              {
+                "slug": "answer",
+                "label": "Answer",
+                "type": "text",
+                "required": true
+              },
+              {
+                "slug": "group",
+                "label": "Group",
+                "type": "select",
+                "options": [
+                  "metal",
+                  "shingles"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "slug": "info_columns",
+          "label": "Information columns",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "heading",
+                "label": "Heading (*highlight*)",
+                "type": "string"
+              },
+              {
+                "slug": "body",
+                "label": "Paragraphs",
+                "type": "text"
+              },
+              {
+                "slug": "bullets",
+                "label": "Bullets, one per line",
+                "type": "text"
+              },
+              {
+                "slug": "contact_after",
+                "label": "Text after the Contact us link",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "info_image",
+          "label": "Information image",
+          "type": "image"
+        },
+        {
+          "slug": "seo_title",
+          "label": "SEO title",
+          "type": "string"
+        },
+        {
+          "slug": "seo_description",
+          "label": "SEO description",
+          "type": "text"
+        },
+        {
+          "slug": "editorial_notes",
+          "label": "Editorial notes",
+          "type": "text"
+        },
+        {
+          "slug": "source_url",
+          "label": "Original address",
+          "type": "string"
+        }
+      ],
+      "urlPattern": "/categories/{slug}"
+    },
+    {
+      "slug": "products",
+      "label": "Products",
+      "labelSingular": "Product",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "sku",
+          "label": "SKU",
+          "type": "string"
+        },
+        {
+          "slug": "display_order",
+          "label": "Display order",
+          "type": "integer"
+        },
+        {
+          "slug": "description",
+          "label": "Description",
+          "type": "text"
+        },
+        {
+          "slug": "features",
+          "label": "Description bullets",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "text",
+                "label": "Bullet",
+                "type": "text",
+                "required": true
+              }
+            ]
+          }
+        },
+        {
+          "slug": "card_image",
+          "label": "Card image",
+          "type": "image"
+        },
+        {
+          "slug": "gallery",
+          "label": "Gallery",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "image",
+                "label": "Image",
+                "type": "image",
+                "required": true
+              }
+            ]
+          }
+        },
+        {
+          "slug": "catalogue",
+          "label": "Catalogue PDF",
+          "type": "file"
+        },
+        {
+          "slug": "specifications",
+          "label": "Specifications",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "label",
+                "label": "Label",
+                "type": "string",
+                "required": true
+              },
+              {
+                "slug": "value",
+                "label": "Value",
+                "type": "string",
+                "required": true
+              }
+            ]
+          }
+        },
+        {
+          "slug": "application",
+          "label": "Application table",
+          "type": "json"
+        },
+        {
+          "slug": "categories",
+          "label": "Categories",
+          "type": "reference",
+          "validation": {
+            "relation": "category_products",
+            "relationSide": "child"
+          }
+        },
+        {
+          "slug": "related",
+          "label": "Related products",
+          "type": "reference",
+          "validation": {
+            "relation": "related_products",
+            "relationSide": "parent"
+          }
+        },
+        {
+          "slug": "more_title",
+          "label": "More information title",
+          "type": "string"
+        },
+        {
+          "slug": "more_body",
+          "label": "More information text",
+          "type": "text"
+        },
+        {
+          "slug": "more_contact_after",
+          "label": "Text after the Contact us link",
+          "type": "string"
+        },
+        {
+          "slug": "seo_title",
+          "label": "SEO title",
+          "type": "string"
+        },
+        {
+          "slug": "seo_description",
+          "label": "SEO description",
+          "type": "text"
+        },
+        {
+          "slug": "editorial_notes",
+          "label": "Editorial notes",
+          "type": "text"
+        },
+        {
+          "slug": "source_url",
+          "label": "Original address",
+          "type": "string"
+        }
+      ],
+      "urlPattern": "/products/{slug}"
+    },
+    {
+      "slug": "resources",
+      "label": "Resources",
+      "labelSingular": "Resource",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "type",
+          "label": "Type",
+          "type": "select",
+          "validation": {
+            "options": [
+              "catalogue",
+              "material",
+              "article",
+              "gallery"
+            ]
+          }
+        },
+        {
+          "slug": "post_category",
+          "label": "Blog category",
+          "type": "select",
+          "validation": {
+            "options": [
+              "article",
+              "news",
+              "event"
+            ]
+          }
+        },
+        {
+          "slug": "excerpt",
+          "label": "Excerpt",
+          "type": "text"
+        },
+        {
+          "slug": "content",
+          "label": "Content",
+          "type": "portableText"
+        },
+        {
+          "slug": "file",
+          "label": "File",
+          "type": "file"
+        },
+        {
+          "slug": "cover_image",
+          "label": "Cover image",
+          "type": "image"
+        },
+        {
+          "slug": "images",
+          "label": "Images",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "image",
+                "label": "Image",
+                "type": "image",
+                "required": true
+              }
+            ]
+          }
+        },
+        {
+          "slug": "attachments",
+          "label": "Attachments",
+          "type": "blocks",
+          "validation": {
+            "allowedTypes": [
+              "attachment"
+            ]
+          }
+        },
+        {
+          "slug": "materials",
+          "label": "Materials",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "name",
+                "label": "Material",
+                "type": "string",
+                "required": true
+              },
+              {
+                "slug": "coating_mass",
+                "label": "Coating mass",
+                "type": "string"
+              },
+              {
+                "slug": "warranty",
+                "label": "Warranty",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        {
+          "slug": "products",
+          "label": "Products",
+          "type": "reference",
+          "validation": {
+            "relation": "resource_products",
+            "relationSide": "parent"
+          }
+        },
+        {
+          "slug": "seo_title",
+          "label": "SEO title",
+          "type": "string"
+        },
+        {
+          "slug": "seo_description",
+          "label": "SEO description",
+          "type": "text"
+        },
+        {
+          "slug": "editorial_notes",
+          "label": "Editorial notes",
+          "type": "text"
+        },
+        {
+          "slug": "source_url",
+          "label": "Original address",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "slug": "careers",
+      "label": "Career positions",
+      "labelSingular": "Career position",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "is_placeholder",
+          "label": "Placeholder position",
+          "type": "boolean"
+        },
+        {
+          "slug": "department",
+          "label": "Department",
+          "type": "string"
+        },
+        {
+          "slug": "location",
+          "label": "Location",
+          "type": "string"
+        },
+        {
+          "slug": "employment_type",
+          "label": "Employment type",
+          "type": "select",
+          "validation": {
+            "options": [
+              "full-time",
+              "part-time",
+              "contract",
+              "internship"
+            ]
+          }
+        },
+        {
+          "slug": "summary",
+          "label": "Summary",
+          "type": "text"
+        },
+        {
+          "slug": "description",
+          "label": "Job description",
+          "type": "text"
+        },
+        {
+          "slug": "responsibilities",
+          "label": "Job scope, one per line",
+          "type": "text"
+        },
+        {
+          "slug": "requirements",
+          "label": "Requirements, one per line",
+          "type": "text"
+        },
+        {
+          "slug": "display_order",
+          "label": "Display order",
+          "type": "integer"
+        },
+        {
+          "slug": "editorial_notes",
+          "label": "Editorial notes",
+          "type": "text"
+        }
+      ]
     }
   ],
   "menus": [
@@ -593,6 +1121,57 @@
           "type": "custom",
           "label": "Privacy Policy",
           "url": "/privacy-policy"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "slug": "category_tree",
+      "parentCollection": "categories",
+      "childCollection": "categories",
+      "parentLabel": "Parent category",
+      "childLabel": "Subcategories",
+      "maxParentsPerChild": 1
+    },
+    {
+      "slug": "category_products",
+      "parentCollection": "categories",
+      "childCollection": "products",
+      "parentLabel": "Categories",
+      "childLabel": "Products"
+    },
+    {
+      "slug": "related_products",
+      "parentCollection": "products",
+      "childCollection": "products",
+      "parentLabel": "Related from",
+      "childLabel": "Related products"
+    },
+    {
+      "slug": "resource_products",
+      "parentCollection": "resources",
+      "childCollection": "products",
+      "parentLabel": "Resources",
+      "childLabel": "Products"
+    }
+  ],
+  "blockTypes": [
+    {
+      "slug": "attachment",
+      "label": "Attachment",
+      "currentVersion": 1,
+      "versions": [
+        {
+          "version": 1,
+          "fields": [
+            {
+              "slug": "file",
+              "label": "File",
+              "type": "file",
+              "required": true
+            }
+          ]
         }
       ]
     }

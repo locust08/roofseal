@@ -3,7 +3,56 @@
 
 /// <reference types="emdash/locals" />
 
-import type { BylineSummary, ContentBylineCredit, TaxonomyTerm } from "emdash";
+import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock, ReferencePage } from "emdash";
+
+export interface Career {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  is_placeholder?: boolean;
+  department?: string;
+  location?: string;
+  employment_type?: "full-time" | "part-time" | "contract" | "internship";
+  summary?: string;
+  description?: string;
+  responsibilities?: string;
+  requirements?: string;
+  display_order?: number;
+  editorial_notes?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Category {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  division?: "metal" | "doors";
+  display_order?: number;
+  heading?: string;
+  description?: string;
+  card_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  banner_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  faqs?: { "question": string; "answer": string; "group"?: "metal" | "shingles" | null }[];
+  info_columns?: { "heading"?: string | null; "body"?: string | null; "bullets"?: string | null; "contact_after"?: string | null }[];
+  info_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  seo_title?: string;
+  seo_description?: string;
+  editorial_notes?: string;
+  source_url?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
 
 export interface PageAbout {
   id: string;
@@ -44,6 +93,72 @@ export interface PageAbout {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface Product {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  sku?: string;
+  display_order?: number;
+  description?: string;
+  features?: { "text": string }[];
+  card_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  gallery?: { "image": { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } }[];
+  catalogue?: { id: string; url?: string; src?: string; filename?: string; mimeType?: string; size?: number; provider?: string; meta?: Record<string, unknown> };
+  specifications?: { "label": string; "value": string }[];
+  application?: unknown;
+  more_title?: string;
+  more_body?: string;
+  more_contact_after?: string;
+  seo_title?: string;
+  seo_description?: string;
+  editorial_notes?: string;
+  source_url?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface ResourceAttachmentsAttachmentV1Block {
+  _type: "attachment";
+  _version: 1;
+  _key: string;
+  "file": { id: string; url?: string; src?: string; filename?: string; mimeType?: string; size?: number; provider?: string; meta?: Record<string, unknown> };
+}
+
+export type ResourceAttachmentsAttachmentBlock = ResourceAttachmentsAttachmentV1Block;
+
+export type ResourceAttachmentsBlock = ResourceAttachmentsAttachmentBlock;
+
+export interface Resource {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  type?: "catalogue" | "material" | "article" | "gallery";
+  post_category?: "article" | "news" | "event";
+  excerpt?: string;
+  content?: PortableTextBlock[];
+  file?: { id: string; url?: string; src?: string; filename?: string; mimeType?: string; size?: number; provider?: string; meta?: Record<string, unknown> };
+  cover_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  images?: { "image": { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } } }[];
+  attachments?: ResourceAttachmentsBlock[];
+  materials?: { "name": string; "coating_mass"?: string | null; "warranty"?: string | null }[];
+  seo_title?: string;
+  seo_description?: string;
+  editorial_notes?: string;
+  source_url?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface SiteSetting {
   id: string;
   slug: string | null;
@@ -72,9 +187,32 @@ export interface SiteSetting {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface CategoryReferences {
+  parent: ReferencePage<Category>;
+  products: ReferencePage<Product>;
+}
+
+export interface ProductReferences {
+  categories: ReferencePage<Category>;
+  related: ReferencePage<Product>;
+}
+
+export interface ResourceReferences {
+  products: ReferencePage<Product>;
+}
+
 declare module "emdash" {
   interface EmDashCollections {
+    careers: Career;
+    categories: Category;
     page_about: PageAbout;
+    products: Product;
+    resources: Resource;
     site_settings: SiteSetting;
+  }
+  interface EmDashCollectionReferences {
+    categories: CategoryReferences;
+    products: ProductReferences;
+    resources: ResourceReferences;
   }
 }
