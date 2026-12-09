@@ -18,6 +18,17 @@ Adding the ids to `wrangler.jsonc` makes local development use a new, empty data
 
 The account must be on Workers Paid: the upload is about 5.4 MiB gzip and the free plan stops at 3 MiB. `npm run check:bundle` prints the size and fails above 10 MiB.
 
+## Created on 9 December 2026 (account Eason CF Main, `e7c515dde995479daacd82ad79dfc3e8`)
+
+| Resource | Id |
+| --- | --- |
+| Worker `roofseal-astro` | `https://roofseal-astro.easondev.workers.dev`, first version `1d2fee0e-378f-4557-8913-3fca48d895d6` |
+| D1 `roofseal-astro` | `df4d0639-ef7b-4721-92b5-b586a89fab05` |
+| KV `roofseal-astro-session` | `624dd31244214c89a081b46bbe82c636` |
+| R2 `roofseal-astro-media` | (by name) |
+
+The ids are not committed in `wrangler.jsonc`: with a `database_id` there, local development and the test suite would use an empty local database. To deploy, add them to `wrangler.jsonc` (`"database_id"` on the D1 entry and `"kv_namespaces": [{ "binding": "SESSION", "id": "<id>" }]`), run `CLOUDFLARE_ACCOUNT_ID=<account> wrangler deploy --config dist/server/wrangler.json --var EMDASH_SITE_URL:<address>` after a build, then `git checkout astro/wrangler.jsonc`. The first deploy uploaded 345 assets (277 MB) in about 42 minutes; later deploys send only changed files.
+
 ## Variables and secrets
 
 | Name | Where | Value |

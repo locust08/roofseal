@@ -63,3 +63,20 @@ Method: for each page, scroll height, page width and the box (left, top, width, 
 - **Ruled acceptable:** the not-found page. Live shows the plain Next.js default ("404 | This page could not be found."); the new site shows its own styled page ("Page not found", "Back to Home"). Cost if wrong: one unstyled default page not copied.
 
 Interactions on the new site, headless: no page error on 24 routes at 1920; add to quote then remove; desktop product menu opens (4 category links); mobile navigation opens.
+
+## Deploy (9 December 2026)
+
+First deploy of Worker `roofseal-astro` to `https://roofseal-astro.easondev.workers.dev` with `EMDASH_SITE_URL` set to that address; D1 database empty, nothing imported. GET and POST checks from outside:
+
+| Check | Result |
+| --- | --- |
+| `/`, `/about`, `/contact-us` | 200 (bundled seed content) |
+| `/studio/enquiries` | 403 |
+| `/api/submit-enquiry` GET | 405 |
+| `/nope` | 404 |
+| POST from `https://evil.test`; POST with no origin | 403; 403 |
+| POST from the Worker's own origin, wrong content type | 415 (origin accepted, body refused) |
+| `/_image` on a static picture | 200 `image/webp` (the IMAGES binding works) |
+| `/_image` on a stored picture | 404: no media imported yet. Repeat after the import (runbook step 4) |
+
+Not set yet: `ENQUIRY_LIMIT_SECRET` and `ROOFSEAL_PROXY_SECRET` (secrets, set by the owner).
