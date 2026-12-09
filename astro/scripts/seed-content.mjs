@@ -63,7 +63,7 @@ const pages = [
   ['page_home', 'home', 'home-defaults.json'], ['page_why', 'why', 'why-defaults.json'],
   ['page_doors_frames', 'doors-frames', 'doors-frames-defaults.json'], ['page_metal_roofing', 'metal-roofing', 'metal-roofing-defaults.json'],
   ['page_roof_covering', 'roof-covering', 'roof-covering-defaults.json'], ['page_metal_roof_system', 'metal-roof-system', 'metal-roof-system-defaults.json'],
-  ['page_privacy', 'privacy', 'privacy-defaults.json'], ['page_terms', 'terms', 'terms-defaults.json'], ['page_careers', 'careers', 'careers-defaults.json'],
+  ['page_privacy', 'privacy', 'privacy-defaults.json'], ['page_terms', 'terms', 'terms-defaults.json'], ['page_careers', 'careers', 'careers-defaults.json'], ['page_contact', 'contact', 'contact-defaults.json'],
 ];
 for (const [collection, slug, file] of pages) {
   if (await exists(collection, slug)) continue;

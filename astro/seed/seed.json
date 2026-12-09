@@ -1732,6 +1732,134 @@
           "type": "number"
         }
       ]
+    },
+    {
+      "slug": "page_contact",
+      "label": "Contact and quote pages",
+      "labelSingular": "Contact and quote pages",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview"
+      ],
+      "urlPattern": "/contact-us",
+      "fields": [
+        {
+          "slug": "seo_title",
+          "label": "Contact page: browser title",
+          "type": "string"
+        },
+        {
+          "slug": "seo_description",
+          "label": "Contact page: search description",
+          "type": "text"
+        },
+        {
+          "slug": "quote_seo_title",
+          "label": "Quote list: browser title",
+          "type": "string"
+        },
+        {
+          "slug": "quote_seo_description",
+          "label": "Quote list: search description",
+          "type": "text"
+        },
+        {
+          "slug": "banner_title",
+          "label": "Contact page: banner title",
+          "type": "string"
+        },
+        {
+          "slug": "contact_eyebrow",
+          "label": "Contact page: small line above the heading",
+          "type": "string"
+        },
+        {
+          "slug": "contact_heading",
+          "label": "Contact page: heading",
+          "type": "string"
+        },
+        {
+          "slug": "contact_intro",
+          "label": "Contact page: intro",
+          "type": "text"
+        },
+        {
+          "slug": "contact_form_title",
+          "label": "Contact page: form title",
+          "type": "string"
+        },
+        {
+          "slug": "details_heading",
+          "label": "Contact page: company name above the address",
+          "type": "string"
+        },
+        {
+          "slug": "hours_heading",
+          "label": "Contact page: opening hours heading",
+          "type": "string"
+        },
+        {
+          "slug": "map_label",
+          "label": "Contact page: map link label",
+          "type": "string"
+        },
+        {
+          "slug": "quote_eyebrow",
+          "label": "Quote list: small line above the heading",
+          "type": "string"
+        },
+        {
+          "slug": "quote_heading",
+          "label": "Quote list: heading",
+          "type": "string"
+        },
+        {
+          "slug": "quote_intro",
+          "label": "Quote list: intro",
+          "type": "text"
+        },
+        {
+          "slug": "quote_products_title",
+          "label": "Quote list: selected products heading",
+          "type": "string"
+        },
+        {
+          "slug": "quote_empty_text",
+          "label": "Quote list: text when the list is empty",
+          "type": "text"
+        },
+        {
+          "slug": "quote_help_heading",
+          "label": "Quote list: help box heading",
+          "type": "string"
+        },
+        {
+          "slug": "quote_form_title",
+          "label": "Quote list: form title",
+          "type": "string"
+        },
+        {
+          "slug": "quote_form_blocked_text",
+          "label": "Quote list: text instead of the form when the list is empty",
+          "type": "text"
+        },
+        {
+          "slug": "success_title",
+          "label": "Thank-you heading (both pages)",
+          "type": "string"
+        },
+        {
+          "slug": "contact_success_text",
+          "label": "Contact page: thank-you text",
+          "type": "text"
+        },
+        {
+          "slug": "quote_success_text",
+          "label": "Quote list: thank-you text",
+          "type": "text"
+        }
+      ]
     }
   ],
   "menus": [

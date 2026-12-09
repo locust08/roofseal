@@ -7,7 +7,7 @@ let cookie;
 const seed = () => execFileSync('node', ['scripts/seed-content.mjs'], {cwd: new URL('..', import.meta.url), env: {...process.env, BASE: base}, encoding: 'utf8'});
 before(async () => { cookie = await adminCookie(); });
 
-const singles = {page_home: 'home', page_why: 'why', page_doors_frames: 'doors-frames', page_metal_roofing: 'metal-roofing', page_roof_covering: 'roof-covering', page_metal_roof_system: 'metal-roof-system', page_privacy: 'privacy', page_terms: 'terms', page_careers: 'careers'};
+const singles = {page_home: 'home', page_why: 'why', page_doors_frames: 'doors-frames', page_metal_roofing: 'metal-roofing', page_roof_covering: 'roof-covering', page_metal_roof_system: 'metal-roof-system', page_privacy: 'privacy', page_terms: 'terms', page_careers: 'careers', page_contact: 'contact'};
 const banners = ['careers', 'portfolio', 'resources', 'catalogues', 'blogs', 'articles', 'news', 'events', 'bluescope'];
 
 test('seeding publishes every fixed page, banner and project', async () => {

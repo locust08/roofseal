@@ -135,6 +135,41 @@ export interface PageCareer {
   terms?: Record<string, TaxonomyTerm[]>;
 }
 
+export interface PageContact {
+  id: string;
+  slug: string | null;
+  status: string;
+  seo_title?: string;
+  seo_description?: string;
+  quote_seo_title?: string;
+  quote_seo_description?: string;
+  banner_title?: string;
+  contact_eyebrow?: string;
+  contact_heading?: string;
+  contact_intro?: string;
+  contact_form_title?: string;
+  details_heading?: string;
+  hours_heading?: string;
+  map_label?: string;
+  quote_eyebrow?: string;
+  quote_heading?: string;
+  quote_intro?: string;
+  quote_products_title?: string;
+  quote_empty_text?: string;
+  quote_help_heading?: string;
+  quote_form_title?: string;
+  quote_form_blocked_text?: string;
+  success_title?: string;
+  contact_success_text?: string;
+  quote_success_text?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 export interface PageDoorsFrame {
   id: string;
   slug: string | null;
@@ -437,6 +472,7 @@ declare module "emdash" {
     page_about: PageAbout;
     page_banners: PageBanner;
     page_careers: PageCareer;
+    page_contact: PageContact;
     page_doors_frames: PageDoorsFrame;
     page_home: PageHome;
     page_metal_roof_system: PageMetalRoofSystem;

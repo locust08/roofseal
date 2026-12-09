@@ -65,6 +65,7 @@ const pages = {
   page_privacy: ['sections'],
   page_terms: ['sections'],
   page_careers: ['benefits'],
+  page_contact: [],
   page_banners: [],
   projects: [],
 };
