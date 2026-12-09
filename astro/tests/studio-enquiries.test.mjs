@@ -5,17 +5,19 @@ import {adminCookie, api, base, listAll, sqlLocal} from './helpers.mjs';
 
 let admin, product;
 const made = [];
+// A request that follows a slow command can land on a keep-alive connection the dev server has just closed; every request here is safe to repeat.
+const send = async (url, init) => { try { return await fetch(url, init); } catch (e) { if (e.cause?.code !== 'ECONNRESET' && e.cause?.code !== 'UND_ERR_SOCKET') throw e; return fetch(url, init); } };
 const enquiry = (extra = {}) => ({reference: randomUUID(), kind: 'contact', name: 'Studio Tester', email: 'studio@example.test', phone: '0123456789', company: 'Studio Co', message: 'Please call me', enquiryType: 'General Enquiry', consent: true, website: '', ...extra});
 async function submit(body) {
   sqlLocal('DELETE FROM rf_enquiry_limits');
-  const r = await fetch(base + '/api/submit-enquiry', {method: 'POST', headers: {origin: base, 'content-type': 'application/json'}, body: JSON.stringify(body)});
+  const r = await send(base + '/api/submit-enquiry', {method: 'POST', headers: {origin: base, 'content-type': 'application/json'}, body: JSON.stringify(body)});
   assert.equal(r.status, 201, await r.clone().text());
   made.push(body.reference);
   return sqlLocal(`SELECT id FROM rf_enquiries WHERE reference = '${body.reference}'`)[0].id;
 }
 const row = (id) => sqlLocal(`SELECT * FROM rf_enquiries WHERE id = ${id}`)[0];
-const get = (path, cookie) => fetch(base + path, {headers: cookie ? {cookie} : {}, redirect: 'manual'});
-const act = (id, fields, {cookie = admin, origin = base} = {}) => fetch(`${base}/studio/enquiries/${id}`, {
+const get = (path, cookie) => send(base + path, {headers: cookie ? {cookie} : {}, redirect: 'manual'});
+const act = (id, fields, {cookie = admin, origin = base} = {}) => send(`${base}/studio/enquiries/${id}`, {
   method: 'POST', redirect: 'manual',
   headers: {...(cookie ? {cookie} : {}), ...(origin ? {origin} : {}), 'content-type': 'application/x-www-form-urlencoded'},
   body: new URLSearchParams(fields).toString(),
