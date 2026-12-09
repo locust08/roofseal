@@ -5,7 +5,9 @@ import {adminCookie, api, base, listAll, sqlLocal} from './helpers.mjs';
 
 const URL_ = base + '/api/submit-enquiry';
 let cookie, product;
-const post = (body, {origin = base, type = 'application/json', headers = {}} = {}) => fetch(URL_, {method: 'POST', headers: {...(origin ? {origin} : {}), 'content-type': type, ...headers}, body: typeof body === 'string' ? body : JSON.stringify(body)});
+// The dev server closes idle keep-alive sockets; one retry on a reset is safe because the route answers a repeat with 200.
+const send = async (init) => { try { return await fetch(URL_, init); } catch (e) { if (e.cause?.code !== 'ECONNRESET' && e.cause?.code !== 'UND_ERR_SOCKET') throw e; return fetch(URL_, init); } };
+const post = (body, {origin = base, type = 'application/json', headers = {}} = {}) => send({method: 'POST', headers: {...(origin ? {origin} : {}), 'content-type': type, ...headers}, body: typeof body === 'string' ? body : JSON.stringify(body)});
 const contact = (extra = {}) => ({reference: randomUUID(), kind: 'contact', name: 'QA Contact', email: 'qa@example.test', phone: '0123456789', company: 'QA Co', message: 'Hello, testing', enquiryType: 'General Enquiry', consent: true, website: '', ...extra});
 const quote = (extra = {}) => contact({kind: 'quote', enquiryType: undefined, state: 'Selangor', projectType: 'Residential', productSlugs: [product.slug], ...extra});
 const rows = (reference) => sqlLocal(`SELECT * FROM rf_enquiries WHERE reference = '${reference}'`);
