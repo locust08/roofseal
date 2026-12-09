@@ -1,0 +1,27 @@
+import type { Site } from "../../content/types";
+import { Banner, Breadcrumbs, Cta } from "../shared/ui";
+import { Heading, Plain } from "../shared/Text";
+import type { PortfolioProps } from "./PortfolioRoot";
+import styles from "./portfolio.module.css";
+
+export function PortfolioPage({ site, division, divisions, banner, bannerImage, heading, intro, title }: PortfolioProps & { site: Site }) {
+  const { edit } = banner;
+  return <main>
+    <Breadcrumbs items={[{ label: "Portfolio", href: "/#projects" }, { label: division.title }]} />
+    <Banner title={title} node="28352:1837" imageSrc={bannerImage || undefined} edit={edit.title} />
+    <section className={`wide ${styles.portfolio}`}>
+      <Heading value={heading} edit={edit.heading} />
+      <Plain value={intro} edit={edit.intro} />
+      <nav aria-label="Portfolio division" className={styles.filters}>
+        {divisions.map((item) => <a key={item.slug} href={`/portfolio/${item.slug}`} aria-current={item.slug === division.slug ? "page" : undefined}>{item.title}</a>)}
+      </nav>
+      <div className={styles.grid}>
+        {division.projects.map((project) => <article data-fade key={project.id}>
+          {project.image && <img src={project.image} alt={project.alt} />}
+          <div><h3>{project.title}</h3><p>{project.location}</p></div>
+        </article>)}
+      </div>
+    </section>
+    <Cta site={site} />
+  </main>;
+}
