@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "emdash": { "seed": "seed/seed.json" },
-  "scripts": { "dev": "astro dev", "build": "astro build" },
+  "scripts": { "dev": "astro dev", "build": "astro build",
+    "deploy": "astro build && wrangler deploy --var EMDASH_SITE_URL:https://roofseal-spike-proxy.easondev.workers.dev" },
   "dependencies": {
     "@astrojs/cloudflare": "^14.3.1",
     "@astrojs/react": "^7.0.0",
