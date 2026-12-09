@@ -1,0 +1,12 @@
+---
+import { getEmDashEntry } from "emdash";
+import { Note } from "../../components/Note";
+
+const { slug } = Astro.params;
+const { entry } = await getEmDashEntry("notes", slug!);
+if (!entry) return new Response("Not found", { status: 404 });
+---
+<html lang="en">
+  <head><meta charset="utf-8" /><title>{entry.data.title}</title></head>
+  <body><Note client:load title={entry.data.title} /></body>
+</html>

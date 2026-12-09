@@ -15,6 +15,7 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     "temp/**",
+    "spikes/**",
     ".data/**",
     "src/payload-types.ts",
     "src/app/(payload)/admin/importMap.ts",

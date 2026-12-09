@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "roofseal-spike",
+  "main": "./src/worker.ts",
+  "compatibility_date": "2026-10-23",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [{ "binding": "DB", "database_name": "roofseal-spike" }],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "roofseal-spike-media" }]
+}
