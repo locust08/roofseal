@@ -1,3 +1,4 @@
+import {execFileSync} from 'node:child_process';
 export const base = process.env.ASTRO_BASE ?? 'http://localhost:4322';
 export const html = async (path, headers) => (await fetch(base + path, {headers})).text();
 
@@ -51,4 +52,10 @@ export async function withEntry(cookie, collection, slug, data, check) {
   };
   await put(data);
   try { await check(); } finally { await put(Object.fromEntries(Object.keys(data).map((key) => [key, before[key] ?? null]))); }
+}
+
+// Run SQL against the local D1 database the dev server uses (rows of the last statement).
+export function sqlLocal(sql) {
+  const out = execFileSync('node_modules/.bin/wrangler', ['d1', 'execute', 'DB', '--local', '--json', '--command', sql], {cwd: new URL('..', import.meta.url), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26});
+  return JSON.parse(out).at(-1).results ?? [];
 }
