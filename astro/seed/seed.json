@@ -409,8 +409,8 @@
           "label": "Products",
           "type": "reference",
           "validation": {
-            "relation": "category_products",
-            "relationSide": "parent"
+            "relation": "product_categories",
+            "relationSide": "child"
           }
         },
         {
@@ -602,8 +602,8 @@
           "label": "Categories",
           "type": "reference",
           "validation": {
-            "relation": "category_products",
-            "relationSide": "child"
+            "relation": "product_categories",
+            "relationSide": "parent"
           }
         },
         {
@@ -1135,11 +1135,11 @@
       "maxParentsPerChild": 1
     },
     {
-      "slug": "category_products",
-      "parentCollection": "categories",
-      "childCollection": "products",
-      "parentLabel": "Categories",
-      "childLabel": "Products"
+      "slug": "product_categories",
+      "parentCollection": "products",
+      "childCollection": "categories",
+      "parentLabel": "Products",
+      "childLabel": "Categories"
     },
     {
       "slug": "related_products",

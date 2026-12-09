@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {before, test} from 'node:test';
-import {adminCookie, api, base, html} from './helpers.mjs';
+import {adminCookie, api, base, html, listAll} from './helpers.mjs';
 
 const live = process.env.BASELINE ?? 'https://roofseal.sites.locus-t.com';
 // Visible text of <main> and <footer>, ignoring whitespace.
@@ -58,7 +58,7 @@ test('markup typed into a field is shown as text', () => withData({team_text: '<
 }));
 
 test('running the content script again keeps edits and adds no media', () => withData({team_text: 'Edited by an editor'}, async () => {
-  const count = async () => (await api(cookie, 'GET', '/media?limit=100')).items.length;
+  const count = async () => (await listAll(cookie, '/media')).length;
   const media = await count();
   seed();
   assert.equal((await entry()).data.team_text, 'Edited by an editor');
@@ -80,7 +80,7 @@ test('running the content script again keeps menu changes', async () => {
 
 // The script uploads every image again when it has to recreate the page.
 test('recreating the About entry adds no media', async () => {
-  const count = async () => (await api(cookie, 'GET', '/media?limit=100')).items.length;
+  const count = async () => (await listAll(cookie, '/media')).length;
   const media = await count();
   await api(cookie, 'PUT', '/content/page_about/about', {slug: 'about-kept'});
   try {

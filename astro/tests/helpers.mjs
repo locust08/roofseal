@@ -22,3 +22,13 @@ export async function api(cookie, method, path, body) {
   if (!r.ok) throw new Error(`${method} ${path}: ${r.status} ${JSON.stringify(json).slice(0, 300)}`);
   return json.data;
 }
+
+// Every item of a paginated list.
+export async function listAll(cookie, path) {
+  const items = [];
+  for (let cursor; ;) {
+    const page = await api(cookie, 'GET', `${path}${path.includes('?') ? '&' : '?'}limit=100${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`);
+    items.push(...page.items);
+    if (!(cursor = page.nextCursor)) return items;
+  }
+}

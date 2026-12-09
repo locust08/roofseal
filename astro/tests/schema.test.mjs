@@ -26,7 +26,7 @@ test('a product links to categories and is listed from the category end', async 
     await publish('categories', category.id);
     const product = await create('products', {title: 'Test product'}, {references: {categories: [category.id]}});
     await publish('products', product.id);
-    const listed = await api(cookie, 'GET', `/content/categories/${category.id}/references/category_products/children`);
+    const listed = await api(cookie, 'GET', `/content/categories/${category.id}/references/product_categories/parents`);
     assert.match(JSON.stringify(listed), new RegExp(product.id));
   } finally { await cleanup(); }
 });
