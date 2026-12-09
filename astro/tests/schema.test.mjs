@@ -54,3 +54,36 @@ test('all four collections exist and keep drafts private', async () => {
     assert.equal((await fetch(`${base}/_emdash/api/content/${collection}`)).status, 401, collection);
   }
 });
+
+const pages = {
+  page_home: ['hero_cards', 'credentials', 'markers', 'divisions', 'brands'],
+  page_why: ['benefits'],
+  page_doors_frames: ['categories'],
+  page_metal_roofing: [],
+  page_roof_covering: [],
+  page_metal_roof_system: ['types'],
+  page_privacy: ['sections'],
+  page_terms: ['sections'],
+  page_careers: ['benefits'],
+  page_banners: [],
+  projects: [],
+};
+
+test('every page collection exists, with drafts, revisions, preview and its lists', async () => {
+  for (const [collection, lists] of Object.entries(pages)) {
+    const {item: info} = await api(cookie, 'GET', `/schema/collections/${collection}?includeFields=true`);
+    for (const feature of ['drafts', 'revisions', 'preview']) assert.ok(info.supports.includes(feature), `${collection} ${feature}`);
+    for (const list of lists) assert.equal(info.fields.find((f) => f.slug === list)?.type, 'repeater', `${collection}.${list}`);
+  }
+});
+
+test('a project needs only a title', async () => {
+  try {
+    await create('projects', {title: 'Test project'});
+    await assert.rejects(create('projects', {location: 'Nowhere'}));
+  } finally { await cleanup(); }
+});
+
+test('page collections keep drafts private', async () => {
+  for (const collection of Object.keys(pages)) assert.equal((await fetch(`${base}/_emdash/api/content/${collection}`)).status, 401, collection);
+});

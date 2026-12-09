@@ -37,3 +37,48 @@ if (!(await exists('page_about', 'about'))) {
   for (const row of data.esg) row.image = await image(row.image, row.title);
   await create('page_about', 'about', data);
 }
+
+// Pages added in the pages-and-projects stage. Same rule: only what is missing is created.
+const schema = JSON.parse(await readFile(new URL('../seed/seed.json', import.meta.url), 'utf8'));
+const fieldsOf = (collection) => schema.collections.find((c) => c.slug === collection).fields;
+
+// Bundled image paths become media records, wherever the schema says the field is an image.
+async function withImages(fields, value, alt) {
+  const out = {...value};
+  for (const field of fields) {
+    const current = out[field.slug];
+    if (field.type === 'image' && typeof current === 'string' && current) out[field.slug] = await image(current, alt || field.label);
+    if (field.type === 'repeater' && Array.isArray(current)) {
+      out[field.slug] = [];
+      for (const row of current) {
+        out[field.slug].push(await withImages(field.validation.subFields, row, row.label || row.title || row.name || row.alt || row.year || field.label));
+      }
+    }
+  }
+  return out;
+}
+const nonEmpty = (data) => Object.fromEntries(Object.entries(data).filter(([, v]) => v !== ''));
+
+const pages = [
+  ['page_home', 'home', 'home-defaults.json'], ['page_why', 'why', 'why-defaults.json'],
+  ['page_doors_frames', 'doors-frames', 'doors-frames-defaults.json'], ['page_metal_roofing', 'metal-roofing', 'metal-roofing-defaults.json'],
+  ['page_roof_covering', 'roof-covering', 'roof-covering-defaults.json'], ['page_metal_roof_system', 'metal-roof-system', 'metal-roof-system-defaults.json'],
+  ['page_privacy', 'privacy', 'privacy-defaults.json'], ['page_terms', 'terms', 'terms-defaults.json'], ['page_careers', 'careers', 'careers-defaults.json'],
+];
+for (const [collection, slug, file] of pages) {
+  if (await exists(collection, slug)) continue;
+  await create(collection, slug, await withImages(fieldsOf(collection), await read(file)));
+}
+
+const bannerDefaults = await read('banners-defaults.json');
+for (const [slug, data] of Object.entries(bannerDefaults)) {
+  if (await exists('page_banners', slug)) continue;
+  await create('page_banners', slug, await withImages(fieldsOf('page_banners'), nonEmpty(data), data.title));
+}
+
+const slugify = (text) => text.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+for (const project of await read('projects-defaults.json')) {
+  const slug = slugify(project.title);
+  if (await exists('projects', slug)) continue;
+  await create('projects', slug, await withImages(fieldsOf('projects'), project, project.title));
+}

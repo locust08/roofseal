@@ -894,6 +894,844 @@
           "type": "text"
         }
       ]
+    },
+    {
+      "slug": "page_home",
+      "label": "Home page",
+      "labelSingular": "Home page",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview"
+      ],
+      "urlPattern": "/",
+      "fields": [
+        {
+          "slug": "seo_title",
+          "label": "Browser title",
+          "type": "string"
+        },
+        {
+          "slug": "seo_description",
+          "label": "Search description",
+          "type": "string"
+        },
+        {
+          "slug": "hero_eyebrow",
+          "label": "Hero line",
+          "type": "string"
+        },
+        {
+          "slug": "hero_heading",
+          "label": "Hero heading (*highlighted words*)",
+          "type": "string"
+        },
+        {
+          "slug": "hero_cards",
+          "label": "Hero cards",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "label",
+                "label": "Label",
+                "type": "string"
+              },
+              {
+                "slug": "image",
+                "label": "Image",
+                "type": "image"
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        {
+          "slug": "credentials",
+          "label": "Credentials",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "image",
+                "label": "Icon",
+                "type": "image"
+              },
+              {
+                "slug": "label",
+                "label": "Label (new line allowed)",
+                "type": "text"
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3
+          }
+        },
+        {
+          "slug": "intro_heading",
+          "label": "Intro heading (*highlighted words*)",
+          "type": "string"
+        },
+        {
+          "slug": "read_more_label",
+          "label": "Read more label",
+          "type": "string"
+        },
+        {
+          "slug": "read_less_label",
+          "label": "Read less label",
+          "type": "string"
+        },
+        {
+          "slug": "about_link_label",
+          "label": "About link label",
+          "type": "string"
+        },
+        {
+          "slug": "building_heading",
+          "label": "Building heading",
+          "type": "string"
+        },
+        {
+          "slug": "building_text",
+          "label": "Building text",
+          "type": "text"
+        },
+        {
+          "slug": "first_marker",
+          "label": "Marker open on load (marker key, empty for none)",
+          "type": "string"
+        },
+        {
+          "slug": "markers",
+          "label": "Building markers (positions are fixed)",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "key",
+                "label": "Marker key",
+                "type": "string"
+              },
+              {
+                "slug": "label",
+                "label": "Label",
+                "type": "string"
+              },
+              {
+                "slug": "image",
+                "label": "Image",
+                "type": "image"
+              },
+              {
+                "slug": "target_type",
+                "label": "Links to",
+                "type": "select",
+                "validation": {
+                  "options": [
+                    "category",
+                    "product"
+                  ]
+                }
+              },
+              {
+                "slug": "target_slug",
+                "label": "Slug of the category or product",
+                "type": "string"
+              }
+            ],
+            "minItems": 11,
+            "maxItems": 11
+          }
+        },
+        {
+          "slug": "divisions_heading",
+          "label": "Divisions heading",
+          "type": "string"
+        },
+        {
+          "slug": "divisions_text",
+          "label": "Divisions text",
+          "type": "text"
+        },
+        {
+          "slug": "divisions",
+          "label": "Divisions",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "title",
+                "label": "Title",
+                "type": "string"
+              },
+              {
+                "slug": "text",
+                "label": "Text",
+                "type": "text"
+              },
+              {
+                "slug": "image",
+                "label": "Image",
+                "type": "image"
+              },
+              {
+                "slug": "hover_image",
+                "label": "Image on hover",
+                "type": "image"
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        {
+          "slug": "brands_heading",
+          "label": "Brands heading",
+          "type": "string"
+        },
+        {
+          "slug": "brands",
+          "label": "Brands",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "title",
+                "label": "Title",
+                "type": "string"
+              },
+              {
+                "slug": "name",
+                "label": "Brand name",
+                "type": "string"
+              },
+              {
+                "slug": "text",
+                "label": "Text",
+                "type": "text"
+              },
+              {
+                "slug": "image",
+                "label": "Image",
+                "type": "image"
+              },
+              {
+                "slug": "hover_image",
+                "label": "Image on hover",
+                "type": "image"
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 4
+          }
+        },
+        {
+          "slug": "projects_heading",
+          "label": "Projects heading (*highlighted words*)",
+          "type": "string"
+        },
+        {
+          "slug": "projects_text",
+          "label": "Projects text",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "slug": "page_why",
+      "label": "Why Roofseal page",
+      "labelSingular": "Why Roofseal page",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview"
+      ],
+      "urlPattern": "/why-roofseal",
+      "fields": [
+        {
+          "slug": "seo_title",
+          "label": "Browser title",
+          "type": "string"
+        },
+        {
+          "slug": "seo_description",
+          "label": "Search description",
+          "type": "string"
+        },
+        {
+          "slug": "banner_title",
+          "label": "Banner title",
+          "type": "string"
+        },
+        {
+          "slug": "banner_image",
+          "label": "Banner image (finished artwork)",
+          "type": "image"
+        },
+        {
+          "slug": "intro_heading",
+          "label": "Intro heading (*highlighted words*)",
+          "type": "string"
+        },
+        {
+          "slug": "intro_text",
+          "label": "Intro text",
+          "type": "text"
+        },
+        {
+          "slug": "benefits",
+          "label": "Benefits",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "title",
+                "label": "Title",
+                "type": "string"
+              },
+              {
+                "slug": "text",
+                "label": "Text",
+                "type": "text"
+              },
+              {
+                "slug": "icon",
+                "label": "Icon name",
+                "type": "string"
+              }
+            ],
+            "minItems": 9,
+            "maxItems": 9
+          }
+        }
+      ]
+    },
+    {
+      "slug": "page_doors_frames",
+      "label": "Doors & Frames page",
+      "labelSingular": "Doors & Frames page",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview"
+      ],
+      "urlPattern": "/doors-frames-division",
+      "fields": [
+        {
+          "slug": "seo_title",
+          "label": "Browser title",
+          "type": "string"
+        },
+        {
+          "slug": "seo_description",
+          "label": "Search description",
+          "type": "string"
+        },
+        {
+          "slug": "banner_title",
+          "label": "Banner title",
+          "type": "string"
+        },
+        {
+          "slug": "banner_image",
+          "label": "Banner image (finished artwork)",
+          "type": "image"
+        },
+        {
+          "slug": "intro_heading",
+          "label": "Intro heading (*highlighted words*)",
+          "type": "string"
+        },
+        {
+          "slug": "intro_text",
+          "label": "Intro text (blank line between paragraphs)",
+          "type": "text"
+        },
+        {
+          "slug": "categories",
+          "label": "Category cards",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "title",
+                "label": "Title",
+                "type": "string"
+              },
+              {
+                "slug": "image",
+                "label": "Image",
+                "type": "image"
+              },
+              {
+                "slug": "category",
+                "label": "Category slug",
+                "type": "string"
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      ]
+    },
+    {
+      "slug": "page_metal_roofing",
+      "label": "Metal Roofing Division page",
+      "labelSingular": "Metal Roofing Division page",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview"
+      ],
+      "urlPattern": "/metal-roofing-division",
+      "fields": [
+        {
+          "slug": "seo_title",
+          "label": "Browser title",
+          "type": "string"
+        },
+        {
+          "slug": "seo_description",
+          "label": "Search description",
+          "type": "string"
+        },
+        {
+          "slug": "banner_title",
+          "label": "Banner title",
+          "type": "string"
+        },
+        {
+          "slug": "banner_image",
+          "label": "Banner image (finished artwork)",
+          "type": "image"
+        },
+        {
+          "slug": "intro_heading",
+          "label": "Intro heading (*highlighted words*)",
+          "type": "string"
+        },
+        {
+          "slug": "intro_text",
+          "label": "Intro text (blank line between paragraphs)",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "slug": "page_roof_covering",
+      "label": "Roof Covering page",
+      "labelSingular": "Roof Covering page",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview"
+      ],
+      "urlPattern": "/roof-covering",
+      "fields": [
+        {
+          "slug": "seo_title",
+          "label": "Browser title",
+          "type": "string"
+        },
+        {
+          "slug": "seo_description",
+          "label": "Search description",
+          "type": "string"
+        },
+        {
+          "slug": "banner_title",
+          "label": "Banner title",
+          "type": "string"
+        },
+        {
+          "slug": "banner_image",
+          "label": "Banner image (finished artwork)",
+          "type": "image"
+        },
+        {
+          "slug": "intro_heading",
+          "label": "Intro heading (*highlighted words*)",
+          "type": "string"
+        },
+        {
+          "slug": "faq_metal_heading",
+          "label": "Metal roofing questions heading (*highlighted words*)",
+          "type": "string"
+        },
+        {
+          "slug": "faq_shingles_heading",
+          "label": "Shingles questions heading (*highlighted words*)",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "slug": "page_metal_roof_system",
+      "label": "Metal Roof System page",
+      "labelSingular": "Metal Roof System page",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview"
+      ],
+      "urlPattern": "/metal-roof-system",
+      "fields": [
+        {
+          "slug": "seo_title",
+          "label": "Browser title",
+          "type": "string"
+        },
+        {
+          "slug": "seo_description",
+          "label": "Search description",
+          "type": "string"
+        },
+        {
+          "slug": "banner_title",
+          "label": "Banner title",
+          "type": "string"
+        },
+        {
+          "slug": "banner_image",
+          "label": "Banner image (finished artwork)",
+          "type": "image"
+        },
+        {
+          "slug": "intro_heading",
+          "label": "Intro heading (*highlighted words*)",
+          "type": "string"
+        },
+        {
+          "slug": "more_title",
+          "label": "Information heading (*highlighted words*)",
+          "type": "string"
+        },
+        {
+          "slug": "more_text",
+          "label": "Information text",
+          "type": "text"
+        },
+        {
+          "slug": "types_title",
+          "label": "Types heading (*highlighted words*)",
+          "type": "string"
+        },
+        {
+          "slug": "types",
+          "label": "Profile types",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "text",
+                "label": "Text",
+                "type": "text"
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 4
+          }
+        }
+      ]
+    },
+    {
+      "slug": "page_privacy",
+      "label": "Privacy Policy page",
+      "labelSingular": "Privacy Policy page",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview"
+      ],
+      "urlPattern": "/privacy-policy",
+      "fields": [
+        {
+          "slug": "seo_title",
+          "label": "Browser title",
+          "type": "string"
+        },
+        {
+          "slug": "seo_description",
+          "label": "Search description",
+          "type": "string"
+        },
+        {
+          "slug": "banner_title",
+          "label": "Banner title",
+          "type": "string"
+        },
+        {
+          "slug": "heading",
+          "label": "Heading",
+          "type": "string"
+        },
+        {
+          "slug": "intro",
+          "label": "Intro",
+          "type": "text"
+        },
+        {
+          "slug": "sections",
+          "label": "Sections (numbered in order)",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "title",
+                "label": "Title",
+                "type": "string"
+              },
+              {
+                "slug": "paragraphs",
+                "label": "Paragraphs (blank line between)",
+                "type": "text"
+              }
+            ],
+            "minItems": 1,
+            "maxItems": 20
+          }
+        }
+      ]
+    },
+    {
+      "slug": "page_terms",
+      "label": "Terms & Conditions page",
+      "labelSingular": "Terms & Conditions page",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview"
+      ],
+      "urlPattern": "/terms-and-conditions",
+      "fields": [
+        {
+          "slug": "seo_title",
+          "label": "Browser title",
+          "type": "string"
+        },
+        {
+          "slug": "seo_description",
+          "label": "Search description",
+          "type": "string"
+        },
+        {
+          "slug": "banner_title",
+          "label": "Banner title",
+          "type": "string"
+        },
+        {
+          "slug": "heading",
+          "label": "Heading",
+          "type": "string"
+        },
+        {
+          "slug": "intro",
+          "label": "Intro",
+          "type": "text"
+        },
+        {
+          "slug": "sections",
+          "label": "Sections (numbered in order)",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "title",
+                "label": "Title",
+                "type": "string"
+              },
+              {
+                "slug": "paragraphs",
+                "label": "Paragraphs (blank line between)",
+                "type": "text"
+              }
+            ],
+            "minItems": 1,
+            "maxItems": 20
+          }
+        }
+      ]
+    },
+    {
+      "slug": "page_careers",
+      "label": "Careers page",
+      "labelSingular": "Careers page",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview"
+      ],
+      "urlPattern": "/career",
+      "fields": [
+        {
+          "slug": "seo_title",
+          "label": "Browser title",
+          "type": "string"
+        },
+        {
+          "slug": "seo_description",
+          "label": "Search description",
+          "type": "string"
+        },
+        {
+          "slug": "intro_heading",
+          "label": "Intro heading (*highlighted words*)",
+          "type": "string"
+        },
+        {
+          "slug": "intro_text",
+          "label": "Intro text",
+          "type": "text"
+        },
+        {
+          "slug": "culture_heading",
+          "label": "Working with Roofseal heading (*highlighted words*)",
+          "type": "string"
+        },
+        {
+          "slug": "culture_text",
+          "label": "Working with Roofseal text",
+          "type": "text"
+        },
+        {
+          "slug": "benefits",
+          "label": "Commitments",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "title",
+                "label": "Title",
+                "type": "string"
+              },
+              {
+                "slug": "text",
+                "label": "Text",
+                "type": "text"
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3
+          }
+        },
+        {
+          "slug": "openings_heading",
+          "label": "Positions heading",
+          "type": "string"
+        },
+        {
+          "slug": "empty_title",
+          "label": "No positions title",
+          "type": "string"
+        },
+        {
+          "slug": "empty_text",
+          "label": "No positions text",
+          "type": "string"
+        },
+        {
+          "slug": "apply_heading",
+          "label": "Apply heading",
+          "type": "string"
+        },
+        {
+          "slug": "closed_text",
+          "label": "Applications closed text",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "slug": "page_banners",
+      "label": "Listing page banner",
+      "labelSingular": "Listing page banner",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview"
+      ],
+      "urlPattern": "",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Banner title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "heading",
+          "label": "Heading (*highlighted words*)",
+          "type": "string"
+        },
+        {
+          "slug": "intro",
+          "label": "Intro",
+          "type": "text"
+        },
+        {
+          "slug": "image",
+          "label": "Banner image (finished artwork, optional)",
+          "type": "image"
+        },
+        {
+          "slug": "seo_title",
+          "label": "Browser title",
+          "type": "string"
+        },
+        {
+          "slug": "seo_description",
+          "label": "Search description",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "slug": "projects",
+      "label": "Projects",
+      "labelSingular": "Project",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview"
+      ],
+      "urlPattern": "/portfolio/{division}",
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "location",
+          "label": "Location",
+          "type": "string"
+        },
+        {
+          "slug": "image",
+          "label": "Image",
+          "type": "image"
+        },
+        {
+          "slug": "division",
+          "label": "Division",
+          "type": "select",
+          "validation": {
+            "options": [
+              "metal-roof",
+              "metal-doors-frames"
+            ]
+          }
+        },
+        {
+          "slug": "display_order",
+          "label": "Order",
+          "type": "number"
+        }
+      ]
     }
   ],
   "menus": [
