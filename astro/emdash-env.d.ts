@@ -179,6 +179,9 @@ export interface SiteSetting {
   company_details?: string;
   company_range?: string;
   company_closing?: string;
+  cta_title?: string;
+  cta_text?: string;
+  cta_button?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -189,6 +192,7 @@ export interface SiteSetting {
 
 export interface CategoryReferences {
   parent: ReferencePage<Category>;
+  children: ReferencePage<Category>;
   products: ReferencePage<Product>;
 }
 

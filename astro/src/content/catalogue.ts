@@ -90,3 +90,53 @@ export async function loadProduct(slug: string) {
     edit: edits(entry.edit, PRODUCT_EDITS),
   };
 }
+
+export type InfoColumn = { heading: string; body: string; bullets: string[]; contactAfter: string };
+export type CategoryView = {
+  slug: string;
+  title: string;
+  heading: string;
+  description: string;
+  banner: string;
+  columns: InfoColumn[];
+  image: { src: string; alt: string } | null;
+};
+
+const CATEGORY_EDITS = ["title", "heading", "description", "banner_image", "info_columns"] as const;
+export type CategoryEdit = Record<(typeof CATEGORY_EDITS)[number], EditAttr>;
+
+/** Null when there is no category a visitor (or this preview) may see. */
+export async function loadCategory(slug: string) {
+  const { entry, error } = await getEmDashEntry("categories", slug);
+  if (error) throw error;
+  if (!entry) return null;
+  const data = entry.data as unknown as Data;
+  const [subcategories, products] = await Promise.all([
+    references("categories", data.id, "children"),
+    references("categories", data.id, "products"),
+  ]);
+  const image = mediaSrc(data.info_image, "");
+  const view: CategoryView = {
+    slug: data.slug,
+    title: text(data.title),
+    heading: text(data.heading),
+    description: text(data.description),
+    banner: mediaSrc(data.banner_image, ""),
+    columns: list(data.info_columns).map((column) => ({
+      heading: text(column.heading),
+      body: text(column.body),
+      bullets: text(column.bullets).split("\n").map((line) => line.trim()).filter(Boolean),
+      contactAfter: text(column.contact_after),
+    })),
+    image: image ? { src: image, alt: mediaAlt(data.info_image, "") } : null,
+  };
+  return {
+    view,
+    subcategories: subcategories.sort(byOrder).map((child) => ({
+      id: child.id, title: text(child.title), href: categoryHref(child.slug), image: mediaSrc(child.card_image, ""),
+    })),
+    products: await Promise.all(products.sort(byOrder).map((product) => productCard(product))),
+    seo: { title: text(data.seo_title) || view.title, description: text(data.seo_description) || undefined },
+    edit: edits(entry.edit, CATEGORY_EDITS),
+  };
+}

@@ -106,6 +106,21 @@
           "slug": "company_closing",
           "label": "Company closing paragraph",
           "type": "text"
+        },
+        {
+          "slug": "cta_title",
+          "label": "Call to action heading",
+          "type": "string"
+        },
+        {
+          "slug": "cta_text",
+          "label": "Call to action text",
+          "type": "text"
+        },
+        {
+          "slug": "cta_button",
+          "label": "Call to action button",
+          "type": "string"
         }
       ],
       "urlPattern": "/about"
@@ -369,6 +384,15 @@
           }
         },
         {
+          "slug": "children",
+          "label": "Subcategories",
+          "type": "reference",
+          "validation": {
+            "relation": "category_tree",
+            "relationSide": "parent"
+          }
+        },
+        {
           "slug": "division",
           "label": "Division",
           "type": "select",
@@ -401,7 +425,7 @@
         },
         {
           "slug": "banner_image",
-          "label": "Banner image",
+          "label": "Banner image (already darkened artwork)",
           "type": "image"
         },
         {

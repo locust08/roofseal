@@ -1,7 +1,11 @@
 "use client";
 import { BlurHeading } from "./BlurHeading";
 import type { ReactNode } from "react";
+import type { EditAttr } from "../../content/defaults";
+import type { Site } from "../../content/types";
 import { asset } from "./assets";
+import { useEnquiry } from "./enquiry-context";
+import { Heading, Plain } from "./Text";
 
 export function Icon({
   name,
@@ -165,5 +169,77 @@ export function Breadcrumbs({
         </span>
       ))}
     </nav>
+  );
+}
+
+export function Banner({
+  title,
+  node,
+  imageSrc,
+  edit,
+}: {
+  title: string;
+  node: string;
+  /** Finished, already darkened artwork; without it the page keeps the stock photo and shade. */
+  imageSrc?: string;
+  edit?: EditAttr;
+}) {
+  return (
+    <section className={`page-banner ${imageSrc ? "supplied-banner" : ""}`} {...edit}>
+      <div className="banner-source">
+        <img className="banner-photo" src={imageSrc || asset(node, "imgSectionBackground")} alt="" />
+      </div>
+      {!imageSrc && <div className="banner-shade" />}
+      <BlurHeading as="h1" className="wide">{title}</BlurHeading>
+      <div className="banner-cut" />
+    </section>
+  );
+}
+
+export function Cta({ site }: { site: Site }) {
+  const openEnquiry = useEnquiry();
+  const { settings, edit } = site;
+  const a = (v: string) => asset("28397:5562", v);
+  return (
+    <section className="roof-cta">
+      <img className="cta-background" src={a("imgSectionBackground")} alt="" />
+      <img className="cta-top" src={a("imgSectionBackground1")} alt="" />
+      <img className="cta-bottom" src={a("imgSectionBackground2")} alt="" />
+      <div className="cta-copy">
+        <Heading value={settings.cta_title} edit={edit.cta_title} />
+        <Plain value={settings.cta_text} edit={edit.cta_text} />
+        <DiagonalButton onClick={openEnquiry} icon="comments">
+          <Plain as="span" value={settings.cta_button} edit={edit.cta_button} />
+        </DiagonalButton>
+      </div>
+      <div className="cta-decor top">
+        <img src={a("imgGroup1171274889")} alt="" />
+        <img src={a("imgGroup1171274887")} alt="" />
+      </div>
+      <div className="cta-decor bottom">
+        <img src={a("imgGroup1171274887")} alt="" />
+        <img src={a("imgGroup1171274886")} alt="" />
+      </div>
+    </section>
+  );
+}
+
+export function CategoryCard({
+  image,
+  title,
+  href,
+}: {
+  image: string;
+  title: string;
+  href: string;
+}) {
+  return (
+    <a href={href} className="category-card">
+      {image && <img src={image} alt={title} />}
+      <h3>{title}</h3>
+      <span className="arrow-circle">
+        <Icon name="arrow-right" />
+      </span>
+    </a>
   );
 }
