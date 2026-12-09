@@ -12,7 +12,7 @@ type QuoteContextValue = {
   addQuote: (product: QuoteItem) => void;
   notify: (text: string) => void;
   ready: boolean;
-  removeQuote: (id: number) => void;
+  removeQuote: (id: string) => void;
   clearQuote: () => void;
 };
 const QuoteContext = createContext<QuoteContextValue>({

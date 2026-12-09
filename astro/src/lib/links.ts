@@ -1,4 +1,4 @@
-export type QuoteItem = { id: number; title: string; slug: string; image: string };
+export type QuoteItem = { id: string; title: string; slug: string; image: string };
 
 export function parseQuoteItems(value: string | null): QuoteItem[] {
   if (!value) return [];
@@ -6,7 +6,7 @@ export function parseQuoteItems(value: string | null): QuoteItem[] {
     const parsed: unknown = JSON.parse(value);
     if (!Array.isArray(parsed)) return [];
     return parsed
-      .filter((item): item is QuoteItem => !!item && typeof item === "object" && Number.isInteger(item.id) && typeof item.title === "string" && typeof item.slug === "string" && /^[a-z0-9-]+$/.test(item.slug) && typeof item.image === "string" && /^\/(?:_emdash\/api\/media\/file|api\/media\/file|sites\/roofseal)\//.test(item.image))
+      .filter((item): item is QuoteItem => !!item && typeof item === "object" && typeof item.id === "string" && typeof item.title === "string" && typeof item.slug === "string" && /^[a-z0-9-]+$/.test(item.slug) && typeof item.image === "string" && /^(?:$|\/(?:_emdash\/api\/media\/file|api\/media\/file|sites\/roofseal)\/)/.test(item.image))
       .filter((item, index, all) => all.findIndex((other) => other.id === item.id) === index)
       .slice(0, 100);
   } catch {

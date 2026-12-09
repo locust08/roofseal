@@ -32,3 +32,8 @@ export async function listAll(cookie, path) {
     if (!(cursor = page.nextCursor)) return items;
   }
 }
+
+export const live = process.env.BASELINE ?? 'https://roofseal.sites.locus-t.com';
+// Visible text of <main>, ignoring markup and whitespace.
+export const mainText = (body) => (body.match(/<main[\s\S]*<\/main>/)?.[0] ?? '')
+  .replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, '');

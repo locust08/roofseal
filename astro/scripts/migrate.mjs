@@ -47,7 +47,8 @@ async function create(collection, records, build) {
   for (const row of records) {
     if (existing.has(row.slug)) continue;
     const {data, references} = await build(row);
-    const {item} = await call('POST', `/content/${collection}`, {json: {slug: row.slug, data: filled(data), references}});
+    // The creation date is kept: it orders entries that share a display order.
+    const {item} = await call('POST', `/content/${collection}`, {json: {slug: row.slug, data: filled(data), references, createdAt: row.created_at}});
     existing.set(row.slug, item.id);
     created.add(row.slug);
   }

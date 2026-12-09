@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {parseInline, paragraphs} from '../src/content/format.ts';
 import {withDefaults, mediaSrc, mediaAlt} from '../src/content/defaults.ts';
+import {parseQuoteItems} from '../src/lib/links.ts';
 
 test('emphasis and bold are split out', () => assert.deepEqual(parseInline('A *roof* by **us**'),
   [{text: 'A '}, {text: 'roof', mark: 'em'}, {text: ' by '}, {text: 'us', mark: 'strong'}]));
@@ -26,4 +27,10 @@ test('a bundled image path is used as it is, and alt text falls back', () => {
   assert.equal(mediaSrc('/sites/roofseal/a.png', '/f.png'), '/sites/roofseal/a.png');
   assert.equal(mediaAlt({id: 'X', alt: 'New'}, 'Old'), 'New');
   assert.equal(mediaAlt({id: 'X', alt: ''}, 'Old'), 'Old');
+});
+
+test('saved quote items need a text id, a safe slug and a site image', () => {
+  const item = {id: '01ABC', title: 'A', slug: 'a', image: '/_emdash/api/media/file/x.jpg'};
+  assert.deepEqual(parseQuoteItems(JSON.stringify([item, item, {...item, id: 7}, {...item, id: 'b', image: 'https://elsewhere/x'}])), [item]);
+  assert.deepEqual(parseQuoteItems(JSON.stringify([{...item, image: ''}])), [{...item, image: ''}]);
 });
