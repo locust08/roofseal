@@ -11,3 +11,35 @@ test('published entry renders through React on the server', async () => {
 test('draft entry is not public', async () => {
   assert.equal((await fetch(base + '/notes/secret')).status, 404);
 });
+
+test('anonymous HTML carries no edit attributes, even with the edit cookie', async () => {
+  const r = await fetch(base + '/notes/hello', {headers: {cookie: 'emdash-edit-mode=true'}});
+  assert.doesNotMatch(await r.text(), /data-emdash-ref/);
+});
+
+// Dev-only sign-in: exists only under `astro dev`.
+async function editorCookie() {
+  const r = await fetch(base + '/_emdash/api/setup/dev-bypass?redirect=/_emdash/admin', {redirect: 'manual'});
+  const jar = r.headers.getSetCookie().map((c) => c.split(';')[0]);
+  assert.ok(jar.length, 'dev sign-in returned no session cookie');
+  return [...jar, 'emdash-edit-mode=true'].join('; ');
+}
+
+test('signed-in editor in edit mode gets the attribute on the React heading', async () => {
+  const r = await fetch(base + '/notes/hello', {headers: {cookie: await editorCookie()}});
+  assert.match(await r.text(), /<h1[^>]*data-emdash-ref=[^>]*>Hello<\/h1>/);
+});
+
+test('editor gets edit attributes for image and repeater inside React', async () => {
+  const html = await (await fetch(base + '/notes/hello', {headers: {cookie: await editorCookie()}})).text();
+  assert.match(html, /<figure[^>]*data-emdash-ref=[^>]*photo/);
+  assert.match(html, /<ul[^>]*data-emdash-ref=[^>]*points/);
+  assert.match(html, /<li[^>]*>First point<\/li>/);
+});
+
+test('uploaded image renders and is served to visitors', async () => {
+  const html = await (await fetch(base + '/notes/hello')).text();
+  const src = html.match(/<img[^>]*src="([^"]+)"/)?.[1];
+  assert.ok(src, 'no image in page');
+  assert.equal((await fetch(base + src)).status, 200);
+});

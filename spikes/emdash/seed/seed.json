@@ -1,18 +1,75 @@
 {
   "$schema": "https://emdashcms.com/seed.schema.json",
   "version": "1",
-  "meta": { "name": "Spike", "description": "One collection" },
+  "meta": {
+    "name": "Spike",
+    "description": "One collection"
+  },
   "collections": [
     {
-      "slug": "notes", "label": "Notes", "labelSingular": "Note",
-      "urlPattern": "/notes/{slug}", "supports": ["drafts", "revisions"],
-      "fields": [{ "slug": "title", "label": "Title", "type": "string", "required": true }]
+      "slug": "notes",
+      "label": "Notes",
+      "labelSingular": "Note",
+      "urlPattern": "/notes/{slug}",
+      "supports": [
+        "drafts",
+        "revisions"
+      ],
+      "fields": [
+        {
+          "slug": "title",
+          "label": "Title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "slug": "photo",
+          "label": "Photo",
+          "type": "image"
+        },
+        {
+          "slug": "points",
+          "label": "Points",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "text",
+                "label": "Text",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      ]
     }
   ],
   "content": {
     "notes": [
-      { "id": "note-hello", "slug": "hello", "status": "published", "data": { "title": "Hello" } },
-      { "id": "note-secret", "slug": "secret", "status": "draft", "data": { "title": "Secret" } }
+      {
+        "id": "note-hello",
+        "slug": "hello",
+        "status": "published",
+        "data": {
+          "title": "Hello",
+          "points": [
+            {
+              "text": "First point"
+            },
+            {
+              "text": "Second point"
+            }
+          ]
+        }
+      },
+      {
+        "id": "note-secret",
+        "slug": "secret",
+        "status": "draft",
+        "data": {
+          "title": "Secret"
+        }
+      }
     ]
   }
 }
