@@ -1,0 +1,21 @@
+export const base = process.env.ASTRO_BASE ?? 'http://localhost:4322';
+export const html = async (path, headers) => (await fetch(base + path, {headers})).text();
+
+// Dev-only sign-in (exists only under `astro dev`). Also runs first-time setup with the seed.
+export async function adminCookie() {
+  const r = await fetch(base + '/_emdash/api/setup/dev-bypass?redirect=/x', {redirect: 'manual'});
+  const jar = r.headers.getSetCookie().map((c) => c.split(';')[0]);
+  if (!jar.length) throw new Error('dev sign-in returned no cookie: ' + r.status);
+  return jar.join('; ');
+}
+
+export async function api(cookie, method, path, body) {
+  const r = await fetch(base + '/_emdash/api' + path, {
+    method,
+    headers: {cookie, origin: base, 'X-EmDash-Request': '1', 'content-type': 'application/json'},
+    body: body && JSON.stringify(body),
+  });
+  const json = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(`${method} ${path}: ${r.status} ${JSON.stringify(json).slice(0, 300)}`);
+  return json.data;
+}

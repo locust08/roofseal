@@ -1,0 +1,11 @@
+---
+// Temporary: removed when the About page takes over these tests.
+import Base from "../layouts/Base.astro";
+import { SiteShell } from "../components/shared/site-shell";
+import { loadSite } from "../content/site";
+
+const site = await loadSite();
+---
+<Base title="Shell check">
+  <SiteShell client:load site={site} pathname={Astro.url.pathname}><main></main></SiteShell>
+</Base>

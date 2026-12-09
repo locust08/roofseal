@@ -5,7 +5,36 @@
 
 import type { BylineSummary, ContentBylineCredit, TaxonomyTerm } from "emdash";
 
+export interface SiteSetting {
+  id: string;
+  slug: string | null;
+  status: string;
+  address?: string;
+  email?: string;
+  phone_office?: string;
+  phone_mobile?: string;
+  hours?: { "label"?: string | null; "time"?: string | null }[];
+  facebook_url?: string;
+  linkedin_url?: string;
+  whatsapp_number?: string;
+  newsletter_title?: string;
+  newsletter_text?: string;
+  copyright?: string;
+  disclaimer?: string;
+  company_intro?: string;
+  company_details?: string;
+  company_range?: string;
+  company_closing?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
 declare module "emdash" {
   interface EmDashCollections {
+    site_settings: SiteSetting;
   }
 }

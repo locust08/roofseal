@@ -1,1 +1,366 @@
-{ "version": "1", "collections": [], "menus": [] }
+{
+  "version": "1",
+  "collections": [
+    {
+      "slug": "site_settings",
+      "label": "Site settings",
+      "labelSingular": "Site settings",
+      "supports": [
+        "drafts",
+        "revisions",
+        "preview"
+      ],
+      "fields": [
+        {
+          "slug": "address",
+          "label": "Address",
+          "type": "text"
+        },
+        {
+          "slug": "email",
+          "label": "Email",
+          "type": "string"
+        },
+        {
+          "slug": "phone_office",
+          "label": "Office phone",
+          "type": "string"
+        },
+        {
+          "slug": "phone_mobile",
+          "label": "Mobile phone",
+          "type": "string"
+        },
+        {
+          "slug": "hours",
+          "label": "Opening hours",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "label",
+                "label": "Days",
+                "type": "string"
+              },
+              {
+                "slug": "time",
+                "label": "Hours",
+                "type": "string"
+              }
+            ],
+            "minItems": 1,
+            "maxItems": 3
+          }
+        },
+        {
+          "slug": "facebook_url",
+          "label": "Facebook link",
+          "type": "string"
+        },
+        {
+          "slug": "linkedin_url",
+          "label": "LinkedIn link",
+          "type": "string"
+        },
+        {
+          "slug": "whatsapp_number",
+          "label": "WhatsApp number (digits, with country code)",
+          "type": "string"
+        },
+        {
+          "slug": "newsletter_title",
+          "label": "Newsletter heading",
+          "type": "string"
+        },
+        {
+          "slug": "newsletter_text",
+          "label": "Newsletter text",
+          "type": "text"
+        },
+        {
+          "slug": "copyright",
+          "label": "Copyright line",
+          "type": "string"
+        },
+        {
+          "slug": "disclaimer",
+          "label": "Disclaimer",
+          "type": "text"
+        },
+        {
+          "slug": "company_intro",
+          "label": "Company introduction (**bold**, blank line between paragraphs)",
+          "type": "text"
+        },
+        {
+          "slug": "company_details",
+          "label": "Company details",
+          "type": "text"
+        },
+        {
+          "slug": "company_range",
+          "label": "Company range sentence",
+          "type": "text"
+        },
+        {
+          "slug": "company_closing",
+          "label": "Company closing paragraph",
+          "type": "text"
+        }
+      ]
+    }
+  ],
+  "menus": [
+    {
+      "name": "primary",
+      "label": "Main navigation",
+      "items": [
+        {
+          "type": "custom",
+          "label": "About Us",
+          "url": "/about"
+        },
+        {
+          "type": "custom",
+          "label": "Our Products",
+          "url": "#",
+          "children": [
+            {
+              "type": "custom",
+              "label": "Metal Roofing Division",
+              "url": "/metal-roofing-division",
+              "children": [
+                {
+                  "type": "custom",
+                  "label": "Roof Covering",
+                  "url": "/roof-covering"
+                },
+                {
+                  "type": "custom",
+                  "label": "Insulation",
+                  "url": "/categories/insulation"
+                },
+                {
+                  "type": "custom",
+                  "label": "Gutter & Roof Component",
+                  "url": "/categories/gutter-roof-component"
+                },
+                {
+                  "type": "custom",
+                  "label": "Structural",
+                  "url": "/categories/structural"
+                },
+                {
+                  "type": "custom",
+                  "label": "Skylights",
+                  "url": "/categories/skylights"
+                }
+              ]
+            },
+            {
+              "type": "custom",
+              "label": "Doors & Frames Division",
+              "url": "/doors-frames-division",
+              "children": [
+                {
+                  "type": "custom",
+                  "label": "Metal Door Frames",
+                  "url": "/categories/metal-door-frames"
+                },
+                {
+                  "type": "custom",
+                  "label": "Fire-Rated Door",
+                  "url": "/categories/fire-rated-doors-supplier-malaysia"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "custom",
+          "label": "Why Roofseal",
+          "url": "/why-roofseal"
+        },
+        {
+          "type": "custom",
+          "label": "Portfolio",
+          "url": "#",
+          "children": [
+            {
+              "type": "custom",
+              "label": "Metal Roof",
+              "url": "/portfolio/metal-roof"
+            },
+            {
+              "type": "custom",
+              "label": "Metal Doors & Frame",
+              "url": "/portfolio/metal-doors-frames"
+            }
+          ]
+        },
+        {
+          "type": "custom",
+          "label": "Resources",
+          "url": "#",
+          "children": [
+            {
+              "type": "custom",
+              "label": "Catalogues",
+              "url": "/catalogues"
+            },
+            {
+              "type": "custom",
+              "label": "Materials",
+              "url": "/materials-from-bluescope-malaysia"
+            },
+            {
+              "type": "custom",
+              "label": "Articles",
+              "url": "/blogs/articles"
+            },
+            {
+              "type": "custom",
+              "label": "News",
+              "url": "/blogs/news"
+            },
+            {
+              "type": "custom",
+              "label": "Events",
+              "url": "/blogs/events"
+            }
+          ]
+        },
+        {
+          "type": "custom",
+          "label": "Contact Us",
+          "url": "/contact-us"
+        }
+      ]
+    },
+    {
+      "name": "footer-quick",
+      "label": "Quick Links",
+      "items": [
+        {
+          "type": "custom",
+          "label": "About Us",
+          "url": "/about"
+        },
+        {
+          "type": "custom",
+          "label": "Why Roofseal",
+          "url": "/why-roofseal"
+        },
+        {
+          "type": "custom",
+          "label": "Portfolio",
+          "url": "/#projects"
+        },
+        {
+          "type": "custom",
+          "label": "Career",
+          "url": "/career"
+        },
+        {
+          "type": "custom",
+          "label": "Contact Us",
+          "url": "/contact-us"
+        }
+      ]
+    },
+    {
+      "name": "footer-metal",
+      "label": "Metal Roofing Division",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Roof Covering",
+          "url": "/roof-covering"
+        },
+        {
+          "type": "custom",
+          "label": "Insulation",
+          "url": "/categories/insulation"
+        },
+        {
+          "type": "custom",
+          "label": "Gutter & Roof Component",
+          "url": "/categories/gutter-roof-component"
+        },
+        {
+          "type": "custom",
+          "label": "Structural",
+          "url": "/categories/structural"
+        },
+        {
+          "type": "custom",
+          "label": "Skylights",
+          "url": "/categories/skylights"
+        }
+      ]
+    },
+    {
+      "name": "footer-doors",
+      "label": "Doors & Frames Division",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Metal Door Frames",
+          "url": "/categories/metal-door-frames"
+        },
+        {
+          "type": "custom",
+          "label": "Fire-Rated Door",
+          "url": "/categories/fire-rated-doors-supplier-malaysia"
+        }
+      ]
+    },
+    {
+      "name": "footer-resources",
+      "label": "Resources",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Catalogues",
+          "url": "/catalogues"
+        },
+        {
+          "type": "custom",
+          "label": "Materials",
+          "url": "/materials-from-bluescope-malaysia"
+        },
+        {
+          "type": "custom",
+          "label": "Articles",
+          "url": "/blogs/articles"
+        },
+        {
+          "type": "custom",
+          "label": "News",
+          "url": "/blogs/news"
+        },
+        {
+          "type": "custom",
+          "label": "Events",
+          "url": "/blogs/events"
+        }
+      ]
+    },
+    {
+      "name": "footer-legal",
+      "label": "Legal",
+      "items": [
+        {
+          "type": "custom",
+          "label": "Terms & Conditions",
+          "url": "/terms-and-conditions"
+        },
+        {
+          "type": "custom",
+          "label": "Privacy Policy",
+          "url": "/privacy-policy"
+        }
+      ]
+    }
+  ]
+}
