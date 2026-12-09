@@ -163,7 +163,7 @@ function Intro() {
 
 function Building({ hotspots }: { hotspots: BuildingHotspot[] }) {
   const [selected, setSelected] = useState<number | null>(() => {
-    const index = hotspots.findIndex((point) => point.label === "Metal Door Frame");
+    const index = hotspots.findIndex((point) => point.label === "Metal Roof System");
     return index < 0 ? null : index;
   });
   const triggers = useRef<(HTMLButtonElement | null)[]>([]);
