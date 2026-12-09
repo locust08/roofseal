@@ -7,8 +7,9 @@ import icon from "../assets/icon.svg?url";
 interface Props {
   title: string;
   description?: string;
+  canonical?: string;
 }
-const { title, description = "Metal roofing, doors and frames manufacturer in Malaysia." } = Astro.props;
+const { title, description = "Metal roofing, doors and frames manufacturer in Malaysia.", canonical } = Astro.props;
 ---
 <!doctype html>
 <html lang="en" data-scroll-behavior="smooth" class="h-full antialiased">
@@ -17,6 +18,7 @@ const { title, description = "Metal roofing, doors and frames manufacturer in Ma
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} | Roofseal</title>
     <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" href={icon} type="image/svg+xml" />
   </head>
   <body class="min-h-full">

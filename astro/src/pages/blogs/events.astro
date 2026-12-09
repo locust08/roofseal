@@ -1,0 +1,12 @@
+---
+// Base comes first: it imports the global styles, which component styles must override.
+import Base from "../../layouts/Base.astro";
+import { ResourceRoot } from "../../components/resources/ResourceRoot";
+import { loadResources } from "../../content/resources";
+import { loadSite } from "../../content/site";
+
+const [posts, site] = await Promise.all([loadResources("article", "event"), loadSite()]);
+---
+<Base title="Events" canonical="/blogs/events">
+  <ResourceRoot client:load site={site} pathname={Astro.url.pathname} page="blog" category="event" posts={posts} />
+</Base>

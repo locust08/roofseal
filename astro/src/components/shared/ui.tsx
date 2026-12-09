@@ -177,12 +177,14 @@ export function Banner({
   node,
   imageSrc,
   edit,
+  headingLevel = "h1",
 }: {
   title: string;
   node: string;
   /** Finished, already darkened artwork; without it the page keeps the stock photo and shade. */
   imageSrc?: string;
   edit?: EditAttr;
+  headingLevel?: "h1" | "h2";
 }) {
   return (
     <section className={`page-banner ${imageSrc ? "supplied-banner" : ""}`} {...edit}>
@@ -190,7 +192,7 @@ export function Banner({
         <img className="banner-photo" src={imageSrc || asset(node, "imgSectionBackground")} alt="" />
       </div>
       {!imageSrc && <div className="banner-shade" />}
-      <BlurHeading as="h1" className="wide">{title}</BlurHeading>
+      <BlurHeading as={headingLevel} className="wide">{title}</BlurHeading>
       <div className="banner-cut" />
     </section>
   );

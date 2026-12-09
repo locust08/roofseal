@@ -29,6 +29,7 @@ async function upload(url, name, {width, height} = {}) {
 const media = new Map();
 for (const row of content.media) {
   const item = await upload(new URL(`media/${encodeURIComponent(row.filename)}`, source), row.filename, row);
+  if (row.alt && !item.alt) await call('PUT', `/media/${item.id}`, {json: {alt: row.alt}});
   media.set(row.id, {...row, item});
 }
 const imageValue = (item, alt) => filled({id: item.id, provider: 'local', alt, width: item.width, height: item.height, meta: {storageKey: item.storageKey}});
@@ -110,7 +111,7 @@ const resources = await create('resources', content.resources, async (row) => ({
     title: row.title, type: row.type, post_category: row.post_category, excerpt: row.excerpt, content: richText.get(row.id),
     file: file(row.file_id), cover_image: image(row.cover_image_id),
     images: resourceRels(row.id, 'images').map((r) => ({image: image(r.media_id)})),
-    attachments: resourceRels(row.id, 'attachments').map((r, index) => ({_type: 'attachment', _version: 1, _key: `a${index + 1}`, file: file(r.media_id)})),
+    attachments: resourceRels(row.id, 'attachments').map((r, index) => ({_type: 'attachment', _version: 1, _key: `a${index + 1}`, file: file(r.media_id), label: media.get(r.media_id).alt})),
     materials: rows('resources_materials', '_parent_id', row.id).map((m) => filled({name: m.name, coating_mass: m.coating_mass, warranty: m.warranty})),
     seo_title: row.seo_title, seo_description: row.seo_description, editorial_notes: row.editorial_notes, source_url: row.source_url,
   },

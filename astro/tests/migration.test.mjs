@@ -154,3 +154,17 @@ test('attachments, images, materials and product links keep their order', async 
     assert.deepEqual((await linked('resources', id, 'resource_products', 'children')).map((p) => p.slug), of('products').map((r) => product.get(r.products_id).slug), row.slug + ' products');
   }
 }, {timeout: 600_000});
+
+test('attached files keep their alt text', async () => {
+  const media = byId('media');
+  const library = new Map((await list('/media')).map((item) => [item.filename, item]));
+  const resources = await entries('resources');
+  for (const row of content.resources) {
+    const attachments = rows('resources_rels', 'parent_id', row.id).filter((r) => r.path === 'attachments');
+    if (!attachments.length) continue;
+    const {data} = (await api(cookie, 'GET', `/content/resources/${resources.get(row.slug).id}`)).item;
+    assert.deepEqual(data.attachments.map((b) => b.label), attachments.map((r) => media.get(r.media_id).alt), row.slug);
+  }
+  const pdf = content.media.find((m) => m.mime_type === 'application/pdf' && m.alt);
+  assert.ok(library.get(pdf.filename)?.alt, 'media library alt text');
+}, {timeout: 600_000});

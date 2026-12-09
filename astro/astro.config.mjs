@@ -8,6 +8,16 @@ import emdash from "emdash/astro";
 
 export default defineConfig({
   output: "server",
+  // Astro answers these with 301, a permanent redirect.
+  redirects: Object.fromEntries(
+    [
+      ["/materials", "/materials-from-bluescope-malaysia"],
+      ["/bluescope-materials", "/materials-from-bluescope-malaysia"],
+      ["/articles", "/blogs/articles"],
+      ["/news", "/blogs/news"],
+      ["/events", "/blogs/events"],
+    ].map(([source, destination]) => [source, destination]),
+  ),
   adapter: cloudflare(),
   integrations: [
     react(),

@@ -1,0 +1,17 @@
+---
+// Base comes first: it imports the global styles, which component styles must override.
+import Base from "../../layouts/Base.astro";
+import { ResourceRoot } from "../../components/resources/ResourceRoot";
+import { loadResource, resourceHref } from "../../content/resources";
+import { loadSite } from "../../content/site";
+
+const found = await loadResource(Astro.params.slug!);
+const resource = found?.resource;
+if (!found || !resource || resource.type === "gallery" || (resource.type === "catalogue" && !resource.file)) return new Response(null, { status: 404 });
+const canonical = resourceHref(resource);
+if (canonical !== `/resources/${resource.slug}`) return Astro.redirect(canonical, 308);
+const site = await loadSite();
+---
+<Base title={found.seo.title} description={found.seo.description}>
+  <ResourceRoot client:load site={site} pathname={Astro.url.pathname} page="detail" resource={resource} edit={found.edit} />
+</Base>

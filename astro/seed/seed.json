@@ -1194,6 +1194,11 @@
               "label": "File",
               "type": "file",
               "required": true
+            },
+            {
+              "slug": "label",
+              "label": "Link text",
+              "type": "string"
             }
           ]
         }

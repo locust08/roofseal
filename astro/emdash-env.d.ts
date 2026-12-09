@@ -127,6 +127,7 @@ export interface ResourceAttachmentsAttachmentV1Block {
   _version: 1;
   _key: string;
   "file": { id: string; url?: string; src?: string; filename?: string; mimeType?: string; size?: number; provider?: string; meta?: Record<string, unknown> };
+  "label"?: string | null;
 }
 
 export type ResourceAttachmentsAttachmentBlock = ResourceAttachmentsAttachmentV1Block;
