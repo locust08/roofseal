@@ -64,7 +64,7 @@ export async function loadProduct(slug: string) {
   const { entry, error } = await getEmDashEntry("products", slug);
   if (error) throw error;
   if (!entry) return null;
-  const data = entry.data as Data;
+  const data = entry.data as unknown as Data;
   const categories = await references("products", data.id, "categories");
   const parents = (await Promise.all(categories.map((category) => references("categories", category.id, "parent")))).flat();
   const trail = [...new Map([...parents, ...categories].map((category) => [category.id, category])).values()];
