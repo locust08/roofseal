@@ -1,6 +1,7 @@
-import { bannerFor, blogCategories, resourceHref, type ResourceView } from "../../content/resource-links";
+import type { BannerView } from "../../content/banners";
+import { blogCategories, resourceHref, type ResourceView } from "../../content/resource-links";
 import type { Site } from "../../content/types";
-import { BlurHeading } from "../shared/BlurHeading";
+import { Heading, Plain } from "../shared/Text";
 import { Banner, Breadcrumbs, Cta, Icon } from "../shared/ui";
 import catalog from "../catalog/catalog.module.css";
 import styles from "./resources.module.css";
@@ -11,18 +12,19 @@ const sections = [
   ...blogCategories.map(({ label, href }) => ({ label, href })),
 ];
 
-export type ResourceListingProps = { kind: "resources" | "catalogues"; resources: ResourceView[] };
+export type ResourceListingProps = { kind: "resources" | "catalogues"; resources: ResourceView[]; banner: BannerView };
 
-export function ResourceListing({ site, kind, resources }: ResourceListingProps & { site: Site }) {
+export function ResourceListing({ site, kind, resources, banner }: ResourceListingProps & { site: Site }) {
+  const { content, edit } = banner;
   const catalogues = kind === "catalogues";
   const title = catalogues ? "Catalogues" : "Resources";
   return <main>
     <Breadcrumbs items={[...(catalogues ? [{ label: "Resources", href: "/resources" }] : []), { label: title }]} />
-    <Banner title={title} node="28352:1837" imageSrc={bannerFor(title)} />
+    <Banner title={content.title} node="28352:1837" imageSrc={content.image || undefined} edit={edit.title} />
     <section className={styles.body}>
       <div className={styles.intro}>
-        <BlurHeading>{catalogues ? "Explore Our Catalogues" : "Roofseal Resources"}</BlurHeading>
-        <p>{catalogues ? "Browse Roofseal product catalogues and technical documents. Select a catalogue to open its PDF in a new tab." : "Browse Roofseal catalogues, material guides and roofing information."}</p>
+        <Heading value={content.heading} edit={edit.heading} />
+        <Plain value={content.intro} edit={edit.intro} />
       </div>
       {!catalogues && <nav className={styles.navigation} aria-label="Resource sections">{sections.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}</nav>}
       <div className={`${catalog.products} ${catalogues ? styles.catalogueGrid : ""}`}>{resources.map((resource) => <a data-fade className={catalog.product} href={resourceHref(resource)} target={resource.type === "catalogue" ? "_blank" : undefined} rel={resource.type === "catalogue" ? "noopener noreferrer" : undefined} key={resource.id}>

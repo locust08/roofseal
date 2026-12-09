@@ -1,7 +1,9 @@
-import { bannerFor, blogCategories, resourceHref, type BlogCategory, type ResourceView } from "../../content/resource-links";
+import type { BannerView } from "../../content/banners";
+import { blogCategories, resourceHref, type BlogCategory, type ResourceView } from "../../content/resource-links";
 import type { Site } from "../../content/types";
 import { asset } from "../shared/assets";
 import { BlurHeading } from "../shared/BlurHeading";
+import { Heading, Plain } from "../shared/Text";
 import { Banner, Breadcrumbs, Cta } from "../shared/ui";
 import styles from "./resources.module.css";
 
@@ -9,15 +11,16 @@ function cardExcerpt(value: string) {
   return value.length <= 180 ? value : `${value.slice(0, 177).replace(/\s+\S*$/, "")}…`;
 }
 
-export type BlogListingProps = { category?: BlogCategory; posts: ResourceView[] };
+export type BlogListingProps = { category?: BlogCategory; posts: ResourceView[]; banner: BannerView };
 
-export function BlogListing({ site, category, posts }: BlogListingProps & { site: Site }) {
+export function BlogListing({ site, category, posts, banner }: BlogListingProps & { site: Site }) {
+  const { content, edit } = banner;
   const title = blogCategories.find((item) => item.value === category)?.label || "Blogs";
   return <main>
     <Breadcrumbs items={[{ label: "Resources", href: "/resources" }, ...(category ? [{ label: "Blogs", href: "/blogs" }] : []), { label: title }]} />
-    <Banner title={title} node="28352:1837" imageSrc={bannerFor(title)} />
+    <Banner title={content.title} node="28352:1837" imageSrc={content.image || undefined} edit={edit.title} />
     <section className={styles.body}>
-      <div className={styles.intro}><BlurHeading>{category ? title : "Ideas, Updates & Events"}</BlurHeading><p>Explore roofing articles, company news and event information from Roofseal.</p></div>
+      <div className={styles.intro}><Heading value={content.heading} edit={edit.heading} /><Plain value={content.intro} edit={edit.intro} /></div>
       <div className={`wide ${styles.blogLayout}`}>
         <aside className={styles.sidebar}><BlurHeading>Categories</BlurHeading><nav aria-label="Blog categories">
           <a href="/blogs" aria-current={!category ? "page" : undefined}>All Posts</a>

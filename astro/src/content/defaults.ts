@@ -28,3 +28,9 @@ export function mediaSrc(value: unknown, fallback: string): string {
 export function mediaAlt(value: unknown, fallback: string): string {
   return (value as { alt?: string } | null | undefined)?.alt || fallback;
 }
+
+/** A list with a fixed design: row by row, an editor's row wins and a missing one takes the bundled row; extra rows are ignored. */
+export function fixedRows<T extends Record<string, unknown>>(rows: unknown, fallback: T[]): T[] {
+  const given = Array.isArray(rows) ? (rows as Array<Partial<T> | null>) : [];
+  return fallback.map((bundled, index) => ({ ...bundled, ...Object.fromEntries(Object.entries(given[index] ?? {}).filter(([, value]) => !isEmpty(value))) }));
+}

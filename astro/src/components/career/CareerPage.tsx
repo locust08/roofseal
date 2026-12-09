@@ -1,30 +1,30 @@
-import type { CareerPosition } from "../../content/careers";
+import type { BannerView } from "../../content/banners";
+import type { CareerPageView, CareerPosition } from "../../content/careers";
 import type { Site } from "../../content/types";
-import { BlurHeading } from "../shared/BlurHeading";
+import { Heading, Plain } from "../shared/Text";
 import { Banner, Breadcrumbs, Cta, DiagonalButton } from "../shared/ui";
 import styles from "./career.module.css";
 
-export function CareerPage({ site, positions }: { site: Site; positions: CareerPosition[] }) {
+export function CareerPage({ site, positions, banner, page }: { site: Site; positions: CareerPosition[]; banner: BannerView; page: CareerPageView }) {
+  const { content, edit } = page;
   const listItems = (text: string) => text.split(/\r?\n/).map((item) => item.trim()).filter(Boolean);
   return <main>
     <Breadcrumbs items={[{ label: "Careers" }]} />
-    <Banner title="Careers at Roofseal" node="28352:1837" />
+    <Banner title={banner.content.title} node="28352:1837" imageSrc={banner.content.image || undefined} edit={banner.edit.title} />
     <div className={`wide ${styles.body}`}>
       <section className={styles.intro}>
-        <BlurHeading>Build Your Future with Roofseal</BlurHeading>
-        <p>Roofseal manufactures and supplies metal roofing, doors and frames for residential, commercial and industrial projects across Malaysia. Explore the people and skills behind our building solutions.</p>
+        <Heading value={content.intro_heading} edit={edit.intro_heading} />
+        <Plain value={content.intro_text} edit={edit.intro_text} />
       </section>
       <section className={styles.section} aria-labelledby="career-culture">
-        <BlurHeading id="career-culture">Working with Roofseal</BlurHeading>
-        <p>Our people commitments include a safe workplace, workforce development and ethical business practices.</p>
-        <div className={styles.benefits}>
-          <article data-fade><span>01</span><h3>Safety at Work</h3><p>A commitment to a safe and healthy working environment.</p></article>
-          <article data-fade><span>02</span><h3>Learning &amp; Development</h3><p>A focus on training, skills improvement and workforce development.</p></article>
-          <article data-fade><span>03</span><h3>Responsible Business</h3><p>Ethical practices, accountability and continuous improvement.</p></article>
+        <Heading value={content.culture_heading} edit={edit.culture_heading} />
+        <Plain value={content.culture_text} edit={edit.culture_text} />
+        <div className={styles.benefits} {...edit.benefits}>
+          {content.benefits.map((row, index) => <article data-fade key={index}><span>{String(index + 1).padStart(2, "0")}</span><h3>{row.title}</h3><p>{row.text}</p></article>)}
         </div>
       </section>
       <section className={styles.section} aria-labelledby="career-openings">
-        <BlurHeading id="career-openings">Available Positions</BlurHeading>
+        <Heading value={content.openings_heading} edit={edit.openings_heading} />
         {positions.length ? <div className={styles.positions}>{positions.map((position) => <details data-fade key={position.id} className={styles.position} id={`position-${position.slug}`}>
           <summary><span><strong>{position.title}</strong><span className={styles.positionMeta}>{[position.department, position.location, position.employmentType].filter(Boolean).join(" · ")}</span></span><span className={styles.expand} aria-hidden="true">+</span></summary>
           <div className={styles.positionBody}>
@@ -34,10 +34,10 @@ export function CareerPage({ site, positions }: { site: Site; positions: CareerP
             <h3>Requirements</h3><ul>{listItems(position.requirements).map((item, index) => <li key={index}>{item}</li>)}</ul>
             <p className={styles.closed}>Applications are currently closed.</p>
           </div>
-        </details>)}</div> : <div className={styles.empty}><h3>No positions available at the moment</h3><p>Please check back for future opportunities.</p></div>}
+        </details>)}</div> : <div className={styles.empty}><h3>{content.empty_title}</h3><p>{content.empty_text}</p></div>}
       </section>
       <section className={`${styles.section} ${styles.application}`} aria-labelledby="career-apply">
-        <div><BlurHeading id="career-apply">Apply for a Position</BlurHeading><p>Applications are currently closed.</p></div>
+        <div><Heading value={content.apply_heading} edit={edit.apply_heading} /><Plain value={content.closed_text} edit={edit.closed_text} /></div>
         <form aria-label="Job application" aria-describedby="career-closed">
           <p id="career-closed" className={styles.closed}>Applications are currently closed.</p>
           <fieldset disabled>

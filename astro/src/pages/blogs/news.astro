@@ -3,10 +3,11 @@
 import Base from "../../layouts/Base.astro";
 import { ResourceRoot } from "../../components/resources/ResourceRoot";
 import { loadResources } from "../../content/resources";
+import { loadBanner } from "../../content/banners";
 import { loadSite } from "../../content/site";
 
-const [posts, site] = await Promise.all([loadResources("article", "news"), loadSite()]);
+const [posts, site, banner] = await Promise.all([loadResources("article", "news"), loadSite(), loadBanner("news")]);
 ---
-<Base title="News" canonical="/blogs/news">
-  <ResourceRoot client:load site={site} pathname={Astro.url.pathname} page="blog" category="news" posts={posts} />
+<Base title={banner.content.seo_title} description={banner.content.seo_description} canonical="/blogs/news">
+  <ResourceRoot client:load site={site} pathname={Astro.url.pathname} page="blog" category="news" posts={posts}  banner={banner} />
 </Base>

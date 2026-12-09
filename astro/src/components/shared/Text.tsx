@@ -15,15 +15,15 @@ export function inline(value: string): ReactNode[] {
 }
 
 /** The stored string, verbatim. In-page editing saves an element's plain text over the field. */
-export function Raw({ value, edit, as: Tag = "span", className }: { value: string; edit: EditAttr; as?: ElementType; className?: string }) {
-  return <Tag {...edit} className={className} style={{ whiteSpace: "pre-wrap" }}>{value}</Tag>;
+export function Raw({ value, edit, as: Tag = "span", className, id }: { value: string; edit: EditAttr; as?: ElementType; className?: string; id?: string }) {
+  return <Tag {...edit} id={id} className={className} style={{ whiteSpace: "pre-wrap" }}>{value}</Tag>;
 }
 
 export const isEditing = (edit: EditAttr) => !!edit["data-emdash-ref"];
 
 /** A heading: animated and highlighted for visitors, the stored string while editing. */
-export function Heading({ value, edit, as = "h2" }: { value: string; edit: EditAttr; as?: "h1" | "h2" }) {
-  return isEditing(edit) ? <Raw as={as} value={value} edit={edit} /> : <BlurHeading as={as}>{inline(value)}</BlurHeading>;
+export function Heading({ value, edit, as = "h2", id }: { value: string; edit: EditAttr; as?: "h1" | "h2"; id?: string }) {
+  return isEditing(edit) ? <Raw as={as} value={value} edit={edit} id={id} /> : <BlurHeading as={as} id={id}>{inline(value)}</BlurHeading>;
 }
 
 /** An unformatted text field. */

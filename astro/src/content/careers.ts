@@ -1,5 +1,8 @@
 import { getEmDashCollection, getEmDashEntry } from "emdash";
 import { byOrder, text, type Data } from "./catalogue";
+import careerDefaults from "./careers-defaults.json";
+import { fixedRows } from "./defaults";
+import { loadEntry } from "./entry";
 
 export type CareerPosition = {
   id: string;
@@ -47,3 +50,10 @@ function view(data: Data): CareerPosition {
     requirements: text(data.requirements),
   };
 }
+
+/** The careers page's own text, with bundled values where a field is empty. */
+export async function loadCareerPage() {
+  const { content, edit } = await loadEntry("page_careers", "careers", careerDefaults);
+  return { content: { ...content, benefits: fixedRows(content.benefits, careerDefaults.benefits) }, edit };
+}
+export type CareerPageView = Awaited<ReturnType<typeof loadCareerPage>>;

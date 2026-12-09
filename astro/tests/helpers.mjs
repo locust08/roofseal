@@ -37,3 +37,17 @@ export const live = process.env.BASELINE ?? 'https://roofseal.sites.locus-t.com'
 // Visible text of <main>, ignoring markup and whitespace.
 export const mainText = (body) => (body.match(/<main[\s\S]*<\/main>/)?.[0] ?? '')
   .replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, '');
+
+// A page title with the live site's repeated suffix ("X | Roofseal | Roofseal") collapsed.
+export const titleOf = (body) => (body.match(/<title>([^<]*)<\/title>/)?.[1] ?? '').replace(/(\| Roofseal)+$/, '| Roofseal');
+
+// Change fields of a fixed entry, run the check, put the old values back.
+export async function withEntry(cookie, collection, slug, data, check) {
+  const before = (await api(cookie, 'GET', `/content/${collection}/${slug}`)).item.data;
+  const put = async (values) => {
+    await api(cookie, 'PUT', `/content/${collection}/${slug}`, {data: values});
+    await api(cookie, 'POST', `/content/${collection}/${slug}/publish`, {});
+  };
+  await put(data);
+  try { await check(); } finally { await put(Object.fromEntries(Object.keys(data).map((key) => [key, before[key] ?? null]))); }
+}

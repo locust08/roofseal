@@ -3,14 +3,15 @@
 import Base from "../../layouts/Base.astro";
 import { ResourceRoot } from "../../components/resources/ResourceRoot";
 import { loadResources } from "../../content/resources";
+import { loadBanner } from "../../content/banners";
 import { loadSite } from "../../content/site";
 
 const type = Astro.url.searchParams.get("type") ?? "";
 if (type === "gallery") return new Response(null, { status: 404 });
 const destinations: Record<string, string> = { catalogue: "/catalogues", material: "/materials-from-bluescope-malaysia", article: "/blogs" };
 if (Object.hasOwn(destinations, type)) return Astro.redirect(destinations[type], 307);
-const [resources, site] = await Promise.all([loadResources(), loadSite()]);
+const [resources, site, banner] = await Promise.all([loadResources(), loadSite(), loadBanner("resources")]);
 ---
-<Base title="Resources">
-  <ResourceRoot client:load site={site} pathname={Astro.url.pathname} page="listing" kind="resources" resources={resources} />
+<Base title={banner.content.seo_title} description={banner.content.seo_description}>
+  <ResourceRoot client:load site={site} pathname={Astro.url.pathname} page="listing" kind="resources" resources={resources}  banner={banner} />
 </Base>
