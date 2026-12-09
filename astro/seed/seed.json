@@ -107,7 +107,8 @@
           "label": "Company closing paragraph",
           "type": "text"
         }
-      ]
+      ],
+      "urlPattern": "/about"
     },
     {
       "slug": "page_about",

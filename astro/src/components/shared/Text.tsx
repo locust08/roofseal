@@ -1,6 +1,7 @@
 import type { ElementType, ReactNode } from "react";
 import type { EditAttr } from "../../content/defaults";
-import { parseInline } from "../../content/format";
+import { paragraphs, parseInline } from "../../content/format";
+import { BlurHeading } from "./BlurHeading";
 
 /** `*emphasis*`, `**bold**` and line breaks as elements. A function, not a component, so BlurHeading can split its words. */
 export function inline(value: string): ReactNode[] {
@@ -16,4 +17,23 @@ export function inline(value: string): ReactNode[] {
 /** The stored string, verbatim. In-page editing saves an element's plain text over the field. */
 export function Raw({ value, edit, as: Tag = "span", className }: { value: string; edit: EditAttr; as?: ElementType; className?: string }) {
   return <Tag {...edit} className={className} style={{ whiteSpace: "pre-wrap" }}>{value}</Tag>;
+}
+
+export const isEditing = (edit: EditAttr) => !!edit["data-emdash-ref"];
+
+/** A heading: animated and highlighted for visitors, the stored string while editing. */
+export function Heading({ value, edit, as = "h2" }: { value: string; edit: EditAttr; as?: "h1" | "h2" }) {
+  return isEditing(edit) ? <Raw as={as} value={value} edit={edit} /> : <BlurHeading as={as}>{inline(value)}</BlurHeading>;
+}
+
+/** An unformatted text field. */
+export function Plain({ value, edit, as: Tag = "p", className }: { value: string; edit: EditAttr; as?: ElementType; className?: string }) {
+  return isEditing(edit) ? <Raw as={Tag} value={value} edit={edit} className={className} /> : <Tag className={className}>{value}</Tag>;
+}
+
+/** Copy with bold words and blank-line paragraphs. While editing it is one paragraph holding the stored string. */
+export function Copy({ value, edit }: { value: string; edit: EditAttr }) {
+  return isEditing(edit)
+    ? <Raw as="p" value={value} edit={edit} />
+    : <>{paragraphs(value).map((part, index) => <p key={index}>{inline(part)}</p>)}</>;
 }

@@ -8,5 +8,5 @@ import { loadSite } from "../content/site";
 const [site, about] = await Promise.all([loadSite(), loadAbout()]);
 ---
 <Base title={about.content.seo_title} description={about.content.seo_description}>
-  <AboutRoot client:load site={site} content={about.content} pathname={Astro.url.pathname} />
+  <AboutRoot client:load site={site} content={about.content} edit={about.edit} pathname={Astro.url.pathname} />
 </Base>

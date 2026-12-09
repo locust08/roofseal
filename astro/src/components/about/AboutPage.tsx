@@ -1,17 +1,16 @@
 import { useState, useSyncExternalStore, type CSSProperties } from "react";
 import type { AboutContent } from "../../content/about";
+import type { EditAttr } from "../../content/defaults";
 import type { Site } from "../../content/types";
-import { paragraphs } from "../../content/format";
 import { asset } from "../shared/assets";
 import { BlurHeading } from "../shared/BlurHeading";
-import { inline } from "../shared/Text";
+import { Copy, Heading, Plain } from "../shared/Text";
 import { Breadcrumbs, Icon } from "../shared/ui";
 import styles from "./about.module.css";
 
 const a = (node: string, name: string) => asset(`28318:${node}`, name);
 // Icons and the stagger order are part of the design, not content.
 const valueIcons = ["imgColor4", "imgColor5", "imgColor", "imgColor1", "imgColor2", "imgColor3"];
-const copy = (value: string) => paragraphs(value).map((part, index) => <p key={index}>{inline(part)}</p>);
 function subscribeMilestoneLayout(callback: () => void) {
   const query = window.matchMedia("(max-width: 1100px)");
   query.addEventListener("change", callback);
@@ -19,7 +18,7 @@ function subscribeMilestoneLayout(callback: () => void) {
 }
 const compactMilestones = () => window.matchMedia("(max-width: 1100px)").matches;
 const desktopMilestones = () => false;
-export function AboutPage({ content, site }: { content: AboutContent; site: Site }) {
+export function AboutPage({ content, edit, site }: { content: AboutContent; edit: Record<keyof AboutContent, EditAttr>; site: Site }) {
   const { milestones } = content;
   const company = site.settings;
   const [expanded, setExpanded] = useState(false);
@@ -49,12 +48,12 @@ export function AboutPage({ content, site }: { content: AboutContent; site: Site
         />
         <div className={`wide ${styles.introGrid}`}>
           <div className={styles.introCopy}>
-            <BlurHeading as="h1">{inline(content.intro_heading)}</BlurHeading>
-            {copy(company.company_intro)}
+            <Heading as="h1" value={content.intro_heading} edit={edit.intro_heading} />
+            <Copy value={company.company_intro} edit={site.edit.company_intro} />
             {expanded && <div id="about-company-details">
-              {copy(company.company_details)}
-              {copy(company.company_range)}
-              {copy(company.company_closing)}
+              <Copy value={company.company_details} edit={site.edit.company_details} />
+              <Copy value={company.company_range} edit={site.edit.company_range} />
+              <Copy value={company.company_closing} edit={site.edit.company_closing} />
             </div>}
             <button
               className={styles.readMore}
@@ -67,19 +66,19 @@ export function AboutPage({ content, site }: { content: AboutContent; site: Site
             </button>
           </div>
           <div className={styles.collage}>
-            <div className={styles.collageTop}>
+            <div className={styles.collageTop} {...edit.collage_top}>
               <img
                 src={content.collage_top.src}
                 alt={content.collage_top.alt}
               />
             </div>
-            <div className={styles.collageBottom}>
+            <div className={styles.collageBottom} {...edit.collage_bottom}>
               <img
                 src={content.collage_bottom.src}
                 alt={content.collage_bottom.alt}
               />
             </div>
-            <div className={styles.collageRight}>
+            <div className={styles.collageRight} {...edit.collage_right}>
               <img
                 src={content.collage_right.src}
                 alt={content.collage_right.alt}
@@ -109,8 +108,8 @@ export function AboutPage({ content, site }: { content: AboutContent; site: Site
         />
         <div className={`wide ${styles.valuesGrid}`}>
           <div className={styles.core}>
-            <BlurHeading>{inline(content.values_heading)}</BlurHeading>
-            <div className={styles.valueGrid}>
+            <Heading value={content.values_heading} edit={edit.values_heading} />
+            <div className={styles.valueGrid} {...edit.values}>
               {content.values.map(({ label }, index) => (
                 <article data-fade key={index}>
                   <div className={styles.valueIcon}>
@@ -123,17 +122,17 @@ export function AboutPage({ content, site }: { content: AboutContent; site: Site
           </div>
           <div className={styles.statements}>
             {([
-              [content.vision_title, "imgColor6", content.vision_text],
-              [content.mission_title, "imgColor7", content.mission_text],
-            ] as const).map(([title, img, text]) => (
+              ["vision", "imgColor6"],
+              ["mission", "imgColor7"],
+            ] as const).map(([key, img]) => (
               <article key={img}>
                 <header>
                   <div className={styles.valueIcon}>
                     <span style={{ maskImage: `url(${a("3878", img)})` }} />
                   </div>
-                  <BlurHeading>{title}</BlurHeading>
+                  <Heading value={content[`${key}_title`]} edit={edit[`${key}_title`]} />
                 </header>
-                <p>{text}</p>
+                <Plain value={content[`${key}_text`]} edit={edit[`${key}_text`]} />
               </article>
             ))}
           </div>
@@ -147,12 +146,13 @@ export function AboutPage({ content, site }: { content: AboutContent; site: Site
         />
         <img
           className={styles.teamPhoto}
+          {...edit.team_photo}
           src={content.team_photo.src}
           alt={content.team_photo.alt}
         />
         <div className={styles.teamCopy}>
-          <BlurHeading>{inline(content.team_heading)}</BlurHeading>
-          <p>{content.team_text}</p>
+          <Heading value={content.team_heading} edit={edit.team_heading} />
+          <Plain value={content.team_text} edit={edit.team_text} />
         </div>
         <img
           className={styles.bottomCut}
@@ -163,9 +163,9 @@ export function AboutPage({ content, site }: { content: AboutContent; site: Site
       <section className={styles.certificates}>
         <div className={`narrow ${styles.certGrid}`}>
           <div>
-            <BlurHeading>{inline(content.certs_heading)}</BlurHeading>
-            <p>{content.certs_text}</p>
-            <div className={styles.logos}>
+            <Heading value={content.certs_heading} edit={edit.certs_heading} />
+            <Plain value={content.certs_text} edit={edit.certs_text} />
+            <div className={styles.logos} {...edit.cert_logos}>
               {content.cert_logos.map((logo, i) => (
                 <div key={i} className={styles[`logo${i}`]}>
                   <img src={logo.image} alt={logo.alt} />
@@ -173,7 +173,7 @@ export function AboutPage({ content, site }: { content: AboutContent; site: Site
               ))}
             </div>
           </div>
-          <div className={styles.certificateImages}>
+          <div className={styles.certificateImages} {...edit.certificates}>
             {content.certificates.map((certificate, i) => (
               <div key={i}>
                 <img
@@ -194,8 +194,8 @@ export function AboutPage({ content, site }: { content: AboutContent; site: Site
         />
         <div className="narrow">
           <div className={styles.centerHeading}>
-            <BlurHeading>{inline(content.milestones_heading)}</BlurHeading>
-            <p>{content.milestones_text}</p>
+            <Heading value={content.milestones_heading} edit={edit.milestones_heading} />
+            <Plain value={content.milestones_text} edit={edit.milestones_text} />
           </div>
           <div className={styles.timeline}>
             <div className={styles.timelineLine} />
@@ -218,6 +218,7 @@ export function AboutPage({ content, site }: { content: AboutContent; site: Site
             <div className={styles.milestoneViewport} aria-label="Roofseal milestones" aria-roledescription="carousel">
             <div
               className={styles.milestoneCards}
+              {...edit.milestones}
               data-sliding={sliding}
               style={{ "--milestone-index": offset } as CSSProperties}
               onTransitionEnd={(event) => {
@@ -254,10 +255,10 @@ export function AboutPage({ content, site }: { content: AboutContent; site: Site
       </section>
       <section className={styles.esg}>
         <div className={styles.esgHeading}>
-          <BlurHeading>{inline(content.esg_heading)}</BlurHeading>
-          <p>{content.esg_text}</p>
+          <Heading value={content.esg_heading} edit={edit.esg_heading} />
+          <Plain value={content.esg_text} edit={edit.esg_text} />
         </div>
-        <div className={`wide ${styles.esgPanels}`}>
+        <div className={`wide ${styles.esgPanels}`} {...edit.esg}>
           {content.esg.map(({ title, bullets, image }, i) => (
             <button
               key={i}

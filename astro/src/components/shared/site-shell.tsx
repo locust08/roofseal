@@ -4,6 +4,7 @@ import { parseQuoteItems, telHref, type QuoteItem } from "../../lib/links";
 import { asset } from "./assets";
 import { EnquiryContext } from "./enquiry-context";
 import { PageFades } from "./PageFades";
+import { Plain } from "./Text";
 import { DiagonalButton, Icon } from "./ui";
 
 type QuoteContextValue = {
@@ -206,7 +207,7 @@ function Header({ primary, pathname, quoteCount }: { primary: NavItem[]; pathnam
 
 function Footer({ site }: { site: Site }) {
   const { notify } = useQuote();
-  const { settings, menus } = site;
+  const { settings, edit, menus } = site;
   return (
     <footer className="site-footer">
       <div className="footer-inner wide">
@@ -225,8 +226,8 @@ function Footer({ site }: { site: Site }) {
             </div>
           </div>
           <div className="newsletter">
-            <h3>{settings.newsletter_title}</h3>
-            <p>{settings.newsletter_text}</p>
+            <Plain as="h3" value={settings.newsletter_title} edit={edit.newsletter_title} />
+            <Plain value={settings.newsletter_text} edit={edit.newsletter_text} />
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -268,23 +269,23 @@ function Footer({ site }: { site: Site }) {
             <h3>Contact Details</h3>
             <p>
               <Icon name="map-marker-alt" />
-              <span style={{ whiteSpace: "pre-line" }}>{settings.address}</span>
+              <span {...edit.address} style={{ whiteSpace: "pre-line" }}>{settings.address}</span>
             </p>
             <p>
               <Icon name="envelope" />
-              <a href={`mailto:${settings.email}`}>{settings.email}</a>
+              <a href={`mailto:${settings.email}`} {...edit.email}>{settings.email}</a>
             </p>
             <p>
               <Icon name="phone" />
               <span>
-                <a href={telHref(settings.phone_office)}>{settings.phone_office}</a>
+                <a href={telHref(settings.phone_office)} {...edit.phone_office}>{settings.phone_office}</a>
                 <br />
-                <a href={telHref(settings.phone_mobile)}>{settings.phone_mobile}</a>
+                <a href={telHref(settings.phone_mobile)} {...edit.phone_mobile}>{settings.phone_mobile}</a>
               </span>
             </p>
             <p>
               <Icon name="fax" />
-              <span className="hours">
+              <span className="hours" {...edit.hours}>
                 {settings.hours.map((row, index) => (
                   <span key={index}>
                     <strong>{row.label}</strong>
@@ -306,8 +307,8 @@ function Footer({ site }: { site: Site }) {
             ))}
           </div>
           <div>
-            <p>{settings.copyright}</p>
-            <p className="attribution">{settings.disclaimer}</p>
+            <Plain value={settings.copyright} edit={edit.copyright} />
+            <Plain className="attribution" value={settings.disclaimer} edit={edit.disclaimer} />
           </div>
         </div>
       </div>
