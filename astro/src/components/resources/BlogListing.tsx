@@ -1,4 +1,4 @@
-import { bannerFor, blogCategories, resourceHref, type BlogCategory, type ResourceView } from "../../content/resources";
+import { bannerFor, blogCategories, resourceHref, type BlogCategory, type ResourceView } from "../../content/resource-links";
 import type { Site } from "../../content/types";
 import { asset } from "../shared/assets";
 import { BlurHeading } from "../shared/BlurHeading";

@@ -8,8 +8,9 @@ interface Props {
   title: string;
   description?: string;
   canonical?: string;
+  noindex?: boolean;
 }
-const { title, description = "Metal roofing, doors and frames manufacturer in Malaysia.", canonical } = Astro.props;
+const { title, description = "Metal roofing, doors and frames manufacturer in Malaysia.", canonical, noindex } = Astro.props;
 ---
 <!doctype html>
 <html lang="en" data-scroll-behavior="smooth" class="h-full antialiased">
@@ -19,6 +20,7 @@ const { title, description = "Metal roofing, doors and frames manufacturer in Ma
     <title>{title} | Roofseal</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href={icon} type="image/svg+xml" />
   </head>
   <body class="min-h-full">

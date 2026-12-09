@@ -1,4 +1,5 @@
-import { bannerFor, blogCategories, type ResourceDetail, type ResourceEdit } from "../../content/resources";
+import { bannerFor, blogCategories } from "../../content/resource-links";
+import type { ResourceDetail, ResourceEdit } from "../../content/resources";
 import type { Site } from "../../content/types";
 import { BlurHeading } from "../shared/BlurHeading";
 import { isEditing, Plain, Raw } from "../shared/Text";
