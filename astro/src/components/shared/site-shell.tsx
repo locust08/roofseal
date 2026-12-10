@@ -305,8 +305,7 @@ function Footer({ site }: { site: Site }) {
                 {settings.hours.map((row, index) => (
                   <span key={index}>
                     <strong>{row.label}</strong>
-                    <br />
-                    {row.time}
+                    {row.time && <><br />{row.time}</>}
                   </span>
                 ))}
               </span>

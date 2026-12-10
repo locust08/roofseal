@@ -97,3 +97,18 @@ database before release: 227 of 236 passed. The 9 failures came from the test se
 
 Fixed afterwards. `scripts/lib/source.mjs` lists entries retired from the live site, and
 `categoryCards` now holds the #110 Skylights card. Full suite on a fresh database: 271 of 271.
+
+## Third run: task #119
+
+| Task | Page | Change |
+| --- | --- | --- |
+| #119 | /contact-us, footer | Title "Roofseal Group of Companies"; Sales Showroom and Head Office / Factory with Waze links, GPS, phones and email; one map per location; Sunday shown as closed, also in the footer. |
+
+Agreed with the user: phone numbers keep the client's `+(6)0` style with even spacing, and "No.24 , Jalan"
+is written "No.24, Jalan". The footer's address and phone numbers are unchanged.
+
+Content script for production: `astro/scripts/bugherd-119.mjs` (adds `page_contact.locations`; needs content
+and schema permission).
+
+Verification: user confirmed locally. Typecheck 0 errors. Full suite on a fresh database: 272 of 274; the two
+failures compare `/about` and `/contact-us` with the live site, which does not have this change yet.

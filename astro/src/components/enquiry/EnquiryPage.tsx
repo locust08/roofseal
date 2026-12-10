@@ -9,16 +9,28 @@ import { Banner, Breadcrumbs, DiagonalButton, Icon } from "../shared/ui";
 import { EnquiryForm } from "./EnquiryForm";
 import styles from "./enquiry.module.css";
 
+const lines = (value: string) => value.split("\n").filter((line) => line.trim());
+
 function ContactDetails({ site, page }: { site: Site; page: EnquiryPageView }) {
   const { settings, edit } = site;
   const { content } = page;
   return <div className={styles.details}>
     <Heading value={content.details_heading} edit={page.edit.details_heading} />
-    <p><Icon name="map-marker-alt" /><span style={{ whiteSpace: "pre-line" }} {...edit.address}>{settings.address}</span></p>
-    <p><Icon name="envelope" /><a href={`mailto:${settings.email}`} {...edit.email}>{settings.email}</a></p>
-    <p><Icon name="phone" /><span><a href={telHref(settings.phone_office)} {...edit.phone_office}>{settings.phone_office}</a><br /><a href={telHref(settings.phone_mobile)} {...edit.phone_mobile}>{settings.phone_mobile}</a></span></p>
+    <div {...page.edit.locations}>
+      {content.locations.map((place) => <section key={place.name} className={styles.location}>
+        {lines(place.companies).map((company) => <h3 key={company}>{company}</h3>)}
+        <h4>{place.name}</h4>
+        <p><Icon name="map-marker-alt" /><span>
+          <span style={{ whiteSpace: "pre-line" }}>{place.address}</span>
+          <span className={styles.gps}>GPS Coordinates: Latitude {place.latitude}, Longitude {place.longitude}</span>
+          <a className={styles.waze} href={place.waze_url} target="_blank" rel="noreferrer">Open in Waze <Icon name="arrow-right" /></a>
+        </span></p>
+        <p><Icon name="phone" /><span>{lines(place.phones).map((phone) => <a key={phone} className={styles.line} href={telHref(phone)}>{phone}</a>)}</span></p>
+        <p><Icon name="envelope" /><a href={`mailto:${place.email}`}>{place.email}</a></p>
+      </section>)}
+    </div>
     <Plain as="h3" value={content.hours_heading} edit={page.edit.hours_heading} />
-    <dl {...edit.hours}>{settings.hours.map((row, index) => <div key={index}><dt>{row.label}</dt><dd>{row.time.replace(" - ", " – ")}</dd></div>)}</dl>
+    <dl {...edit.hours}>{settings.hours.map((row, index) => <div key={index}><dt>{row.label}</dt>{row.time && <dd>{row.time.replace(" - ", " – ")}</dd>}</div>)}</dl>
   </div>;
 }
 
@@ -71,6 +83,15 @@ export function EnquiryPage({ kind, site, page }: { kind: "contact" | "quote"; s
         </>}
       </div>
     </section>
-    {!isQuote && <section className={styles.map} aria-label="Find Roofseal"><iframe title="Roofseal location on Google Maps" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Roofseal%20Resources%20No.%201%20Jalan%201%2F7%20Bandar%20Teknologi%20Kajang&output=embed" /><a href="https://www.google.com/maps/search/?api=1&query=Roofseal+Resources+Bandar+Teknologi+Kajang" target="_blank" rel="noreferrer"><Plain as="span" value={content.map_label} edit={edit.map_label} /> <Icon name="arrow-right" /></a></section>}
+    {!isQuote && <section className={styles.map} aria-label="Find Roofseal">
+      {content.locations.map((place) => {
+        const at = `${place.latitude},${place.longitude}`;
+        return <div key={place.name}>
+          <h2>{place.name}</h2>
+          <iframe title={`${place.name} on Google Maps`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={`https://maps.google.com/maps?q=${at}&output=embed`} />
+          <a href={`https://www.google.com/maps/search/?api=1&query=${at}`} target="_blank" rel="noreferrer"><Plain as="span" value={content.map_label} edit={edit.map_label} /> <Icon name="arrow-right" /></a>
+        </div>;
+      })}
+    </section>}
   </main>;
 }
