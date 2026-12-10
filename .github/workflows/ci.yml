@@ -34,3 +34,6 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          # Payload refuses to build without a secret. This one only satisfies the build and protects nothing.
+          PAYLOAD_SECRET: ci-build-only-not-a-secret
