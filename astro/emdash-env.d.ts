@@ -373,6 +373,8 @@ export interface Project {
   image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   division?: "metal-roof" | "metal-doors-frames";
   display_order?: number;
+  year?: string;
+  group?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -442,6 +444,11 @@ export interface SiteSetting {
   cta_title?: string;
   cta_text?: string;
   cta_button?: string;
+  whatsapp_contacts?: { "name"?: string | null; "number"?: string | null }[];
+  whatsapp_message?: string;
+  testimonials_heading?: string;
+  testimonials_text?: string;
+  testimonials?: { "name"?: string | null; "text"?: string | null }[];
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;

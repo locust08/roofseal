@@ -25,7 +25,7 @@ test('no editable text element contains markup', () => {
 });
 
 test('lists and images are marked, controls are not', () => {
-  for (const field of ['values', 'cert_logos', 'certificates', 'milestones', 'esg', 'hours', 'collage_top', 'collage_bottom', 'collage_right', 'team_photo'])
+  for (const field of ['values', 'cert_logos', 'certificates', 'milestones', 'hours', 'collage_top', 'collage_bottom', 'collage_right', 'team_photo'])
     assert.match(editor, new RegExp(ref(field)), field);
   assert.doesNotMatch(editor, new RegExp(ref('read_more_label')));
 });

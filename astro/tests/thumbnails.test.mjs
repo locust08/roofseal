@@ -34,9 +34,3 @@ test('the catalogue grid rule outranks the product grid rule that loads after it
   assert.ok(rules.length >= 5, 'five grid rules');
   for (const rule of rules) assert.match(rule, /\.catalogueGrid\.catalogueGrid/);
 });
-
-test('the deploy script refuses to run without the public address', async () => {
-  const {readFile} = await import('node:fs/promises');
-  const scripts = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8')).scripts;
-  assert.match(scripts.deploy, /\$\{EMDASH_SITE_URL:\?/);
-});

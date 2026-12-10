@@ -1,4 +1,5 @@
 import { useRef, useState, type ReactNode } from "react";
+import { Testimonials } from "../shared/Testimonials";
 import type { HomeView } from "../../content/home";
 import type { Site } from "../../content/types";
 import { asset } from "../shared/assets";
@@ -40,8 +41,8 @@ function Hero({ content, edit }: Pick<Props, "content" | "edit">) {
           <Heading as="h1" value={content.hero_heading} edit={edit.hero_heading} />
         </div>
         <div className={s.heroCards} {...edit.hero_cards}>
-          <CardSwap ref={swap} width={800} height={600} cardDistance={100} verticalDistance={-100} padding={0} preserveCardSize
-            depth={100} skewAmount={0} visibleCards={2} autoplay={false} speed={0.65} bounce={0.25}
+          <CardSwap ref={swap} width={700} height={525} cardDistance={130} verticalDistance={-130} padding={0} preserveCardSize
+            depth={100} skewAmount={0} visibleCards={2} autoplay delay={4800} speed={0.8} bounce={0.25}
             parallax={0} hoverSpread={0} dim={0.8} cardRadius={0} intro={false} onChange={setFront}>
             {content.hero_cards.map((card, index) => <a
               key={divisionHrefs[index]}
@@ -58,6 +59,10 @@ function Hero({ content, edit }: Pick<Props, "content" | "edit">) {
               <div>{card.label}<RoundArrow /></div>
             </a>)}
           </CardSwap>
+          <div className={s.heroDots}>
+            {content.hero_cards.map((card, index) => <button key={divisionHrefs[index]} type="button" aria-label={`Show ${card.label} card`} aria-current={front === index}
+              onClick={() => { if (front !== index) swap.current?.next(); }} />)}
+          </div>
         </div>
         <div className={s.credentials} {...edit.credentials}>
           {content.credentials.map((credential, i) => (
@@ -252,6 +257,7 @@ export function HomePage(props: Props) {
       <Divisions content={content} edit={edit} />
       <Brands content={content} edit={edit} />
       <Projects content={content} edit={edit} projects={projects} />
+      <Testimonials site={site} />
       <Cta site={site} />
     </main>
   );

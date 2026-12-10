@@ -16,12 +16,24 @@ export function PortfolioPage({ site, division, divisions, banner, bannerImage, 
       <nav aria-label="Portfolio division" className={styles.filters}>
         {divisions.map((item) => <a key={item.slug} href={`/portfolio/${item.slug}`} aria-current={item.slug === division.slug ? "page" : undefined}>{item.title}</a>)}
       </nav>
-      <div className={styles.grid}>
+      <div className={`${styles.grid} ${division.slug === "metal-doors-frames" ? styles.four : ""}`}>
         {division.projects.map((project) => <article data-fade key={project.id}>
           {project.image && <img src={project.image} alt={project.alt} />}
           <div><h3>{project.title}</h3><p>{project.location}</p></div>
         </article>)}
       </div>
+      {division.listed.length > 0 && <div className={styles.listed}>
+        <h2>Other Successful Projects</h2>
+        <table>
+          <thead><tr><th scope="col">Project name</th><th scope="col">Year</th></tr></thead>
+          {[...new Set(division.listed.map((project) => project.group))].map((group) => <tbody key={group}>
+            <tr><th scope="rowgroup" colSpan={2}>{group}</th></tr>
+            {division.listed.filter((project) => project.group === group).map((project) => <tr key={project.id}>
+              <td>{project.title}</td><td>{project.year}</td>
+            </tr>)}
+          </tbody>)}
+        </table>
+      </div>}
     </section>
     <Cta site={site} />
   </main>;

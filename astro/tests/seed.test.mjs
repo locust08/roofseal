@@ -19,7 +19,7 @@ test('seeding publishes every fixed page, banner and project', async () => {
   for (const slug of banners) assert.equal((await api(cookie, 'GET', `/content/page_banners/${slug}`)).item.status, 'published', slug);
   const projects = (await listAll(cookie, '/content/projects')).filter((p) => p.status === 'published');
   assert.equal(projects.filter((p) => p.data.division === 'metal-roof').length, 12);
-  assert.equal(projects.filter((p) => p.data.division === 'metal-doors-frames').length, 4);
+  assert.equal(projects.filter((p) => p.data.division === 'metal-doors-frames').length, 74);
   const first = projects.filter((p) => p.data.division === 'metal-roof').sort((a, b) => a.data.display_order - b.data.display_order)[0];
   assert.equal(first.data.title, '130 Units Semi-D House, Clover Garden Residence');
 });

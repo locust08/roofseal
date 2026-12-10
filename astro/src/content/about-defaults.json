@@ -57,7 +57,7 @@
       "alt": "Roofseal quality certificate"
     },
     {
-      "image": "/sites/roofseal/shared/9059d99337883693-0c2d0.png",
+      "image": "/sites/roofseal/bugherd/iqnet-certificate.png",
       "alt": "Roofseal quality certificate"
     }
   ],
@@ -70,14 +70,39 @@
       "image": "/sites/roofseal/shared/962add9573f6a2b4-886d5.png"
     },
     {
-      "year": "2000",
+      "year": "2008",
       "text": "Expanded into trading & stockist of metal roofing, insulation and roof related products",
       "image": "/sites/roofseal/shared/9538cfd4337fd1c8-06a29.png"
     },
     {
-      "year": "2005",
+      "year": "2017",
       "text": "Expanded into manufacturing of lightweight steel roof trusses, customizable gutter, flashing, capping & other roof accessories",
       "image": "/sites/roofseal/shared/729aef06bea7c959-5ae1a.png"
+    },
+    {
+      "year": "2018",
+      "text": "Expanded into manufacturing of metal door frames & window frames",
+      "image": "/sites/roofseal/bugherd/milestone-2018.webp"
+    },
+    {
+      "year": "2021",
+      "text": "Obtained ISO 9001:2015 certification",
+      "image": "/sites/roofseal/bugherd/milestone-2021.webp"
+    },
+    {
+      "year": "2022",
+      "text": "Expanded into manufacturing of metal roofing profiles",
+      "image": "/sites/roofseal/bugherd/milestone-2022.webp"
+    },
+    {
+      "year": "2026",
+      "text": "Obtained ISO Product Certification License for steel door frame",
+      "image": "/sites/roofseal/bugherd/milestone-2026.webp"
+    },
+    {
+      "year": "Now",
+      "text": "Successfully completed numerous commercial, residential and industrial projects nationwide",
+      "image": "/sites/roofseal/bugherd/milestone-now.webp"
     }
   ],
   "esg_heading": "*ESG* Commitment",

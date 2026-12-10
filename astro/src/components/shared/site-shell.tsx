@@ -1,11 +1,11 @@
 import { createContext, Fragment, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import type { NavItem, Site } from "../../content/types";
 import { parseQuoteItems, telHref, type QuoteItem } from "../../lib/links";
-import { asset } from "./assets";
 import { EnquiryContext } from "./enquiry-context";
 import { PageFades } from "./PageFades";
 import { Plain } from "./Text";
 import { DiagonalButton, Icon } from "./ui";
+import { FloatingContacts } from "./FloatingContacts";
 
 export type EnquiryFields = { [K in "name" | "email" | "phone" | "company" | "message" | "enquiryType" | "state" | "projectType" | "projectLocation" | "estimatedRequirements"]?: string } & { consent?: boolean };
 export type EnquiryDraft = { fields?: EnquiryFields; attempt?: { fingerprint: string; reference: string } };
@@ -78,15 +78,7 @@ export function SiteShell({ site, pathname, children }: { site: Site; pathname: 
       <Header primary={site.menus.primary} pathname={pathname} quoteCount={items.length} />
       <PageFades pathname={pathname}>{children}</PageFades>
       <Footer site={site} />
-      <a
-        className="whatsapp-float"
-        href={`https://wa.me/${site.settings.whatsapp_number.replace(/\D/g, "")}`}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Contact Roofseal on WhatsApp"
-      >
-        <Icon name="whatsapp" />
-      </a>
+      <FloatingContacts settings={site.settings} />
       {notice && (
         <div role="status" className="toast">
           {notice}
@@ -144,7 +136,7 @@ function Header({ primary, pathname, quoteCount }: { primary: NavItem[]; pathnam
     <header ref={headerRef} className={`site-header ${pathname === "/" ? "home-header" : ""}`}>
       <div className="header-inner wide">
         <a href="/" onClick={close} className="main-logo" aria-label="Roofseal Home">
-          <img src={asset("28318:4175", "imgMainLogo")} alt="Roofseal — The Building Solution" />
+          <img src="/sites/roofseal/bugherd/logo-dark.png" alt="Roofseal Group of Companies" />
         </a>
         <nav className={mobile ? "main-nav mobile-open" : "main-nav"} aria-label="Main navigation">
           {primary.map((item) => {
@@ -238,7 +230,7 @@ function Footer({ site }: { site: Site }) {
         <div className="footer-top">
           <div>
             <a href="/" className="main-logo">
-              <img src={asset("28318:4045", "imgMainLogo")} alt="Roofseal" />
+              <img src="/sites/roofseal/bugherd/logo-white.png" alt="Roofseal Group of Companies" />
             </a>
             <div className="social-links">
               <a aria-label="Roofseal Facebook" href={settings.facebook_url} target="_blank" rel="noreferrer">

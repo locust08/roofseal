@@ -68,6 +68,32 @@
           "type": "string"
         },
         {
+          "slug": "whatsapp_contacts",
+          "label": "WhatsApp contacts",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "name",
+                "label": "Name",
+                "type": "string"
+              },
+              {
+                "slug": "number",
+                "label": "Number",
+                "type": "string"
+              }
+            ],
+            "minItems": 1,
+            "maxItems": 5
+          }
+        },
+        {
+          "slug": "whatsapp_message",
+          "label": "WhatsApp preset message",
+          "type": "string"
+        },
+        {
           "slug": "newsletter_title",
           "label": "Newsletter heading",
           "type": "string"
@@ -121,6 +147,37 @@
           "slug": "cta_button",
           "label": "Call to action button",
           "type": "string"
+        },
+        {
+          "slug": "testimonials_heading",
+          "label": "Testimonials heading",
+          "type": "string"
+        },
+        {
+          "slug": "testimonials_text",
+          "label": "Testimonials description",
+          "type": "text"
+        },
+        {
+          "slug": "testimonials",
+          "label": "Testimonials",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "name",
+                "label": "Name",
+                "type": "string"
+              },
+              {
+                "slug": "text",
+                "label": "Testimonial",
+                "type": "text"
+              }
+            ],
+            "minItems": 1,
+            "maxItems": 12
+          }
         }
       ],
       "urlPattern": "/about"
@@ -1708,6 +1765,16 @@
         {
           "slug": "location",
           "label": "Location",
+          "type": "string"
+        },
+        {
+          "slug": "year",
+          "label": "Year",
+          "type": "string"
+        },
+        {
+          "slug": "group",
+          "label": "Table group (set for a project listed without a photo)",
           "type": "string"
         },
         {

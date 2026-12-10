@@ -27,5 +27,7 @@ const { title, description = "Metal roofing, doors and frames manufacturer in Ma
   </head>
   <body class="min-h-full">
     <slot />
+    {/* The client pins review feedback with BugHerd. The key is the public one the previous site used. */}
+    {import.meta.env.PROD && <script is:inline async src="https://www.bugherd.com/sidebarv2.js?apikey=5vkosux5eqxxs3z2ogxsjw"></script>}
   </body>
 </html>

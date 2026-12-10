@@ -3,7 +3,9 @@ import { byOrder, text, type Data } from "./catalogue";
 import { mediaAlt, mediaSrc } from "./defaults";
 
 export type Project = { id: string; title: string; location: string; image: string; alt: string };
-export type PortfolioDivision = { slug: string; title: string; projects: Project[] };
+/** A project listed by name in the table under the cards. */
+export type ListedProject = { id: string; title: string; year: string; group: string };
+export type PortfolioDivision = { slug: string; title: string; projects: Project[]; listed: ListedProject[] };
 
 /** The two divisions, in the order of the site's filters. Their names are fixed in code. */
 export const portfolioDivisions = [
@@ -23,12 +25,15 @@ export async function loadProjects(): Promise<PortfolioDivision[]> {
   all.sort(byOrder);
   return portfolioDivisions.map((division) => ({
     ...division,
+    listed: all
+      .filter((project) => project.division === division.slug && text(project.group))
+      .map((project) => ({ id: project.id, title: text(project.title), year: text(project.year), group: text(project.group) })),
     projects: all
-      .filter((project) => project.division === division.slug)
+      .filter((project) => project.division === division.slug && !text(project.group))
       .map((project) => ({
         id: project.id,
         title: text(project.title),
-        location: text(project.location),
+        location: [text(project.location), text(project.year)].filter(Boolean).join(" · "),
         image: mediaSrc(project.image, ""),
         alt: mediaAlt(project.image, text(project.title)),
       })),

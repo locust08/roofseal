@@ -1147,3 +1147,15 @@
   .productPopup { animation: hotspot-entry 850ms cubic-bezier(.22,.61,.36,1) both; }
 }
 @keyframes hotspot-entry { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+
+/* #95: smaller hero cards with a wider offset, and a flat dot for each card. */
+.heroCards .heroDots { position: absolute; left: 0; right: 0; bottom: -34px; display: flex; justify-content: center; gap: 8px; }
+.heroCards .heroDots button { position: static; width: 100px; height: 5px; padding: 0; border: 0; background: #d0d0d0; cursor: pointer; }
+.heroCards .heroDots button[aria-current="true"] { background: #ee1d24; }
+@media (max-width: 600px) { .heroCards .heroDots button { width: 56px; } .heroCards .heroDots { bottom: -22px; } }
+
+/* #98: the building artwork fills the height between the header and the bottom of the screen. */
+@media (min-width: 1101px) {
+  .building { height: auto; padding-bottom: 40px; }
+  .buildingImage { width: min(95%, clamp(1240px, calc((100vh - 90px) * 1.55), 1440px)); }
+}
