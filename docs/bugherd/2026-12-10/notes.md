@@ -46,4 +46,11 @@ The token needs permission to manage the schema, content and media. Back up the 
 
 ## Release
 
-Not released yet.
+Released 10 December 2026 to https://roofseal.sites.locus-t.com.
+
+- [Pull request 2](https://github.com/locust08/roofseal/pull/2) merged into `master` (`39d915e`).
+- Worker version `65603a44-16d8-49bd-8e3d-d3e1fe39fefe`.
+- Production database exported first to `.data/backups/pre-bugherd-2026-12-10.sql` (not in Git).
+- Content script run on production: 74 projects created, 4 unpublished.
+- Checked live: the changed pages, images and counts, at 1920 x 945 and 390 x 844. No console errors, broken images or horizontal scrolling.
+- Tasks #95 to #111 set to "ready for review".
