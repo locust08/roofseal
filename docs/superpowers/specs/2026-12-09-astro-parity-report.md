@@ -80,3 +80,23 @@ First deploy of Worker `roofseal-astro` to `https://roofseal-astro.easondev.work
 | `/_image` on a stored picture | 404: no media imported yet. Repeat after the import (runbook step 4) |
 
 Not set yet: `ENQUIRY_LIMIT_SECRET` and `ROOFSEAL_PROXY_SECRET` (secrets, set by the owner).
+
+## Import (10 December 2026)
+
+Source exported from the live site read-only at 2026-12-10T00:49Z. The owner ran the seed and migration against `https://roofseal-astro.easondev.workers.dev` with their own token.
+
+| Collection | Published (source / new) | Draft (source / new) |
+| --- | --- | --- |
+| categories | 17 / 17 | 1 / 1 |
+| products | 38 / 38 | 19 / 19 |
+| resources | 40 / 40 | 5 / 5 |
+| careers | 3 / 3 | 0 / 0 |
+
+Media: 224 records, 224 distinct files; redirects for old media addresses: 479. Fixed pages, banners, 16 projects and site settings created.
+
+Checks of the deployed Worker against the live site:
+
+- `parity`, `ported-images`, `ported-behaviour` (without the review-notes test, which needs the local development sign-in) and `thumbnails` tests: 44 pass, 0 fail. This includes every product, category, resource and media address, draft addresses 404, every catalogue PDF byte for byte, and card pictures through `/_image` (200, `image/*`), which settles the open question about thumbnails in production.
+- Page text of 28 pages and the header and footer text and links: equal to live.
+
+Enquiries are not imported yet: they move once, after the freeze (runbook step 9).
