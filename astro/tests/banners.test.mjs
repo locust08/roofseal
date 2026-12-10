@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import {before, test} from 'node:test';
 import {fixedRows} from '../src/content/defaults.ts';
-import {adminCookie, api, html, live, mainText, titleOf, withEntry} from './helpers.mjs';
+import {adminCookie, api, html, live, mainText, titleOf, withEntry, migrate, seedContent} from './helpers.mjs';
 
 let cookie;
-before(async () => { cookie = await adminCookie(); });
+// The compared pages list resources and careers, so this file loads them itself.
+before(async () => { cookie = await adminCookie(); await seedContent(); await migrate(); }, {timeout: 900_000});
 
 const pages = {careers: '/career', resources: '/resources', catalogues: '/catalogues', blogs: '/blogs', articles: '/blogs/articles', news: '/blogs/news', events: '/blogs/events'};
 

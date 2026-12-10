@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
-import {execFileSync} from 'node:child_process';
 import {before, test} from 'node:test';
-import {adminCookie, api, base, html, listAll} from './helpers.mjs';
+import {adminCookie, api, base, html, listAll, seedContent} from './helpers.mjs';
 
 const live = process.env.BASELINE ?? 'https://roofseal.sites.locus-t.com';
 // Visible text of <main> and <footer>, ignoring whitespace.
@@ -11,9 +10,8 @@ const visible = (body) => ['main', 'footer'].map((tag) => (body.match(new RegExp
 let cookie;
 before(async () => {
   cookie = await adminCookie();
-  seed();
+  await seedContent();
 });
-const seed = () => execFileSync('node', ['scripts/seed-content.mjs'], {cwd: new URL('..', import.meta.url), env: {...process.env, BASE: base}, stdio: 'pipe'});
 const entry = async () => (await api(cookie, 'GET', '/content/page_about/about')).item;
 async function publish(data) {
   await api(cookie, 'PUT', '/content/page_about/about', {data});
@@ -60,7 +58,7 @@ test('markup typed into a field is shown as text', () => withData({team_text: '<
 test('running the content script again keeps edits and adds no media', () => withData({team_text: 'Edited by an editor'}, async () => {
   const count = async () => (await listAll(cookie, '/media')).length;
   const media = await count();
-  seed();
+  await seedContent();
   assert.equal((await entry()).data.team_text, 'Edited by an editor');
   assert.equal(await count(), media);
 }));
@@ -70,7 +68,7 @@ test('running the content script again keeps menu changes', async () => {
   const career = (await items()).find((item) => item.label === 'Career');
   await api(cookie, 'DELETE', `/menus/footer-quick/items/${career.id}`);
   try {
-    seed();
+    await seedContent();
     assert.ok(!(await items()).some((item) => item.label === 'Career'), 'the removed link came back');
   } finally {
     if (!(await items()).some((item) => item.label === 'Career'))
@@ -84,7 +82,7 @@ test('recreating the About entry adds no media', async () => {
   const media = await count();
   await api(cookie, 'PUT', '/content/page_about/about', {slug: 'about-kept'});
   try {
-    seed();
+    await seedContent();
     assert.ok((await entry()).publishedAt, 'the script did not recreate the page');
     assert.equal(await count(), media);
   } finally {

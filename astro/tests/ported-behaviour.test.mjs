@@ -4,9 +4,10 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import {adminCookie, base, html, listAll, live, mainText} from './helpers.mjs';
+import {readSource} from '../scripts/lib/source.mjs';
 
 const fasteners = JSON.parse(readFileSync(new URL('../../data/roofseal-fastener-applications.json', import.meta.url), 'utf8'));
-const content = JSON.parse(readFileSync(new URL('../../.data/migration-source/content.json', import.meta.url), 'utf8'));
+const content = readSource();
 const escape = (value) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
 test('all five fastener pages show their application table and a working diagram', async () => {

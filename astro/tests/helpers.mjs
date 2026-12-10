@@ -1,6 +1,11 @@
-import {execFileSync} from 'node:child_process';
+import {execFile, execFileSync} from 'node:child_process';
+import {promisify} from 'node:util';
 export const base = process.env.ASTRO_BASE ?? 'http://localhost:4322';
 export const html = async (path, headers) => (await fetch(base + path, {headers})).text();
+
+const script = async (name) => (await promisify(execFile)('node', [`scripts/${name}`], {cwd: new URL('..', import.meta.url), env: {...process.env, BASE: base}})).stdout;
+export const seedContent = () => script('seed-content.mjs');
+export const migrate = () => script('migrate.mjs');
 
 // Dev-only sign-in (exists only under `astro dev`). First-time setup applies the seed;
 // it runs only on an empty database, because applying the seed again resets every menu.

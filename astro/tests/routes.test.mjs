@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import {execFile} from 'node:child_process';
-import {readFileSync} from 'node:fs';
 import {before, test} from 'node:test';
 import {promisify} from 'node:util';
 import {adminCookie, base, html} from './helpers.mjs';
+import {readSource} from '../scripts/lib/source.mjs';
 
-const content = JSON.parse(readFileSync(new URL('../../.data/migration-source/content.json', import.meta.url), 'utf8'));
+const content = readSource();
 before(async () => {
   await adminCookie();
   await promisify(execFile)('node', ['scripts/migrate.mjs'], {cwd: new URL('..', import.meta.url), env: {...process.env, BASE: base}});
