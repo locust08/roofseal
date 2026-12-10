@@ -104,3 +104,11 @@ Enquiries are not imported yet: they move once, after the freeze (runbook step 9
 ## Workers for Platforms (10 December 2026)
 
 Site script uploaded to `landing-page-production` and reached through `roofseal-dispatch`. On `https://roofseal-dispatch.easondev.workers.dev`: `/`, `/about`, `/catalogues` 200; `/studio/enquiries` 403; `/nope` 404; the same 44 parity, image, behaviour and thumbnail tests pass, 0 fail. One difference from the standalone Worker: `/_image` on a static file answers 500 (unused by the site).
+
+## Domain switch (10 December 2026)
+
+`roofseal.sites.locus-t.com` now points at the new site: Custom Hostname on `digitalbee.ai` (TLS 1.2, certificate expires 2027-03-10), three validation TXT records added in `locus-t.com` (earlier Sites records kept), CNAME changed from `custom-domains.chatgpt.site` to `fallback.digitalbee.ai`, DNS only. Hostname and certificate Active.
+
+Checks on the domain: pages 200, `/studio/enquiries` 403, `/nope` 404, foreign-origin enquiry POST 403, admin redirects to login. The 44 parity, image, behaviour and thumbnail tests, compared with the old Worker `roofseal.easondev.workers.dev`, pass with 0 fail. A first run made minutes after the change had 5 failures (404 answers while the hostname was still activating); the rerun was clean.
+
+Going back: restore the CNAME to `custom-domains.chatgpt.site`.
