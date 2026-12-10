@@ -112,3 +112,7 @@ Site script uploaded to `landing-page-production` and reached through `roofseal-
 Checks on the domain: pages 200, `/studio/enquiries` 403, `/nope` 404, foreign-origin enquiry POST 403, admin redirects to login. The 44 parity, image, behaviour and thumbnail tests, compared with the old Worker `roofseal.easondev.workers.dev`, pass with 0 fail. A first run made minutes after the change had 5 failures (404 answers while the hostname was still activating); the rerun was clean.
 
 Going back: restore the CNAME to `custom-domains.chatgpt.site`.
+
+The throwaway administrator was removed and the owner registered a new one on the domain.
+
+Not tested in production: a real enquiry submission.

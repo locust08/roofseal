@@ -40,6 +40,10 @@ This replaces the plan of switching the ChatGPT Sites proxy; the proxy steps bel
 - Known limit: `/_image` on a static (non-media) file answers 500 inside the namespace. The site resizes only EmDash media pictures, which work. Do not add `astro:assets` images without fixing this.
 - The standalone `roofseal-astro` Worker from the first deploy still exists and shares the data. Remove it once the domain is verified.
 
+### Re-creating the administrator
+
+A passkey works only on the address it was registered on. To register a new administrator (this permanently removes sign-in access): delete the rows of `users`, `credentials` and the token tables, **and** the `emdash:setup_complete` option, then open `/_emdash/admin/setup` at once; until you finish, anyone can claim the admin. Leaving the option in place breaks the EmDash 1.7.1 wizard: it starts at the site step and the server answers "Setup has already been completed". Enter the stored site title at that step.
+
 ## Variables and secrets
 
 | Name | Where | Value |
