@@ -130,7 +130,7 @@ function Building({ content, edit, markers }: Pick<Props, "content" | "edit" | "
             key={point.key}
             ref={(element) => { triggers.current[i] = element; }}
             className={`${s.hotspot} ${selected === i ? s.selected : ""}`}
-            style={{ left: `${(point.x / 1240) * 100}%`, top: `${(point.y / 800) * 100}%` }}
+            style={{ left: `calc(50% + ${(point.x / 1240) * 100 - 50}% * var(--house-scale, 1))`, top: `calc(50% + ${(point.y / 800) * 100 - 50}% * var(--house-scale, 1))` }}
             onClick={() => setSelected(selected === i ? null : i)}
             aria-label={`View ${point.label}`}
             title={point.label}

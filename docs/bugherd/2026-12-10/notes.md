@@ -65,3 +65,30 @@ Requested in chat: use the photos on https://www.roofseal.com.my/projects/ if th
 - Local checks: portfolio, home, seed and BugHerd tests pass (23 of 23).
 
 Code released 10 December 2026; the live content is updated by running the script above.
+
+## Correction: task #109
+
+The Skylights banner was still the old picture after release. The banner is a CMS field (`banner_image`), which overrides the file named in the code, and the first content script changed only the category card. An audit of the live CMS found no other gap.
+
+`astro/scripts/skylights-banner-2026-12-10.mjs` sets the banner (tested locally; the second run changed nothing). The first script now sets it too.
+
+`astro/scripts/skylights-banner-2026-12-10.mjs` was run on production and the live banner was checked.
+
+## Second run: tasks #112-#118
+
+| Task | Page | Change |
+| --- | --- | --- |
+| #112 | /categories/skylights | No change. Raised before the banner fix went live; the live page shows the client's photo. |
+| #113 | / | "Lasting Value" is upright (browser default italic on `<em>` removed). |
+| #114 | / | "Projects" is upright. No other page had italic headings (75 checked). |
+| #115 | / | House and markers 14% larger inside the same ring, desktop widths above 1100 px only. |
+| #116 | all | Floating buttons have a shadow that lifts on hover; the WhatsApp list fades and slides open. |
+| #117 | / | Testimonials on white. |
+| #118 | /about | Testimonials on white; slanted edge above the footer restored. |
+
+Code only: no CMS content changed, so no sync script is needed.
+
+Verification: user confirmed each task locally at 1920x945. Typecheck 0 errors. Full suite on a fresh
+database: 227 of 236 passed. The 9 failures are comparisons with the live site: a fresh database does
+not hold the content applied to production by the earlier sync scripts, `/blogs` and `/career`
+passed on rerun, and one About request was reset (passed on rerun).
