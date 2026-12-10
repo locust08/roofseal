@@ -22,7 +22,7 @@ The account must be on Workers Paid: the upload is about 5.4 MiB gzip and the fr
 
 | Resource | Id |
 | --- | --- |
-| Worker `roofseal-astro` | `https://roofseal-astro.easondev.workers.dev`, first version `1d2fee0e-378f-4557-8913-3fca48d895d6` |
+| Standalone Worker `roofseal-astro` | deleted 10 December 2026 (see Workers for Platforms below) |
 | D1 `roofseal-astro` | `df4d0639-ef7b-4721-92b5-b586a89fab05` |
 | KV `roofseal-astro-session` | `624dd31244214c89a081b46bbe82c636` |
 | R2 `roofseal-astro-media` | (by name) |
@@ -38,7 +38,7 @@ This replaces the plan of switching the ChatGPT Sites proxy; the proxy steps bel
 - DNS: `roofseal.sites.locus-t.com` CNAME to `fallback.digitalbee.ai` (DNS only) in the `locus-t.com` zone, with a Custom Hostname on `digitalbee.ai`. Going back: restore the CNAME to `custom-domains.chatgpt.site`.
 - Deploy: after a build with the ids in `wrangler.jsonc`, `wrangler deploy --config dist/server/wrangler.json --dispatch-namespace landing-page-production --var EMDASH_SITE_URL:https://roofseal.sites.locus-t.com --var ENQUIRY_IP_HEADER:CF-Connecting-IP`. Pass every variable each time. `wrangler secret put` cannot reach a namespace script: add secrets with `--secrets-file` (earlier ones are kept).
 - Known limit: `/_image` on a static (non-media) file answers 500 inside the namespace. The site resizes only EmDash media pictures, which work. Do not add `astro:assets` images without fixing this.
-- The standalone `roofseal-astro` Worker from the first deploy still exists and shares the data. Remove it once the domain is verified.
+- The standalone `roofseal-astro` Worker from the first deploy was deleted on 10 December 2026. The only `roofseal-astro` is the script in the namespace; do not deploy without `--dispatch-namespace`.
 
 ### Re-creating the administrator
 
