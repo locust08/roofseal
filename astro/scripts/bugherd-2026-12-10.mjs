@@ -90,8 +90,11 @@ await update('page_about', 'about', async (data) => {
   return {certificates, milestones};
 });
 
-// 5. The Skylights category card.
-await update('categories', 'skylights', async () => ({card_image: await image('/sites/roofseal/bugherd/card-skylights.png', 'Skylights')}));
+// 5. The Skylights category card and banner.
+await update('categories', 'skylights', async () => ({
+  card_image: await image('/sites/roofseal/bugherd/card-skylights.png', 'Skylights'),
+  banner_image: await image('/sites/roofseal/bugherd/banner-skylights.webp', 'Skylights'),
+}));
 
 // 6. Of the two Glasswool catalogues, unpublish the shorter one: the longer file contains it.
 const glasswool = (await list('/content/resources?status=published')).filter((r) => r.data.title === 'Glasswool Insulation Catalogue');

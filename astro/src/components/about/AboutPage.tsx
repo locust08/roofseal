@@ -253,7 +253,10 @@ export function AboutPage({ content, edit, site }: { content: AboutContent; edit
           alt=""
         />
       </section>
-      <Testimonials site={site} />
+      <div className={styles.pageEnd}>
+        <Testimonials site={site} />
+        <img className={styles.bottomCut} src={a("3966", "imgSectionBackground")} alt="" />
+      </div>
     </main>
   );
 }

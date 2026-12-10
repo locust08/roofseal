@@ -8,7 +8,7 @@ export function FloatingContacts({ settings }: { settings: SiteSettings }) {
   const message = encodeURIComponent(settings.whatsapp_message);
   return (
     <div className="floating-contacts" onKeyDown={(event) => { if (event.key === "Escape") setOpen(false); }}>
-      <ul id="whatsapp-contacts" aria-label="WhatsApp contacts" hidden={!open}>
+      <ul id="whatsapp-contacts" aria-label="WhatsApp contacts" data-open={open}>
         {settings.whatsapp_contacts.map((contact) => <li key={contact.number}>
           <a href={`https://wa.me/${contact.number.replace(/\D/g, "")}?text=${message}`} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
             <strong>{contact.name}</strong>

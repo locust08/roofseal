@@ -1159,3 +1159,13 @@
   .building { height: auto; padding-bottom: 40px; }
   .buildingImage { width: min(95%, clamp(1240px, calc((100vh - 90px) * 1.55), 1440px)); }
 }
+
+/* #113, #114: browsers slant <em> by default; these two highlights are upright. */
+.heroCopy h1 em,
+.projects h2 em { font-style: normal; }
+
+/* #115: a larger house inside the same ring. The markers read the same variable. */
+@media (min-width: 1101px) {
+  .buildingImage { --house-scale: 1.14; }
+  .buildingMask img { transform: scale(var(--house-scale)); }
+}

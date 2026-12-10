@@ -956,3 +956,6 @@
 
 /* #105: the right certificate is now its own picture, not half of the shared sheet. */
 .certificateImages img.certificateSecond { left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; }
+
+/* #118: room for the slanted edge above the footer. */
+.pageEnd { position: relative; padding-bottom: 40px; }
