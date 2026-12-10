@@ -89,6 +89,11 @@ The Skylights banner was still the old picture after release. The banner is a CM
 Code only: no CMS content changed, so no sync script is needed.
 
 Verification: user confirmed each task locally at 1920x945. Typecheck 0 errors. Full suite on a fresh
-database: 227 of 236 passed. The 9 failures are comparisons with the live site: a fresh database does
-not hold the content applied to production by the earlier sync scripts, `/blogs` and `/career`
-passed on rerun, and one About request was reset (passed on rerun).
+database before release: 227 of 236 passed. The 9 failures came from the test setup, not from #112-#118:
+
+- `banners.test.mjs` compared pages with lists before any test file had loaded that content.
+- The migration export still held the duplicate Glasswool catalogue removed by #96.
+- `about.test.mjs` seeded with `execFileSync`, so `fetch` reused a closed connection (ECONNRESET).
+
+Fixed afterwards. `scripts/lib/source.mjs` lists entries retired from the live site, and
+`categoryCards` now holds the #110 Skylights card. Full suite on a fresh database: 271 of 271.

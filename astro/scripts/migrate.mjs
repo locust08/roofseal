@@ -6,9 +6,10 @@ import {readFile} from 'node:fs/promises';
 import {basename, extname} from 'node:path';
 import {connect} from './lib/api.mjs';
 import {toPortableText} from './lib/lexical.mjs';
+import {readSource} from './lib/source.mjs';
 
 const source = new URL('../../.data/migration-source/', import.meta.url);
-const content = JSON.parse(await readFile(new URL('content.json', source), 'utf8'));
+const content = readSource();
 const code = JSON.parse(await readFile(new URL('../src/content/catalogue-code-content.json', import.meta.url), 'utf8'));
 // Convert all rich text first, so unsupported content stops the run before anything is written.
 const richText = new Map(content.resources.map((row) => [row.id, toPortableText(row.content ? JSON.parse(row.content) : null, `resources/${row.slug}`)]));

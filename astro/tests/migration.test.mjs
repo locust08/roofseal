@@ -4,9 +4,10 @@ import {readFileSync} from 'node:fs';
 import {before, test} from 'node:test';
 import {promisify} from 'node:util';
 import {adminCookie, api, base, listAll} from './helpers.mjs';
+import {readSource} from '../scripts/lib/source.mjs';
 
 const source = new URL('../../.data/migration-source/', import.meta.url);
-const content = JSON.parse(readFileSync(new URL('content.json', source), 'utf8'));
+const content = readSource();
 const cwd = new URL('..', import.meta.url);
 const migrate = () => promisify(execFile)('node', ['scripts/migrate.mjs'], {cwd, env: {...process.env, BASE: base}});
 

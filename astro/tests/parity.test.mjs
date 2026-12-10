@@ -1,10 +1,10 @@
 // Every address answers with the same kind of status on the new site as on the live one.
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import {base, live, titleOf} from './helpers.mjs';
+import {readSource} from '../scripts/lib/source.mjs';
 
-const content = JSON.parse(readFileSync(new URL('../../.data/migration-source/content.json', import.meta.url), 'utf8'));
+const content = readSource();
 const kind = (status) => (status >= 200 && status < 300 ? '2xx' : [301, 308].includes(status) ? 'permanent' : status >= 300 && status < 400 ? 'temporary' : String(status));
 const probe = async (origin, path) => {
   for (let attempt = 0; ; attempt++) {

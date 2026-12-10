@@ -1,12 +1,11 @@
 import assert from 'node:assert/strict';
-import {execFileSync} from 'node:child_process';
 import {before, test} from 'node:test';
-import {adminCookie, api, base, html} from './helpers.mjs';
+import {adminCookie, api, html, seedContent} from './helpers.mjs';
 
 let cookie, editor;
 before(async () => {
   cookie = await adminCookie();
-  execFileSync('node', ['scripts/seed-content.mjs'], {cwd: new URL('..', import.meta.url), env: {...process.env, BASE: base}, stdio: 'pipe'});
+  await seedContent();
   editor = await html('/about', {cookie: cookie + '; emdash-edit-mode=true'});
 });
 
