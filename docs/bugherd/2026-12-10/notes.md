@@ -25,7 +25,6 @@ The BugHerd sidebar is now loaded by the Astro site in production, so feedback c
 - Laurel Residence and Bamboo Hills Residence have the same photo in the PDF.
 - The PDF writes "Pulang Pinang"; the site says "Pulau Pinang".
 - The project photos are cropped from the PDF page images (about 300 x 175 px), so they are slightly soft. Original photos would be sharper.
-- The supplied certificate for #105 has blurred body text and is small (295 x 408).
 - The ESG fields remain in the CMS but are no longer shown.
 
 ## Content on an existing site
@@ -54,3 +53,15 @@ Released 10 December 2026 to https://roofseal.sites.locus-t.com.
 - Content script run on production: 74 projects created, 4 unpublished.
 - Checked live: the changed pages, images and counts, at 1920 x 945 and 390 x 844. No console errors, broken images or horizontal scrolling.
 - Tasks #95 to #111 set to "ready for review".
+
+## Metal Roof project photos (not a BugHerd task)
+
+Requested in chat: use the photos on https://www.roofseal.com.my/projects/ if they are better.
+
+- Nine projects have a larger version on the old site (570 x 617 or 574 x 318, was 250 x 180). The Tesco photo is cropped so the sign stays in the card.
+- Century Logistic, Hitachi Plant and Sales Gallery exist only at 250 x 180 and are unchanged.
+- The Metal Doors & Frame photos there are 250 x 180, smaller than the ones from the PDF, so they are unchanged.
+- Content script for an existing site: `astro/scripts/roof-photos-2026-12-10.mjs` (run locally; the second run changed nothing).
+- Local checks: portfolio, home, seed and BugHerd tests pass (23 of 23).
+
+Code released 10 December 2026; the live content is updated by running the script above.
