@@ -84,31 +84,595 @@
     "display_order": 12
   },
   {
-    "title": "Adelia 2 Apartment",
-    "location": "Bangi Avenue, Kajang",
-    "image": "/sites/roofseal/projects/m_adelia-2-apartment-bangi-avenue.jpg",
+    "title": "Park Regent",
+    "location": "Desa Park City, Kuala Lumpur",
+    "year": "2021",
+    "image": "/sites/roofseal/bugherd/projects/01.webp",
     "division": "metal-doors-frames",
     "display_order": 1
   },
   {
-    "title": "Idaman Abadi Condominium",
-    "location": "Tropicana Heights Kajang",
-    "image": "/sites/roofseal/projects/m_idaman-abadi-tropicana-heights.jpg",
+    "title": "Verando Residence",
+    "location": "Petaling Jaya",
+    "year": "2021",
+    "image": "/sites/roofseal/bugherd/projects/02.webp",
     "division": "metal-doors-frames",
     "display_order": 2
   },
   {
-    "title": "Pavilion Damansara Heights",
-    "location": "Damansara Heights, Kuala Lumpur",
-    "image": "/sites/roofseal/projects/m_pavilion-damansara-heights.jpg",
+    "title": "RSKU Adelia 2 & 3 Residence",
+    "location": "Bangi Avenue",
+    "year": "2022",
+    "image": "/sites/roofseal/bugherd/projects/03.webp",
     "division": "metal-doors-frames",
     "display_order": 3
   },
   {
-    "title": "Verando Residence Serviced Apartment",
-    "location": "PJ South Sentral, Selangor",
-    "image": "/sites/roofseal/projects/m_verando-residence-PJ.jpg",
+    "title": "Residensi Ava",
+    "location": "Kiara Bay, Kuala Lumpur",
+    "year": "2022",
+    "image": "/sites/roofseal/bugherd/projects/04.webp",
     "division": "metal-doors-frames",
     "display_order": 4
+  },
+  {
+    "title": "D’Element @ Genting Highland",
+    "location": "Genting Highland",
+    "year": "2022",
+    "image": "/sites/roofseal/bugherd/projects/05.webp",
+    "division": "metal-doors-frames",
+    "display_order": 5
+  },
+  {
+    "title": "D’Erica Residence",
+    "location": "Damansara Central Park",
+    "year": "2022",
+    "image": "/sites/roofseal/bugherd/projects/06.webp",
+    "division": "metal-doors-frames",
+    "display_order": 6
+  },
+  {
+    "title": "D’Terra Residence",
+    "location": "Damansara Central Park",
+    "year": "2023",
+    "image": "/sites/roofseal/bugherd/projects/07.webp",
+    "division": "metal-doors-frames",
+    "display_order": 7
+  },
+  {
+    "title": "Laurel Residence",
+    "location": "Kuala Lumpur",
+    "year": "2023",
+    "image": "/sites/roofseal/bugherd/projects/08.webp",
+    "division": "metal-doors-frames",
+    "display_order": 8
+  },
+  {
+    "title": "TRX Residence",
+    "location": "Kuala Lumpur",
+    "year": "2023",
+    "image": "/sites/roofseal/bugherd/projects/09.webp",
+    "division": "metal-doors-frames",
+    "display_order": 9
+  },
+  {
+    "title": "Vertical 50",
+    "location": "Bangsar South",
+    "year": "2024",
+    "image": "/sites/roofseal/bugherd/projects/10.webp",
+    "division": "metal-doors-frames",
+    "display_order": 10
+  },
+  {
+    "title": "Skyline Kuchai Lama",
+    "location": "Kuala Lumpur",
+    "year": "2024",
+    "image": "/sites/roofseal/bugherd/projects/11.webp",
+    "division": "metal-doors-frames",
+    "display_order": 11
+  },
+  {
+    "title": "Sunway D’Hill Residence",
+    "location": "Kota Damansara",
+    "year": "2024",
+    "image": "/sites/roofseal/bugherd/projects/12.webp",
+    "division": "metal-doors-frames",
+    "display_order": 12
+  },
+  {
+    "title": "Forest Hill Residence",
+    "location": "Damansara Perdana",
+    "year": "2024",
+    "image": "/sites/roofseal/bugherd/projects/13.webp",
+    "division": "metal-doors-frames",
+    "display_order": 13
+  },
+  {
+    "title": "RSKU Oleander Residence",
+    "location": "Eco Majestic, Semenyih",
+    "year": "2024",
+    "image": "/sites/roofseal/bugherd/projects/14.webp",
+    "division": "metal-doors-frames",
+    "display_order": 14
+  },
+  {
+    "title": "The Wyn Residence",
+    "location": "Puchong",
+    "year": "2025",
+    "image": "/sites/roofseal/bugherd/projects/15.webp",
+    "division": "metal-doors-frames",
+    "display_order": 15
+  },
+  {
+    "title": "Adison West Residence, W City",
+    "location": "Larkinton, Johor Bahru",
+    "year": "2025",
+    "image": "/sites/roofseal/bugherd/projects/16.webp",
+    "division": "metal-doors-frames",
+    "display_order": 16
+  },
+  {
+    "title": "The Cove Residence",
+    "location": "Melaka",
+    "year": "2025",
+    "image": "/sites/roofseal/bugherd/projects/17.webp",
+    "division": "metal-doors-frames",
+    "display_order": 17
+  },
+  {
+    "title": "Cengild Medical Centre",
+    "location": "Bangsar South",
+    "year": "2025",
+    "image": "/sites/roofseal/bugherd/projects/18.webp",
+    "division": "metal-doors-frames",
+    "display_order": 18
+  },
+  {
+    "title": "Skyria, D’Island Residence",
+    "location": "Puchong",
+    "year": "2025",
+    "image": "/sites/roofseal/bugherd/projects/19.webp",
+    "division": "metal-doors-frames",
+    "display_order": 19
+  },
+  {
+    "title": "Bamboo Hills Residence",
+    "location": "Kuala Lumpur",
+    "year": "2025",
+    "image": "/sites/roofseal/bugherd/projects/20.webp",
+    "division": "metal-doors-frames",
+    "display_order": 20
+  },
+  {
+    "title": "Data Centre",
+    "location": "Bukit Jalil",
+    "year": "2025",
+    "image": "/sites/roofseal/bugherd/projects/21.webp",
+    "division": "metal-doors-frames",
+    "display_order": 21
+  },
+  {
+    "title": "KL International Hospital",
+    "location": "KL Wellness City, Bukit Jalil",
+    "year": "2025",
+    "image": "/sites/roofseal/bugherd/projects/22.webp",
+    "division": "metal-doors-frames",
+    "display_order": 22
+  },
+  {
+    "title": "Nadi 1 & Nadi 2",
+    "location": "Eco Ardence, Shah Alam",
+    "year": "2025",
+    "image": "/sites/roofseal/bugherd/projects/23.webp",
+    "division": "metal-doors-frames",
+    "display_order": 23
+  },
+  {
+    "title": "Penang Waterfront Convention Centre",
+    "location": "Pulau Pinang",
+    "year": "2025",
+    "image": "/sites/roofseal/bugherd/projects/24.webp",
+    "division": "metal-doors-frames",
+    "display_order": 24
+  },
+  {
+    "title": "Cubic Botanical, Bangsar South, Kuala Lumpur",
+    "location": "",
+    "year": "2021",
+    "group": "Residential Buildings (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 25
+  },
+  {
+    "title": "Dorsett Place, Subang Jaya",
+    "location": "",
+    "year": "2021",
+    "group": "Residential Buildings (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 26
+  },
+  {
+    "title": "Duta Park Residence, Kuala Lumpur",
+    "location": "",
+    "year": "2021",
+    "group": "Residential Buildings (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 27
+  },
+  {
+    "title": "The Pulse Residence, Puchong",
+    "location": "",
+    "year": "2022",
+    "group": "Residential Buildings (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 28
+  },
+  {
+    "title": "Mori Residence, Rawang",
+    "location": "",
+    "year": "2022",
+    "group": "Residential Buildings (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 29
+  },
+  {
+    "title": "Pangsapuri D’Ruby, Puchong",
+    "location": "",
+    "year": "2022",
+    "group": "Residential Buildings (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 30
+  },
+  {
+    "title": "Dezire Hill Residence, Bandar Sungai Long, Kajang",
+    "location": "",
+    "year": "2023",
+    "group": "Residential Buildings (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 31
+  },
+  {
+    "title": "Residensi Kesuma 1, Bandar Tasik Kesuma, Beranang",
+    "location": "",
+    "year": "2023",
+    "group": "Residential Buildings (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 32
+  },
+  {
+    "title": "KR7 Residences, Puchong",
+    "location": "",
+    "year": "2024",
+    "group": "Residential Buildings (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 33
+  },
+  {
+    "title": "Aster Residence, Cheras, Kuala Lumpur",
+    "location": "",
+    "year": "2024",
+    "group": "Residential Buildings (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 34
+  },
+  {
+    "title": "Piccadily, Greentown Ipoh",
+    "location": "",
+    "year": "2024",
+    "group": "Residential Buildings (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 35
+  },
+  {
+    "title": "D’Sini Residence, Setia Alam",
+    "location": "",
+    "year": "2024",
+    "group": "Residential Buildings (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 36
+  },
+  {
+    "title": "Astra, Aurora Residence, Puchong",
+    "location": "",
+    "year": "2024",
+    "group": "Residential Buildings (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 37
+  },
+  {
+    "title": "Sunway Artessa, Kuala Lumpur",
+    "location": "",
+    "year": "2024",
+    "group": "Residential Buildings (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 38
+  },
+  {
+    "title": "Aster Hill, Sri Petaling",
+    "location": "",
+    "year": "2024",
+    "group": "Residential Buildings (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 39
+  },
+  {
+    "title": "Emerald 9, Cheras",
+    "location": "",
+    "year": "2024",
+    "group": "Residential Buildings (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 40
+  },
+  {
+    "title": "Gen Starz, Jalan Kelang Lama",
+    "location": "",
+    "year": "2025",
+    "group": "Residential Buildings (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 41
+  },
+  {
+    "title": "Armani Residence, Kuala Lumpur",
+    "location": "",
+    "year": "2025",
+    "group": "Residential Buildings (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 42
+  },
+  {
+    "title": "Armani Residence, Kepong",
+    "location": "",
+    "year": "2025",
+    "group": "Residential Buildings (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 43
+  },
+  {
+    "title": "Pinnacle, Ara Damansara",
+    "location": "",
+    "year": "2025",
+    "group": "Residential Buildings (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 44
+  },
+  {
+    "title": "Armani Soho, Subang",
+    "location": "",
+    "year": "2025",
+    "group": "Residential Buildings (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 45
+  },
+  {
+    "title": "Palm Hill Residence 3, Kajang",
+    "location": "",
+    "year": "2025",
+    "group": "Residential Buildings (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 46
+  },
+  {
+    "title": "Arika Residence, Kubang Kerian, Kelantan",
+    "location": "",
+    "year": "2025",
+    "group": "Residential Buildings (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 47
+  },
+  {
+    "title": "Armani Residence, Setia Alam",
+    "location": "",
+    "year": "2025",
+    "group": "Residential Buildings (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 48
+  },
+  {
+    "title": "Armani Signature Residence, Shah Alam",
+    "location": "",
+    "year": "2025",
+    "group": "Residential Buildings (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 49
+  },
+  {
+    "title": "Agile Embassy Gardens, Kuala Lumpur",
+    "location": "",
+    "year": "2025",
+    "group": "Residential Buildings (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 50
+  },
+  {
+    "title": "Alora Residences, Subang Jaya",
+    "location": "",
+    "year": "2025",
+    "group": "Residential Buildings (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 51
+  },
+  {
+    "title": "Pangsapuri Idaman Abadi, Tropicana Height, Kajang",
+    "location": "",
+    "year": "2020",
+    "group": "Affordable Homes (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 52
+  },
+  {
+    "title": "Pangsapuri Seri Topaz, Puchong",
+    "location": "",
+    "year": "2022",
+    "group": "Affordable Homes (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 53
+  },
+  {
+    "title": "Vierra Residence, Kinrara, Kuala Lumpur",
+    "location": "",
+    "year": "2023",
+    "group": "Affordable Homes (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 54
+  },
+  {
+    "title": "Kita Sejati, Cybersouth, Cyberjaya",
+    "location": "",
+    "year": "2023",
+    "group": "Affordable Homes (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 55
+  },
+  {
+    "title": "Idaman Bukit Jelutong, Shah Alam",
+    "location": "",
+    "year": "2023",
+    "group": "Affordable Homes (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 56
+  },
+  {
+    "title": "Residensi Mutiara, Kajang 2",
+    "location": "",
+    "year": "2023",
+    "group": "Affordable Homes (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 57
+  },
+  {
+    "title": "Idaman Cahaya, Shah Alam",
+    "location": "",
+    "year": "2024",
+    "group": "Affordable Homes (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 58
+  },
+  {
+    "title": "Residensi Emas, Kajang 2",
+    "location": "",
+    "year": "2024",
+    "group": "Affordable Homes (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 59
+  },
+  {
+    "title": "Idaman Melur, Cybersouth, Cyberjaya",
+    "location": "",
+    "year": "2024",
+    "group": "Affordable Homes (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 60
+  },
+  {
+    "title": "LSH Segar, Cheras, Kuala Lumpur",
+    "location": "",
+    "year": "2024",
+    "group": "Affordable Homes (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 61
+  },
+  {
+    "title": "Alora Residence, Subang Jaya",
+    "location": "",
+    "year": "2024",
+    "group": "Affordable Homes (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 62
+  },
+  {
+    "title": "Jernih Residence, Kajang",
+    "location": "",
+    "year": "2024",
+    "group": "Affordable Homes (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 63
+  },
+  {
+    "title": "Serina Residence, Sri Petaling",
+    "location": "",
+    "year": "2024",
+    "group": "Affordable Homes (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 64
+  },
+  {
+    "title": "Idaman Sari, Puchong",
+    "location": "",
+    "year": "2025",
+    "group": "Affordable Homes (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 65
+  },
+  {
+    "title": "Begonia, Eco Majestic",
+    "location": "",
+    "year": "2025",
+    "group": "Affordable Homes (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 66
+  },
+  {
+    "title": "Vista Adesa, Sungai Besi, Kuala Lumpur",
+    "location": "",
+    "year": "2025",
+    "group": "Affordable Homes (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 67
+  },
+  {
+    "title": "Radium Adesa, Sungai Besi, Kuala Lumpur",
+    "location": "",
+    "year": "2025",
+    "group": "Affordable Homes (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 68
+  },
+  {
+    "title": "Idaman Perdana, Puncak Alam",
+    "location": "",
+    "year": "2025",
+    "group": "Affordable Homes (High-Rise)",
+    "division": "metal-doors-frames",
+    "display_order": 69
+  },
+  {
+    "title": "Kawasan Bandar XLV, Daerah Melaka Tengah",
+    "location": "",
+    "year": "2020",
+    "group": "Hotel & Commercial Buildings",
+    "division": "metal-doors-frames",
+    "display_order": 70
+  },
+  {
+    "title": "Boutique Hotel, Union Square, Bangi Avenue",
+    "location": "",
+    "year": "2022",
+    "group": "Hotel & Commercial Buildings",
+    "division": "metal-doors-frames",
+    "display_order": 71
+  },
+  {
+    "title": "Garden Square, Rawang",
+    "location": "",
+    "year": "2025",
+    "group": "Hotel & Commercial Buildings",
+    "division": "metal-doors-frames",
+    "display_order": 72
+  },
+  {
+    "title": "E-Metro Logistic Hub (Metrohub 4)",
+    "location": "",
+    "year": "2025",
+    "group": "Industrial Buildings",
+    "division": "metal-doors-frames",
+    "display_order": 73
+  },
+  {
+    "title": "E-Metro Logistic Park, Bandar Bukit Raja",
+    "location": "",
+    "year": "2025",
+    "group": "Industrial Buildings",
+    "division": "metal-doors-frames",
+    "display_order": 74
   }
 ]

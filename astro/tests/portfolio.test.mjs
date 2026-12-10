@@ -6,7 +6,6 @@ let cookie;
 before(async () => { cookie = await adminCookie(); });
 
 const articles = (page) => (page.match(/<article/g) ?? []).length;
-const first = 'adelia-2-apartment';
 
 for (const division of ['metal-roof', 'metal-doors-frames']) {
   test(`/portfolio/${division} reads the same as the live page`, async () => {
@@ -19,7 +18,7 @@ for (const division of ['metal-roof', 'metal-doors-frames']) {
 
 test('each division lists its published projects, and an unknown division is a 404', async () => {
   assert.equal(articles(await html('/portfolio/metal-roof')), 12);
-  assert.equal(articles(await html('/portfolio/metal-doors-frames')), 4);
+  assert.equal(articles(await html('/portfolio/metal-doors-frames')), 24);
   assert.equal((await fetch(`${base}/portfolio/unknown`)).status, 404);
 });
 
@@ -29,14 +28,14 @@ async function projectSlug(title) {
 }
 
 test('an unpublished project is not shown, and comes back when published', async () => {
-  const slug = await projectSlug('Adelia 2');
+  const slug = await projectSlug('RSKU Adelia 2');
   await api(cookie, 'POST', `/content/projects/${slug}/unpublish`, {});
   try {
     const page = await html('/portfolio/metal-doors-frames');
-    assert.equal(articles(page), 3);
-    assert.ok(!page.includes('Adelia 2 Apartment'));
+    assert.equal(articles(page), 23);
+    assert.ok(!page.includes('RSKU Adelia 2'));
   } finally { await api(cookie, 'POST', `/content/projects/${slug}/publish`, {}); }
-  assert.equal(articles(await html('/portfolio/metal-doors-frames')), 4);
+  assert.equal(articles(await html('/portfolio/metal-doors-frames')), 24);
 });
 
 test('a new draft project is not shown', async () => {
@@ -68,7 +67,7 @@ test('changing a project\'s order reorders the cards', async () => {
   await api(cookie, 'POST', `/content/projects/${slug}/publish`, {});
   try {
     const page = await html('/portfolio/metal-doors-frames');
-    assert.ok(page.indexOf('Verando Residence') < page.indexOf('Adelia 2 Apartment'));
+    assert.ok(page.indexOf('Verando Residence') < page.indexOf('Park Regent'));
   } finally {
     await api(cookie, 'PUT', `/content/projects/${slug}`, {data: {display_order: item.data.display_order}});
     await api(cookie, 'POST', `/content/projects/${slug}/publish`, {});

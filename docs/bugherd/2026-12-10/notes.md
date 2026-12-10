@@ -1,0 +1,49 @@
+# BugHerd, 10 December 2026
+
+All changes are in the Astro site (`astro/`). The old Next.js site is not changed.
+
+| Task | Page | Request | Change |
+| --- | --- | --- | --- |
+| #95 | `/` hero | Smaller images (700 x 525), flat dots, auto slide | Cards 700 x 525 with a wider offset, two flat dots, one card every 4.8 s with a 0.8 s movement |
+| #96 | `/catalogues` | Remove the duplicate catalogue | Unpublished the 2-page Glasswool catalogue; the 4-page one contains it |
+| #97 | `/about`, `/` | Replace the ESG section with testimonials, also on the home page | New testimonials section; title and description approved by the user; spelling and grammar slips fixed in the quotes; editable in Site settings |
+| #98 | `/` building | Larger artwork, touching header and bottom | Artwork fills the screen height below the header (desktop only) |
+| #99, #100 | `/` brands | New Sealframe and Sealdor logos | Supplied files |
+| #101 | `/about` | New milestones | Eight milestones; first three photos kept, five images made with AI (Figma, `gpt-image-2.5-flare`) |
+| #102, #103 | header, footer | New company logos | Supplied files |
+| #104 | footer | "Roofseal Group of Companies", no SSM number | Copyright line changed |
+| #105 | `/about` | Replace the right certificate | Supplied file; styling adjusted because the old picture was half of a shared sheet |
+| #106 | all pages | Second floating button; three WhatsApp contacts with a preset message | WhatsApp button opens the list; Contact Us button below it; editable in Site settings |
+| #107, #108 | `/` | New Doors & Frames images | Hero card and division card (hover shade made from the same photo) |
+| #109, #110 | `/categories/skylights`, `/metal-roofing-division` | New Skylights image | Banner and category card |
+| #111 | `/portfolio/metal-doors-frames` | Project list from the PDF, four per row | 24 photo cards and a table of 50 other projects replace the previous four |
+
+The BugHerd sidebar is now loaded by the Astro site in production, so feedback can be pinned on the live site.
+
+## Points for the client
+
+- Laurel Residence and Bamboo Hills Residence have the same photo in the PDF.
+- The PDF writes "Pulang Pinang"; the site says "Pulau Pinang".
+- The project photos are cropped from the PDF page images (about 300 x 175 px), so they are slightly soft. Original photos would be sharper.
+- The supplied certificate for #105 has blurred body text and is small (295 x 408).
+- The ESG fields remain in the CMS but are no longer shown.
+
+## Content on an existing site
+
+`astro/scripts/bugherd-2026-12-10.mjs` adds the new fields and applies the content. It was run twice on a local copy; the second run changed nothing. Run it on production after the new code is deployed:
+
+```
+cd astro && BASE=https://roofseal.sites.locus-t.com ALLOW_REMOTE=yes EMDASH_TOKEN=... node scripts/bugherd-2026-12-10.mjs
+```
+
+The token needs permission to manage the schema, content and media. Back up the production database first.
+
+## Verification (local)
+
+- Type check: 0 errors. Production build and bundle check pass.
+- Tests, without the two live-comparison files, on a fresh database: 229 of 232 pass. The three failures compare the home, about and doors-and-frames portfolio pages with the live site, which these tasks change.
+- Browser at 1920 x 945 and 390 x 844: no console errors, no broken images, no horizontal scrolling.
+
+## Release
+
+Not released yet.

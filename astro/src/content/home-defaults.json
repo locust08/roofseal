@@ -10,7 +10,7 @@
     },
     {
       "label": "Doors & Frames Division",
-      "image": "/sites/roofseal/home/hero-doors-frames.webp"
+      "image": "/sites/roofseal/bugherd/hero-doors-frames.webp"
     }
   ],
   "credentials": [
@@ -125,8 +125,8 @@
     {
       "title": "Doors & Frames Division",
       "text": "Discover Roofseal’s metal door frames and fire-rated doors, manufactured for reliable performance, customisable requirements, and a wide range of commercial, residential, and industrial applications.",
-      "image": "/sites/roofseal/shared/de82fc7b803c2f58-740e5.png",
-      "hover_image": "/sites/roofseal/shared/358ce3ad0e7ce5f3-f3a46.png"
+      "image": "/sites/roofseal/bugherd/division-doors.png",
+      "hover_image": "/sites/roofseal/bugherd/division-doors-hover.png"
     }
   ],
   "brands_heading": "Our Brands",
@@ -149,14 +149,14 @@
       "title": "Customisable Metal Door Frames",
       "name": "Sealframe™",
       "text": "is Roofseal’s range of customisable metal door frames designed to meet modern construction requirements. Manufactured with precision and available in various profiles and specifications, Sealframe™ provides durable, versatile, and reliable door frame solutions for residential, commercial, industrial, and institutional projects.",
-      "image": "/sites/roofseal/shared/0399507ff49c5612-fd50c.png",
+      "image": "/sites/roofseal/bugherd/sealframe-logo.png",
       "hover_image": "/sites/roofseal/shared/7f72c93ebb80af4f-68465.png"
     },
     {
       "title": "Customisable Metal Doors",
       "name": "Sealdor™",
       "text": "offers customisable metal doors engineered for modern construction. Precision-manufactured in a range of profiles, finishes, and specifications, each door delivers lasting durability, dependable performance, and design flexibility for residential, commercial, industrial, and institutional projects.",
-      "image": "/sites/roofseal/shared/0399507ff49c5612-fd50c.png",
+      "image": "/sites/roofseal/bugherd/sealdor-logo.png",
       "hover_image": "/sites/roofseal/shared/e581233292bad3e2-68465.png"
     }
   ],

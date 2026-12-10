@@ -12,7 +12,7 @@ test('header and footer carry the current links and contact details', async () =
     assert.ok(body.includes(`href="${href}"`), href);
   assert.match(body, /enquiry@roofseal\.com\.my/);
   assert.match(body, /href="tel:\+60387234776"/);
-  assert.match(body, /href="https:\/\/wa\.me\/60126388476"/);
+  assert.match(body, /href="https:\/\/wa\.me\/60126388476\?text=Hi%2C%20I%20would%20like%20to%20enquire%20regarding%20Roofseal%20Products"/);
   assert.doesNotMatch(body, /data-emdash-ref/);
 });
 

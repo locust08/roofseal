@@ -5,6 +5,7 @@ import type { Site } from "../../content/types";
 import { asset } from "../shared/assets";
 import { BlurHeading } from "../shared/BlurHeading";
 import { Copy, Heading, Plain } from "../shared/Text";
+import { Testimonials } from "../shared/Testimonials";
 import { Breadcrumbs, Icon } from "../shared/ui";
 import styles from "./about.module.css";
 
@@ -26,7 +27,6 @@ export function AboutPage({ content, edit, site }: { content: AboutContent; edit
   const [sliding, setSliding] = useState(false);
   const compact = useSyncExternalStore(subscribeMilestoneLayout, compactMilestones, desktopMilestones);
   const visibleMilestones = compact ? 2 : 3;
-  const [esg, setEsg] = useState(0);
   function moveMilestones(direction: -1 | 1) {
     if (sliding) return;
     const next = offset + direction;
@@ -253,49 +253,7 @@ export function AboutPage({ content, edit, site }: { content: AboutContent; edit
           alt=""
         />
       </section>
-      <section className={styles.esg}>
-        <div className={styles.esgHeading}>
-          <Heading value={content.esg_heading} edit={edit.esg_heading} />
-          <Plain value={content.esg_text} edit={edit.esg_text} />
-        </div>
-        <div className={`wide ${styles.esgPanels}`} {...edit.esg}>
-          {content.esg.map(({ title, bullets, image }, i) => (
-            <button
-              key={i}
-              onClick={() => setEsg(i)}
-              onMouseEnter={() => setEsg(i)}
-              className={`${styles.esgPanel} ${esg === i ? styles.esgActive : ""}`}
-              aria-expanded={esg === i}
-            >
-              {image && <img src={image} alt="" />}
-              <span className={styles.esgShade} />
-              <span className={styles.esgCopy}>
-                <h3>{title}</h3>
-                <ul>
-                  {bullets.split("\n").filter((line) => line.trim()).map((line, index) => (
-                    <li key={index}>{line}</li>
-                  ))}
-                </ul>
-              </span>
-            </button>
-          ))}
-          <img
-            className={styles.panelTop}
-            src={a("3966", "imgSectionBackground4")}
-            alt=""
-          />
-          <img
-            className={styles.panelBottom}
-            src={a("3966", "imgSectionBackground5")}
-            alt=""
-          />
-        </div>
-        <img
-          className={styles.bottomCut}
-          src={a("3966", "imgSectionBackground")}
-          alt=""
-        />
-      </section>
+      <Testimonials site={site} />
     </main>
   );
 }
