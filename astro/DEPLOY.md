@@ -29,6 +29,17 @@ The account must be on Workers Paid: the upload is about 5.4 MiB gzip and the fr
 
 The ids are not committed in `wrangler.jsonc`: with a `database_id` there, local development and the test suite would use an empty local database. To deploy, add them to `wrangler.jsonc` (`"database_id"` on the D1 entry and `"kv_namespaces": [{ "binding": "SESSION", "id": "<id>" }]`), run `CLOUDFLARE_ACCOUNT_ID=<account> wrangler deploy --config dist/server/wrangler.json --var EMDASH_SITE_URL:<address>` after a build, then `git checkout astro/wrangler.jsonc`. The first deploy uploaded 345 assets (277 MB) in about 42 minutes; later deploys send only changed files.
 
+## Hosting from 10 December 2026: Workers for Platforms
+
+This replaces the plan of switching the ChatGPT Sites proxy; the proxy steps below apply only if that route is used again.
+
+- Site script `roofseal-astro` in dispatch namespace `landing-page-production` (first version `5c36b6e2-ac4a-4972-88bc-e99599a970a3`), same D1, R2 and KV as above.
+- Dispatcher `roofseal-dispatch` (`infrastructure/roofseal-dispatch/`), with route `roofseal.sites.locus-t.com/*` on the `digitalbee.ai` zone. The namespace's other dispatcher is not used or changed. Nothing that tidies that namespace may remove `roofseal-astro`.
+- DNS: `roofseal.sites.locus-t.com` CNAME to `fallback.digitalbee.ai` (DNS only) in the `locus-t.com` zone, with a Custom Hostname on `digitalbee.ai`. Going back: restore the CNAME to `custom-domains.chatgpt.site`.
+- Deploy: after a build with the ids in `wrangler.jsonc`, `wrangler deploy --config dist/server/wrangler.json --dispatch-namespace landing-page-production --var EMDASH_SITE_URL:https://roofseal.sites.locus-t.com --var ENQUIRY_IP_HEADER:CF-Connecting-IP`. Pass every variable each time. `wrangler secret put` cannot reach a namespace script: add secrets with `--secrets-file` (earlier ones are kept).
+- Known limit: `/_image` on a static (non-media) file answers 500 inside the namespace. The site resizes only EmDash media pictures, which work. Do not add `astro:assets` images without fixing this.
+- The standalone `roofseal-astro` Worker from the first deploy still exists and shares the data. Remove it once the domain is verified.
+
 ## Variables and secrets
 
 | Name | Where | Value |

@@ -100,3 +100,7 @@ Checks of the deployed Worker against the live site:
 - Page text of 28 pages and the header and footer text and links: equal to live.
 
 Enquiries are not imported yet: they move once, after the freeze (runbook step 9).
+
+## Workers for Platforms (10 December 2026)
+
+Site script uploaded to `landing-page-production` and reached through `roofseal-dispatch`. On `https://roofseal-dispatch.easondev.workers.dev`: `/`, `/about`, `/catalogues` 200; `/studio/enquiries` 403; `/nope` 404; the same 44 parity, image, behaviour and thumbnail tests pass, 0 fail. One difference from the standalone Worker: `/_image` on a static file answers 500 (unused by the site).
