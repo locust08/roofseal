@@ -1862,6 +1862,57 @@
           "type": "string"
         },
         {
+          "slug": "locations",
+          "label": "Locations",
+          "type": "repeater",
+          "validation": {
+            "subFields": [
+              {
+                "slug": "companies",
+                "label": "Company names (one per line)",
+                "type": "text"
+              },
+              {
+                "slug": "name",
+                "label": "Location name",
+                "type": "string"
+              },
+              {
+                "slug": "address",
+                "label": "Address",
+                "type": "text"
+              },
+              {
+                "slug": "waze_url",
+                "label": "Waze link",
+                "type": "string"
+              },
+              {
+                "slug": "latitude",
+                "label": "Latitude",
+                "type": "string"
+              },
+              {
+                "slug": "longitude",
+                "label": "Longitude",
+                "type": "string"
+              },
+              {
+                "slug": "phones",
+                "label": "Telephone numbers (one per line)",
+                "type": "text"
+              },
+              {
+                "slug": "email",
+                "label": "Email",
+                "type": "string"
+              }
+            ],
+            "minItems": 1,
+            "maxItems": 4
+          }
+        },
+        {
           "slug": "hours_heading",
           "label": "Contact page: opening hours heading",
           "type": "string"
