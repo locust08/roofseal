@@ -56,6 +56,8 @@ A passkey works only on the address it was registered on. To register a new admi
 
 ## Order
 
+**Historical: the first move, done on 9–10 December 2026. Do not run these steps again.** `npm run deploy` publishes a standalone Worker, not the live namespace script; use the Deploy line under Workers for Platforms. Rollback now is the DNS change described there.
+
 The passkey is tied to the address in `EMDASH_SITE_URL`, so the first deploy uses the Worker's own `workers.dev` address and the public address is set only at the switch.
 
 1. `npm run build && npm run check:bundle` in `astro/`. Size under the limit.
