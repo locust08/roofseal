@@ -1,0 +1,14 @@
+---
+// Base comes first: it imports the global styles, which component styles must override.
+import Base from "../../layouts/Base.astro";
+import { CategoryRoot } from "../../components/catalog/CategoryRoot";
+import { loadCategory } from "../../content/catalogue";
+import { loadSite } from "../../content/site";
+
+const category = await loadCategory(Astro.params.slug!);
+if (!category) return new Response(null, { status: 404 });
+const site = await loadSite();
+---
+<Base title={category.seo.title} description={category.seo.description}>
+  <CategoryRoot client:load site={site} pathname={Astro.url.pathname} category={category.view} subcategories={category.subcategories} products={category.products} edit={category.edit} />
+</Base>

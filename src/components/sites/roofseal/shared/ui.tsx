@@ -1,6 +1,10 @@
+"use client";
+import { BlurHeading } from "@/components/sites/roofseal/shared/BlurHeading";
 import type { ReactNode } from "react";
+import { useEnquiry } from "./enquiry-context";
 import Link from "next/link";
 import { asset } from "./assets";
+import { bannerImages } from "@/lib/site-imagery";
 
 export function Icon({
   name,
@@ -11,6 +15,7 @@ export function Icon({
 }) {
   const icons: Record<string, string> = {
     "arrow-right": "\uf061",
+    "arrow-up": "\uf062",
     "arrow-left": "\uf060",
     "chevron-down": "\uf078",
     "chevron-left": "\uf053",
@@ -53,7 +58,7 @@ export function DiagonalButton({
   type = "button",
   ariaLabel,
   corner = "black",
-  badge,
+  disabled = false,
 }: {
   children: ReactNode;
   href?: string;
@@ -64,7 +69,7 @@ export function DiagonalButton({
   type?: "button" | "submit";
   ariaLabel?: string;
   corner?: "black" | "white";
-  badge?: ReactNode;
+  disabled?: boolean;
 }) {
   const content = (
     <>
@@ -91,7 +96,6 @@ export function DiagonalButton({
           height={50}
         />
       </span>
-      {badge}
     </>
   );
   const cls = `diagonal-button ${variant} ${className}`;
@@ -102,6 +106,7 @@ export function DiagonalButton({
   ) : (
     <button
       type={type}
+      disabled={disabled}
       className={cls}
       onClick={onClick}
       aria-label={ariaLabel}
@@ -136,7 +141,7 @@ export function SectionTitle({
 }) {
   return (
     <div className={`section-title ${className}`}>
-      <h2>{children}</h2>
+      <BlurHeading>{children}</BlurHeading>
       {description && <div className="description">{description}</div>}
     </div>
   );
@@ -170,28 +175,36 @@ export function Banner({
   title,
   node,
   imageVariable = "imgSectionBackground",
+  imageSrc,
+  preShaded = false,
+  headingLevel = "h1",
 }: {
   title: string;
-  node: string;
+  node?: string;
   imageVariable?: string;
+  imageSrc?: string;
+  preShaded?: boolean;
+  headingLevel?: "h1" | "h2";
 }) {
+  const suppliedImage = imageSrc || bannerImages[title];
+  const suppliedExport = !!bannerImages[title] && (!imageSrc || imageSrc === bannerImages[title]);
   const covering = node === "28352:2029",
     system = node === "28383:5381";
   return (
     <section
-      className={`page-banner ${covering ? "covering-banner" : ""} ${system ? "system-banner" : ""}`}
+      className={`page-banner ${covering ? "covering-banner" : ""} ${system ? "system-banner" : ""} ${suppliedImage ? "supplied-banner" : ""}`}
     >
       <div className="banner-source">
-        <img className="banner-photo" src={asset(node, imageVariable)} alt="" />
-        {covering && (
+        <img className="banner-photo" src={suppliedImage || (node ? asset(node, imageVariable) : undefined)} alt="" />
+        {covering && !suppliedImage && (
           <img
             className="banner-overlay"
-            src={asset(node, "imgSectionBackground1")}
+            src={asset(node!, "imgSectionBackground1")}
             alt=""
           />
         )}
       </div>
-      <div className="banner-shade" />
+      {!preShaded && !suppliedExport && <div className="banner-shade" />}
       {(covering || system) && (
         <Link
           className="banner-back wide"
@@ -200,13 +213,14 @@ export function Banner({
           <Icon name="chevron-left" /> Back
         </Link>
       )}
-      <h1 className="wide">{title}</h1>
+      {headingLevel === "h1" ? <BlurHeading as="h1" className="wide">{title}</BlurHeading> : <BlurHeading className="wide">{title}</BlurHeading>}
       <div className="banner-cut" />
     </section>
   );
 }
 
 export function Cta() {
+  const openEnquiry = useEnquiry();
   const a = (v: string) => asset("28397:5562", v);
   return (
     <section className="roof-cta">
@@ -214,16 +228,16 @@ export function Cta() {
       <img className="cta-top" src={a("imgSectionBackground1")} alt="" />
       <img className="cta-bottom" src={a("imgSectionBackground2")} alt="" />
       <div className="cta-copy">
-        <h2>
+        <BlurHeading>
           Need Quality Metal Roofing &amp; Door Frame Products for Your
           Projects?
-        </h2>
+        </BlurHeading>
         <p>
           Roofseal manufactures and supplies a wide range of metal roofing
           systems, insulation products, metal door frames, and fire-rated doors
           designed for residential, commercial, and industrial applications.
         </p>
-        <DiagonalButton href="mailto:enquiry@roofseal.com.my" icon="comments">
+        <DiagonalButton onClick={openEnquiry} icon="comments">
           Contact Us Today
         </DiagonalButton>
       </div>

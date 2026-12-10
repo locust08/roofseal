@@ -48,5 +48,10 @@ next-env.d.ts
 # Local temp files
 temp/
 
-# Cloudflare local state
+# Persistent local CMS database, uploads, import downloads and private access details
+.data/
+
+# Cloudflare build output and private local bindings
+.open-next/
 .wrangler/
+.dev.vars*

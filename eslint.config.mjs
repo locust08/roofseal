@@ -9,9 +9,17 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
+    ".open-next/**",
+    ".wrangler/**",
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "temp/**",
+    "spikes/**",
+    "astro/**",
+    ".data/**",
+    "src/payload-types.ts",
+    "src/app/(payload)/admin/importMap.ts",
   ]),
 ]);
 

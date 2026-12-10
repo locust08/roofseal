@@ -1,0 +1,31 @@
+---
+import "../styles/fonts.css";
+import "../styles/globals.css";
+import "../styles/roofseal.css";
+import icon from "../assets/icon.svg?url";
+
+interface Props {
+  title: string;
+  description?: string;
+  canonical?: string;
+  noindex?: boolean;
+  /** The title as given, without the site name added. */
+  bare?: boolean;
+}
+const { title, description = "Metal roofing, doors and frames manufacturer in Malaysia.", canonical, noindex, bare } = Astro.props;
+---
+<!doctype html>
+<html lang="en" data-scroll-behavior="smooth" class="h-full antialiased">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{bare ? title : `${title} | Roofseal`}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href={icon} type="image/svg+xml" />
+  </head>
+  <body class="min-h-full">
+    <slot />
+  </body>
+</html>

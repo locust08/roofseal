@@ -1,8 +1,10 @@
 "use client";
-import { useState } from "react";
+import { BlurHeading } from "@/components/sites/roofseal/shared/BlurHeading";
+import { useState, useSyncExternalStore, type CSSProperties } from "react";
 import { asset } from "../shared/assets";
 import { Breadcrumbs, Icon } from "../shared/ui";
 import styles from "./about.module.css";
+import { CompanyIntroduction, CompanyDetails } from "../shared/company-copy";
 const a = (node: string, name: string) => asset(`28318:${node}`, name);
 const values = [
   ["Quality & Reliability", "imgColor4"],
@@ -29,15 +31,50 @@ const milestones = [
     "imgImage216",
   ],
 ];
+function subscribeMilestoneLayout(callback: () => void) {
+  const query = window.matchMedia("(max-width: 1100px)");
+  query.addEventListener("change", callback);
+  return () => query.removeEventListener("change", callback);
+}
+const compactMilestones = () => window.matchMedia("(max-width: 1100px)").matches;
+const desktopMilestones = () => false;
 const environmental = [
   "Promote energy-efficient roofing and insulation systems that help reduce heat transfer and energy consumption",
   "Encourage the use of durable and recyclable metal roofing materials for long-term sustainability",
   "Continuously improve manufacturing efficiency to minimise material wastage and environmental impact",
 ];
+const esgCommitments = [
+  { title: "Environmental", bullets: environmental },
+  { title: "Social", bullets: [
+    "Safe and healthy working environment",
+    "Long-term relationships with clients, suppliers and business partners",
+    "Workforce development",
+    "Training and skills improvement",
+  ] },
+  { title: "Governance", bullets: [
+    "Ethical business practices",
+    "Transparency and accountability",
+    "Compliance with industry standards, safety regulations and quality requirements",
+    "Continuous improvement and operational excellence",
+  ] },
+];
 export function AboutPage() {
-  const [expanded, setExpanded] = useState(true);
-  const [offset, setOffset] = useState(0);
-  const [esg, setEsg] = useState<number | null>(null);
+  const [expanded, setExpanded] = useState(false);
+  const [offset, setOffset] = useState(milestones.length);
+  const [sliding, setSliding] = useState(false);
+  const compact = useSyncExternalStore(subscribeMilestoneLayout, compactMilestones, desktopMilestones);
+  const visibleMilestones = compact ? 2 : 3;
+  const [esg, setEsg] = useState(0);
+  function moveMilestones(direction: -1 | 1) {
+    if (sliding) return;
+    const next = offset + direction;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setOffset(milestones.length + ((next % milestones.length) + milestones.length) % milestones.length);
+      return;
+    }
+    setSliding(true);
+    setOffset(next);
+  }
   return (
     <main className={styles.about}>
       <Breadcrumbs items={[{ label: "About Us" }]} />
@@ -49,68 +86,20 @@ export function AboutPage() {
         />
         <div className={`wide ${styles.introGrid}`}>
           <div className={styles.introCopy}>
-            <h1>
+            <BlurHeading as="h1">
               A <em>Trusted Manufacturer of Metal Roofing</em>,
               <em> Doors &amp; Frames</em> In Malaysia
-            </h1>
-            <p>
-              Since its establishment in 1990, Roofseal Malaysia has grown from
-              a metal roofing subcontractor into an established manufacturer and
-              supplier serving Malaysia’s construction industry. Today, Roofseal
-              operates through two core business divisions, the Metal Roofing
-              Division and the Doors &amp; Frames Division, providing
-              comprehensive building solutions for commercial, residential,
-              industrial, private, and government projects across Malaysia.
-            </p>
-            <p>
-              Our Metal Roofing Division specialises in sheet metal roofing
-              systems, including metal deck roof and zinc roof solutions
-              manufactured using quality coated steel with Australian technology
-              supplied by <strong>NS BlueScope Malaysia</strong>. Backed by more
-              than three decades of industry experience, quality materials, and
-              a skilled workforce, Roofseal has built a strong reputation as one
-              of <strong>Malaysia’s leading metal roof suppliers</strong>.
-            </p>
-            {expanded && (
-              <div id="about-full-content">
-                <p>
-                  Our completed projects span Malaysia�s private and government
-                  sectors. We supply roofing profiles, accessories, rainwater
-                  goods, insulation and structural products to create complete
-                  metal roofing systems.
-                </p>
-                <p>
-                  Our CNC-equipped metal door frame production lines manufacture
-                  customised profiles for different wall thicknesses and
-                  architectural requirements.
-                </p>
-                <p>
-                  In Malaysia�s tropical climate, roof and building insulation
-                  help maintain comfortable indoor temperatures. Our practical
-                  knowledge supports customised watertight roof finishes that
-                  preserve a building�s appearance.
-                </p>
-                <p>
-                  Experienced professionals support our manufacturing
-                  facilities, showroom and sales office, maintaining product
-                  quality and providing practical solutions for our clients. We
-                  continue to develop our roofing services for local and
-                  international markets.
-                </p>
-                <p>
-                  Contact Roofseal for metal roofing, metal door frames,
-                  waterproofing membranes and related building requirements.
-                </p>
-              </div>
-            )}
+            </BlurHeading>
+            <CompanyIntroduction />
+            {expanded && <div id="about-company-details"><CompanyDetails /></div>}
             <button
               className={styles.readMore}
               aria-expanded={expanded}
-              aria-controls="about-full-content"
+              aria-controls="about-company-details"
               onClick={() => setExpanded(!expanded)}
             >
               {expanded ? "Read Less" : "Read More"}{" "}
-              <Icon name="chevron-down" />
+              <Icon name={expanded ? "arrow-up" : "chevron-down"} />
             </button>
           </div>
           <div className={styles.collage}>
@@ -145,25 +134,23 @@ export function AboutPage() {
           </div>
         </div>
       </section>
-      <section className={styles.values}>
+      <section className={styles.values} id="core-values">
+        <div className={styles.responsiveValuesBackground} aria-hidden="true">
+          <img src="/sites/roofseal/about/core-values-mobile.webp" alt="" />
+        </div>
         <img
           className={styles.valuesBackground}
-          src={a("3878", "imgSectionBackground")}
-          alt=""
-        />
-        <img
-          className={styles.valuesDiagonal}
-          src={a("3878", "imgSectionBackground1")}
+          src="/sites/roofseal/about/core-values-desktop.webp"
           alt=""
         />
         <div className={`wide ${styles.valuesGrid}`}>
           <div className={styles.core}>
-            <h2>
+            <BlurHeading>
               <em>Core Values</em>
-            </h2>
+            </BlurHeading>
             <div className={styles.valueGrid}>
               {values.map(([label, img]) => (
-                <article key={label}>
+                <article data-fade key={label}>
                   <div className={styles.valueIcon}>
                     <span style={{ maskImage: `url(${a("3878", img)})` }} />
                   </div>
@@ -190,7 +177,7 @@ export function AboutPage() {
                   <div className={styles.valueIcon}>
                     <span style={{ maskImage: `url(${a("3878", img)})` }} />
                   </div>
-                  <h2>{title}</h2>
+                  <BlurHeading>{title}</BlurHeading>
                 </header>
                 <p>{copy}</p>
               </article>
@@ -199,11 +186,6 @@ export function AboutPage() {
         </div>
       </section>
       <section className={styles.team}>
-        <img
-          className={styles.teamBase}
-          src={a("3787", "imgSectionBackground")}
-          alt=""
-        />
         <img
           className={styles.teamLayer}
           src={a("3787", "imgSectionBackground1")}
@@ -215,9 +197,9 @@ export function AboutPage() {
           alt="Roofseal team"
         />
         <div className={styles.teamCopy}>
-          <h2>
+          <BlurHeading>
             <em>Experienced Roofing Specialists </em>Behind Every Solution
-          </h2>
+          </BlurHeading>
           <p>
             Our team brings practical industry knowledge, technical experience,
             and strong product understanding to support every roofing,
@@ -233,11 +215,11 @@ export function AboutPage() {
       <section className={styles.certificates}>
         <div className={`narrow ${styles.certGrid}`}>
           <div>
-            <h2>
+            <BlurHeading>
               <em>Quality Standards</em>
               <br />
               You Can Rely On
-            </h2>
+            </BlurHeading>
             <p>
               Roofseal is committed to maintaining reliable product quality,
               proper manufacturing practices, and trusted material standards to
@@ -283,9 +265,9 @@ export function AboutPage() {
         />
         <div className="narrow">
           <div className={styles.centerHeading}>
-            <h2>
+            <BlurHeading>
               Over 30 Years of Roofing <em>Experience</em>
-            </h2>
+            </BlurHeading>
             <p>
               Since 1990, Roofseal has grown from a metal roofing subcontractor
               into a trusted manufacturer and supplier of complete roofing
@@ -296,34 +278,48 @@ export function AboutPage() {
             <div className={styles.timelineLine} />
             <button
               className={`${styles.timelineArrow} ${styles.previous}`}
-              onClick={() => setOffset((offset + 2) % 3)}
+              onClick={() => moveMilestones(-1)}
+              disabled={sliding}
               aria-label="Previous milestones"
             >
               <Icon name="chevron-left" />
             </button>
             <button
               className={`${styles.timelineArrow} ${styles.next}`}
-              onClick={() => setOffset((offset + 1) % 3)}
+              onClick={() => moveMilestones(1)}
+              disabled={sliding}
               aria-label="Next milestones"
             >
               <Icon name="chevron-right" />
             </button>
-            <div className={styles.milestoneCards}>
-              {[0, 1, 2].map((n) => {
-                const [year, copy, img] = milestones[(n + offset) % 3];
+            <div className={styles.milestoneViewport} aria-label="Roofseal milestones" aria-roledescription="carousel">
+            <div
+              className={styles.milestoneCards}
+              data-sliding={sliding}
+              style={{ "--milestone-index": offset } as CSSProperties}
+              onTransitionEnd={(event) => {
+                if (event.target !== event.currentTarget || event.propertyName !== "transform") return;
+                // Identical copies let the track wrap without a visible jump.
+                setSliding(false);
+                setOffset(milestones.length + offset % milestones.length);
+              }}
+            >
+              {Array.from({ length: milestones.length * 3 }, (_, n) => {
+                const [year, copy, img] = milestones[n % milestones.length];
                 return (
-                  <article key={year}>
+                  <article key={n} aria-hidden={n < offset || n >= offset + visibleMilestones}>
                     <span className={styles.calendar}>
                       <Icon name="calendar" />
                     </span>
-                    <h2>
+                    <BlurHeading>
                       <em>{year}</em>
-                    </h2>
+                    </BlurHeading>
                     <img src={a("3735", img)} alt={`Roofseal in ${year}`} />
                     <p>{copy}</p>
                   </article>
                 );
               })}
+            </div>
             </div>
           </div>
         </div>
@@ -335,36 +331,21 @@ export function AboutPage() {
       </section>
       <section className={styles.esg}>
         <div className={styles.esgHeading}>
-          <h2>
+          <BlurHeading>
             <em>ESG</em> Commitment
-          </h2>
+          </BlurHeading>
           <p>
             Roofseal is committed to integrating sustainable practices into our
             operations and product solutions through Environmental, Social, and
             Governance (ESG) principles.
           </p>
         </div>
-        <div
-          className={`wide ${styles.esgPanels}`}
-          onMouseLeave={() => setEsg(null)}
-          onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget))
-              setEsg(null);
-          }}
-          onKeyDown={(event) => {
-            if (event.key === "Escape") setEsg(null);
-          }}
-        >
-          {["Environmental", "Social", "Governance"].map((title, i) => (
+        <div className={`wide ${styles.esgPanels}`}>
+          {esgCommitments.map(({ title, bullets }, i) => (
             <button
               key={title}
-              onClick={() => setEsg((active) => (active === i ? null : i))}
-              onFocus={(event) => {
-                if (event.currentTarget.matches(":focus-visible")) setEsg(i);
-              }}
-              onPointerEnter={(event) => {
-                if (event.pointerType === "mouse") setEsg(i);
-              }}
+              onClick={() => setEsg(i)}
+              onMouseEnter={() => setEsg(i)}
               className={`${styles.esgPanel} ${esg === i ? styles.esgActive : ""}`}
               aria-expanded={esg === i}
             >
@@ -372,13 +353,11 @@ export function AboutPage() {
               <span className={styles.esgShade} />
               <span className={styles.esgCopy}>
                 <h3>{title}</h3>
-                {i === 0 && (
-                  <ul>
-                    {environmental.map((copy) => (
-                      <li key={copy}>{copy}</li>
-                    ))}
-                  </ul>
-                )}
+                <ul>
+                  {bullets.map((copy) => (
+                    <li key={copy}>{copy}</li>
+                  ))}
+                </ul>
               </span>
             </button>
           ))}

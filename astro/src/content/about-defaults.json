@@ -1,0 +1,102 @@
+{
+  "seo_title": "About Us",
+  "seo_description": "Metal roofing, doors and frames manufacturer in Malaysia.",
+  "intro_heading": "A *Trusted Manufacturer of Metal Roofing*, *Doors & Frames* In Malaysia",
+  "read_more_label": "Read More",
+  "read_less_label": "Read Less",
+  "collage_top": "/sites/roofseal/shared/692b378a70d2dcaf-86533.png",
+  "collage_bottom": "/sites/roofseal/shared/1c8694963f80f630-36220.png",
+  "collage_right": "/sites/roofseal/shared/d7288c4a3235ffc0-bd097.png",
+  "values_heading": "*Core Values*",
+  "values": [
+    {
+      "label": "Quality & Reliability"
+    },
+    {
+      "label": "Customer Commitment"
+    },
+    {
+      "label": "Innovation & Practical Solutions"
+    },
+    {
+      "label": "Integrity & Professionalism"
+    },
+    {
+      "label": "Continuous Improvement"
+    },
+    {
+      "label": "Safety & Responsibility"
+    }
+  ],
+  "vision_title": "Our Vision",
+  "vision_text": "To become a trusted and leading roofing solutions provider locally and internationally through innovation, quality workmanship, and continuous improvement.",
+  "mission_title": "Our Mission",
+  "mission_text": "To provide high-quality and reliable roofing solutions that meet industry standards while delivering value-added products and services to our clients.",
+  "team_photo": "/sites/roofseal/shared/09a3525fe03f55fa-4a56a.png",
+  "team_heading": "*Experienced Roofing Specialists *Behind Every Solution",
+  "team_text": "Our team brings practical industry knowledge, technical experience, and strong product understanding to support every roofing, insulation, and metal frame requirement.",
+  "certs_heading": "*Quality Standards*\nYou Can Rely On",
+  "certs_text": "Roofseal is committed to maintaining reliable product quality, proper manufacturing practices, and trusted material standards to support construction projects across Malaysia.",
+  "cert_logos": [
+    {
+      "image": "/sites/roofseal/shared/9c6392efa5c78263-02a58.png",
+      "alt": "Quality certification"
+    },
+    {
+      "image": "/sites/roofseal/shared/f7ad6dafca290a50-48b02.png",
+      "alt": "BlueScope certification"
+    },
+    {
+      "image": "/sites/roofseal/shared/94628018b8dba7d4-9e6a2.png",
+      "alt": "Industry certification"
+    }
+  ],
+  "certificates": [
+    {
+      "image": "/sites/roofseal/shared/5de2f8d477f97633-97f86.png",
+      "alt": "Roofseal quality certificate"
+    },
+    {
+      "image": "/sites/roofseal/shared/9059d99337883693-0c2d0.png",
+      "alt": "Roofseal quality certificate"
+    }
+  ],
+  "milestones_heading": "Over 30 Years of Roofing *Experience*",
+  "milestones_text": "Since 1990, Roofseal has grown from a metal roofing subcontractor into a trusted manufacturer and supplier of complete roofing system solutions in Malaysia.",
+  "milestones": [
+    {
+      "year": "1990",
+      "text": "Established as a metal roofing subcontractor in Malaysia",
+      "image": "/sites/roofseal/shared/962add9573f6a2b4-886d5.png"
+    },
+    {
+      "year": "2000",
+      "text": "Expanded into trading & stockist of metal roofing, insulation and roof related products",
+      "image": "/sites/roofseal/shared/9538cfd4337fd1c8-06a29.png"
+    },
+    {
+      "year": "2005",
+      "text": "Expanded into manufacturing of lightweight steel roof trusses, customizable gutter, flashing, capping & other roof accessories",
+      "image": "/sites/roofseal/shared/729aef06bea7c959-5ae1a.png"
+    }
+  ],
+  "esg_heading": "*ESG* Commitment",
+  "esg_text": "Roofseal is committed to integrating sustainable practices into our operations and product solutions through Environmental, Social, and Governance (ESG) principles.",
+  "esg": [
+    {
+      "title": "Environmental",
+      "bullets": "Promote energy-efficient roofing and insulation systems that help reduce heat transfer and energy consumption\nEncourage the use of durable and recyclable metal roofing materials for long-term sustainability\nContinuously improve manufacturing efficiency to minimise material wastage and environmental impact",
+      "image": "/sites/roofseal/shared/3bc311b5a0fb55aa-17f09.png"
+    },
+    {
+      "title": "Social",
+      "bullets": "Safe and healthy working environment\nLong-term relationships with clients, suppliers and business partners\nWorkforce development\nTraining and skills improvement",
+      "image": "/sites/roofseal/shared/3ef6987a9692b48e-8a152.png"
+    },
+    {
+      "title": "Governance",
+      "bullets": "Ethical business practices\nTransparency and accountability\nCompliance with industry standards, safety regulations and quality requirements\nContinuous improvement and operational excellence",
+      "image": "/sites/roofseal/shared/e0e74fd3778aa02c-fd0c4.png"
+    }
+  ]
+}

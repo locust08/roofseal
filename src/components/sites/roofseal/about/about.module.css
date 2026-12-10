@@ -114,7 +114,7 @@
   position: absolute;
   right: 0;
   top: 0;
-  width: 61.56%;
+  width: 64.22%;
   height: 100%;
   object-fit: cover;
 }
@@ -211,13 +211,7 @@
   position: relative;
   overflow: hidden;
 }
-.teamBase {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-position: bottom;
-}
+
 .teamLayer {
   position: absolute;
   height: 162.57%;
@@ -471,10 +465,6 @@
   text-align: left;
   color: #fff;
   cursor: pointer;
-}
-.esgPanel:focus-visible {
-  outline: 3px solid #ee1d24;
-  outline-offset: 4px;
 }
 .esgPanel > img {
   position: absolute;
@@ -772,13 +762,10 @@
     margin-bottom: 35px;
   }
   .milestoneCards {
-    grid-template-columns: repeat(3, minmax(260px, 85%));
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding-bottom: 12px;
+    grid-template-columns: 1fr;
   }
-  .milestoneCards article {
-    scroll-snap-align: start;
+  .milestoneCards article:not(:first-child) {
+    display: none;
   }
   .milestoneCards article > img {
     height: 250px;
@@ -825,4 +812,144 @@
   .panelBottom {
     height: 25px;
   }
+}
+
+/* BugHerd #6: use a proportional image crop instead of stretching the photo. */
+@media (max-width: 1200px) {
+  .collageRight img {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 55% center;
+  }
+}
+/* BugHerd #8: white values block above the image-backed statements. */
+@media (max-width: 1000px) {
+  .values { padding: 0 0 60px; }
+  .valuesBackground { width: 100%; object-position: center bottom; }
+  .valuesGrid { width: 100%; gap: 0; }
+  .core { position: relative; padding: 50px 30px 0; background: #fff; }
+  .core::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #ee1d24;
+    clip-path: polygon(0 82%, 100% 20%, 100% 27%, 0 89%);
+  }
+  .core h2, .valueGrid { position: relative; }
+  .valueGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .statements { padding: 35px 30px 0; }
+  .statements header { flex-direction: row; align-items: center; }
+  .statements h2 { font-size: 26px; }
+  .statements .valueIcon { width: 60px; height: 60px; }
+  .statements .valueIcon span { width: 36px; height: 36px; mask-size: 36px 36px; }
+  .teamPhoto { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+  .teamCopy { left: 50%; right: auto; transform: translateX(-50%); }
+}
+@media (max-width: 600px) {
+  .core { padding: 35px 20px 0; }
+  .valueGrid article { padding: 15px 6px; min-height: 140px; gap: 12px; }
+  .valueGrid h3 { font-size: 12px; }
+  .valueGrid .valueIcon { width: 55px; height: 55px; }
+  .valueGrid .valueIcon span { width: 35px; height: 35px; mask-size: 35px 35px; }
+  .statements { grid-template-columns: 1fr 1fr; padding: 30px 20px 0; gap: 12px; }
+  .statements article { padding: 18px 12px; }
+  .statements header { gap: 8px; flex-wrap: wrap; }
+  .statements h2 { font-size: 21px; letter-spacing: -0.6px; }
+  .statements p { font-size: 15px; line-height: 1.5; }
+  .teamCopy { left: auto; transform: none; }
+}
+
+/* BugHerd #51–52: supplied responsive background and two milestone cards. */
+.responsiveValuesBackground { display: none; }
+@media (max-width: 1000px) {
+  .valuesBackground { display: none; }
+  .responsiveValuesBackground { display: block; position: absolute; inset: 0; overflow: hidden; container-type: size; }
+  .responsiveValuesBackground img { position: absolute; left: 50%; top: 50%; width: 100cqh; height: 100cqw; max-width: none; object-fit: cover; transform: translate(-50%, -50%) rotate(90deg); }
+  .milestoneCards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .milestoneCards article:nth-child(-n+2) { display: flex; }
+  .milestoneCards article:nth-child(n+3) { display: none; }
+}
+@media (max-width: 600px) {
+  .milestoneCards article:nth-child(-n+2) { display: flex; }
+  .milestoneCards article:nth-child(n+3) { display: none; }
+  .milestoneCards article > img { height: 160px; }
+  .milestoneCards article > p { padding: 15px 10px; font-size: 13px; line-height: 1.5; }
+}
+@media (min-width: 1001px) and (max-width: 1100px) {
+  .milestoneCards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .milestoneCards article:nth-child(n+3) { display: none; }
+}
+
+/* BugHerd #63–64: preserve the photograph proportions and widen the overlay. */
+.teamPhoto { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+@media(max-width:1100px) {
+  .teamCopy { left: 30px; right: 30px; width: auto; transform: none; }
+}
+@media(max-width:600px) {
+  .teamCopy { left: auto; right: auto; width: calc(100% - 40px); }
+}
+
+/* #70: use the supplied overlays in their original orientation. */
+@media (max-width: 1000px) {
+  .responsiveValuesBackground { top: 22%; container-type: normal; }
+  .responsiveValuesBackground img { inset: 0; width: 100%; height: 100%; object-fit: fill; transform: none; }
+  .core { background: transparent; }
+  .core::before { display: none; }
+}
+/* #71: retain Figma's top-right glass overlay and original photo framing. */
+.team { height: 45vw; position: relative; display: block; padding: 0; background: #f5f5f5; }
+.teamLayer { display: none; }
+.teamPhoto { position: absolute; inset: auto; left: -.01%; top: -44.86%; width: 102.2%; height: auto; max-width: none; object-fit: contain; }
+.teamCopy { position: absolute; inset: auto; left: auto; right: 2.604167vw; top: 3.125vw; width: 36.1%; margin: 0; padding: clamp(22px, 2.083333vw, 40px); transform: none; text-align: left; background: rgba(255,255,255,.7); backdrop-filter: blur(7.5px); z-index: 1; }
+.teamCopy h2 { font-size: clamp(24px, 2.083333vw, 40px); line-height: 1.2; letter-spacing: -.03em; }
+.teamCopy p { margin-top: clamp(18px, 1.5625vw, 30px); font-size: clamp(14px, .833333vw, 16px); line-height: 1.5; }
+@media (max-width: 1450px) {
+  .teamCopy { width: 42%; }
+  .teamPhoto { top: -39%; }
+}
+@media (max-width: 1100px) {
+  /* Two equal tracks reserve the lower half for faces even if the copy grows.
+     The panel remains over the full-bleed photograph, never above the section. */
+  .team { display: grid; grid-template-rows: 1fr 1fr; height: auto; min-height: 700px; }
+  .teamPhoto { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+  .teamCopy { grid-row: 1; position: relative; inset: auto; width: auto; margin: 30px 30px 0; padding: 25px; align-self: start; }
+  .teamCopy h2 { font-size: clamp(24px, 3.2vw, 30px); }
+  .teamCopy p { font-size: 16px; margin-top: 20px; }
+}
+@media (max-width: 600px) {
+  .team { min-height: 620px; }
+  .teamCopy { margin: 20px 20px 0; padding: 20px; }
+  .teamCopy h2 { font-size: 24px; }
+  .teamCopy p { font-size: 14px; margin-top: 18px; }
+}
+@media (max-width: 360px) {
+  .team { min-height: 660px; }
+}
+/* #72: one continuous horizontal track; incoming/outgoing cards move together. */
+.milestoneViewport { overflow: hidden; padding-block: 5px; }
+.milestoneCards {
+  --milestone-visible: 3;
+  display: flex;
+  gap: 20px;
+  transform: translateX(calc(var(--milestone-index) * -1 * ((100% + 20px) / var(--milestone-visible))));
+  transition: transform 900ms cubic-bezier(.22,.61,.36,1);
+}
+.milestoneCards[data-sliding="false"] { transition: none; }
+.milestoneCards article,
+.milestoneCards article:nth-child(n) {
+  display: flex;
+  flex: 0 0 calc((100% - (var(--milestone-visible) - 1) * 20px) / var(--milestone-visible));
+  min-width: 0;
+  animation: none;
+}
+/* Years stay legible while the complete card is sliding. */
+.milestoneCards [data-blur-heading] [data-blur-word] { animation: none; opacity: 1; filter: none; translate: none; }
+.timelineArrow:disabled { cursor: default; }
+@media (max-width: 1100px) {
+  .milestoneCards { --milestone-visible: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .milestoneCards { transition: none; }
 }

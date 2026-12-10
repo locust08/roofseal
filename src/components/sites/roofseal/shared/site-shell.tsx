@@ -10,44 +10,68 @@ import {
 } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useQuoteList } from "./quote-store";
 import { asset } from "./assets";
+import { categoryHref, parseQuoteItems, type QuoteItem } from "@/cms/view-models";
 import { DiagonalButton, Icon } from "./ui";
+import { EnquiryContext } from "./enquiry-context";
+import type { EnquiryDraft } from "./EnquiryForm";
+import { PageFades } from "./PageFades";
+import { resourceNavigation } from "@/lib/resource-links";
 
 type QuoteContextValue = {
-  quoted: boolean;
-  addQuote: () => void;
+  items: QuoteItem[];
+  addQuote: (product: QuoteItem) => void;
   notify: (text: string) => void;
+  ready: boolean;
+  removeQuote: (id: number) => void;
+  clearQuote: () => void;
+  drafts: Record<"contact" | "quote", EnquiryDraft>;
+  setDraft: (kind: "contact" | "quote", draft: EnquiryDraft) => void;
 };
 const QuoteContext = createContext<QuoteContextValue>({
-  quoted: false,
+  items: [],
   addQuote: () => {},
   notify: () => {},
+  ready: false, removeQuote: () => {}, clearQuote: () => {},
+  drafts: { contact: {}, quote: {} }, setDraft: () => {},
 });
 export const useQuote = () => useContext(QuoteContext);
 
 export function SiteShell({ children }: { children: ReactNode }) {
-  const quotes = useQuoteList();
-  const quoted = quotes.items.some((item) => item.slug === "roofseal-deck762");
+  const [items, setItems] = useState<QuoteItem[]>([]);
   const router = useRouter();
+  const [ready, setReady] = useState(false);
+  const [drafts, setDrafts] = useState<Record<"contact" | "quote", EnquiryDraft>>({ contact: {}, quote: {} });
   const [notice, setNotice] = useState("");
   const noticeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => {
+    let saved: QuoteItem[] = [];
+    try { saved = parseQuoteItems(localStorage.getItem("roofseal-quote")); } catch {}
+    const frame = requestAnimationFrame(() => { setItems(saved); setReady(true); });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+  useEffect(() => () => { if (noticeTimer.current) clearTimeout(noticeTimer.current); }, []);
+  function openEnquiry() { router.push("/contact-us"); }
+  function persist(next: QuoteItem[]) {
+    setItems(next);
+    try { localStorage.setItem("roofseal-quote", JSON.stringify(next)); } catch {}
+  }
   function notify(text: string) {
     setNotice(text);
     if (noticeTimer.current) clearTimeout(noticeTimer.current);
     noticeTimer.current = setTimeout(() => setNotice(""), 5000);
   }
-  function addQuote() {
-    quotes.add("roofseal-deck762", "Roofseal Deck762");
-    notify("Roofseal Deck762 added to your quote list.");
+  function addQuote(product: QuoteItem) {
+    if (!items.some((item) => item.id === product.id)) {
+      persist([...items, { id: product.id, title: product.title, slug: product.slug, image: product.image }]);
+    }
+    notify(`${product.title} added to your quote list.`);
   }
   return (
-    <QuoteContext.Provider value={{ quoted, addQuote, notify }}>
-      <Header
-        quoteCount={quotes.items.length}
-        onQuote={() => router.push("/quote")}
-      />
-      {children}
+    <QuoteContext.Provider value={{ items, addQuote, notify, ready, removeQuote: (id) => persist(items.filter((item) => item.id !== id)), clearQuote: () => persist([]), drafts, setDraft: (kind, draft) => setDrafts((previous) => ({ ...previous, [kind]: draft })) }}>
+      <EnquiryContext.Provider value={openEnquiry}>
+      <Header quoteCount={items.length} />
+      <PageFades>{children}</PageFades>
       <Footer />
       <a
         className="whatsapp-float"
@@ -69,20 +93,20 @@ export function SiteShell({ children }: { children: ReactNode }) {
           </button>
         </div>
       )}
+      </EnquiryContext.Provider>
     </QuoteContext.Provider>
   );
 }
 
 function Header({
   quoteCount,
-  onQuote,
 }: {
   quoteCount: number;
-  onQuote: () => void;
 }) {
   const pathname = usePathname();
-  const { notify } = useQuote();
   const [menu, setMenu] = useState(false);
+  const [portfolioOpen, setPortfolioOpen] = useState(false);
+  const [resourcesOpen, setResourcesOpen] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [division, setDivision] = useState<"metal" | "doors">("metal");
   const headerRef = useRef<HTMLElement>(null);
@@ -90,12 +114,20 @@ function Header({
     function close(e: KeyboardEvent) {
       if (e.key === "Escape") {
         setMenu(false);
+        setPortfolioOpen(false);
+        setResourcesOpen(false);
         setMobile(false);
+        if (window.matchMedia("(max-width: 1150px)").matches && headerRef.current?.contains(document.activeElement)) {
+          headerRef.current.querySelector<HTMLButtonElement>(".mobile-toggle")?.focus();
+        }
       }
     }
     function outside(e: MouseEvent) {
       if (!headerRef.current?.contains(e.target as Node)) {
         setMenu(false);
+        setPortfolioOpen(false);
+        setResourcesOpen(false);
+        setMobile(false);
       }
     }
     document.addEventListener("keydown", close);
@@ -106,15 +138,17 @@ function Header({
     };
   }, []);
   function close() {
+    setPortfolioOpen(false);
+    setResourcesOpen(false);
     setMenu(false);
     setMobile(false);
   }
   const metal = [
     { name: "Roof Covering", href: "/roof-covering" },
-    { name: "Insulation", href: "/insulation" },
-    { name: "Gutter & Roof Component", href: "/gutter-roof-component" },
-    { name: "Structural", href: "/structural" },
-    { name: "Skylights", href: "/skylights" },
+    { name: "Insulation", href: categoryHref("insulation") },
+    { name: "Gutter & Roof Component", href: categoryHref("gutter-roof-component") },
+    { name: "Structural", href: categoryHref("structural") },
+    { name: "Skylights", href: categoryHref("skylights") },
   ];
   return (
     <header
@@ -140,36 +174,51 @@ function Header({
           <Link href="/about" onClick={close}>
             About Us
           </Link>
-          <button onClick={() => setMenu(!menu)} aria-expanded={menu}>
+          <button className="desktop-products-trigger" onClick={() => { setMenu(!menu); setPortfolioOpen(false); setResourcesOpen(false); }} aria-expanded={menu} aria-controls="desktop-product-menu">
             Our Products <Icon name="caret-down" />
           </button>
-          <Link href="/about#core-values" onClick={close}>
+          <div className="mobile-products-nav">
+            <button onClick={() => { setMenu(!menu); setPortfolioOpen(false); setResourcesOpen(false); }} aria-expanded={menu} aria-controls="mobile-product-menu">
+              Our Products <Icon name="caret-down" />
+            </button>
+            {menu && <nav id="mobile-product-menu" aria-label="Product divisions">
+              <div>
+                <Link className="mobile-division-link" href="/metal-roofing-division" onClick={close}>Metal Roofing Division</Link>
+                <ul>{metal.map((item) => <li key={item.href}><Link href={item.href} onClick={close}>{item.name}</Link></li>)}</ul>
+              </div>
+              <div>
+                <Link className="mobile-division-link" href="/doors-frames-division" onClick={close}>Doors &amp; Frames Division</Link>
+                <ul>
+                  <li><Link href={categoryHref("metal-door-frames")} onClick={close}>Metal Door Frames</Link></li>
+                  <li><Link href={categoryHref("fire-rated-doors-supplier-malaysia")} onClick={close}>Fire-Rated Door</Link></li>
+                </ul>
+              </div>
+            </nav>}
+          </div>
+          <Link href="/why-roofseal" onClick={close}>
             Why Roofseal
           </Link>
-          <Link href="/#projects" onClick={close}>
-            Portfolio <Icon name="caret-down" />
-          </Link>
-          <button
-            onClick={() =>
-              notify("Resource pages were not supplied with this prototype.")
-            }
-          >
-            Resources <Icon name="caret-down" />
-          </button>
-          <a href="mailto:enquiry@roofseal.com.my">Contact Us</a>
+          <div className="portfolio-nav">
+            <button onClick={() => { setPortfolioOpen(!portfolioOpen); setMenu(false); setResourcesOpen(false); }} aria-expanded={portfolioOpen} aria-controls="portfolio-menu">Portfolio <Icon name="caret-down" /></button>
+            {portfolioOpen && <nav id="portfolio-menu" aria-label="Portfolio divisions">
+              <Link href="/portfolio/metal-roof" onClick={close}>Metal Roof</Link>
+              <Link href="/portfolio/metal-doors-frames" onClick={close}>Metal Doors &amp; Frame</Link>
+            </nav>}
+          </div>
+          <div className="portfolio-nav">
+            <button onClick={() => { setResourcesOpen(!resourcesOpen); setPortfolioOpen(false); setMenu(false); }} aria-expanded={resourcesOpen} aria-controls="resources-menu">Resources <Icon name="caret-down" /></button>
+            {resourcesOpen && <nav id="resources-menu" aria-label="Resources sections">{resourceNavigation.map((item) => <Link key={item.href} href={item.href} onClick={close}>{item.label}</Link>)}</nav>}
+          </div>
+          <Link href="/contact-us" onClick={close}>Contact Us</Link>
         </nav>
         <DiagonalButton
           icon="shopping-cart"
-          onClick={onQuote}
+          href="/quote-list"
           className="quote-button"
           ariaLabel="Quote List"
-          badge={
-            quoteCount > 0 ? (
-              <span className="quote-count">{quoteCount}</span>
-            ) : undefined
-          }
         >
           Quote List
+          {quoteCount > 0 && <span className="quote-count">{quoteCount}</span>}
         </DiagonalButton>
         <button
           className="mobile-toggle"
@@ -187,7 +236,7 @@ function Header({
         </button>
       </div>
       {menu && (
-        <div className="mega-menu">
+        <div className="mega-menu" id="desktop-product-menu">
           <div className="mega-divisions">
             <Link
               className={division === "metal" ? "active" : ""}
@@ -205,8 +254,8 @@ function Header({
               className={division === "doors" ? "active" : ""}
               href="/doors-frames-division"
               onClick={close}
-              onFocus={() => setDivision("doors")}
               onMouseEnter={() => setDivision("doors")}
+              onFocus={() => setDivision("doors")}
             >
               Doors &amp; Frames Division{" "}
               <span className="mega-arrow">
@@ -238,12 +287,11 @@ function Header({
               </>
             ) : (
               <>
-                <Link href="/metal-door-frames" onClick={close}>
-                  Metal Door Frames
+                <Link href="/doors-frames-division" className="division-overview" onClick={close}>
+                  View Doors &amp; Frames Division <Icon name="arrow-right" />
                 </Link>
-                <Link href="/fire-rated-door" onClick={close}>
-                  Fire-Rated Door
-                </Link>
+                <Link href={categoryHref("metal-door-frames")} onClick={close}>Metal Door Frames</Link>
+                <Link href={categoryHref("fire-rated-doors-supplier-malaysia")} onClick={close}>Fire-Rated Door</Link>
               </>
             )}
           </div>
@@ -260,37 +308,32 @@ function Footer() {
       title: "Quick Links",
       items: [
         ["About Us", "/about"],
-        ["Why Roofseal", "/about#core-values"],
+        ["Why Roofseal", "/why-roofseal"],
         ["Portfolio", "/#projects"],
-        ["Career", "mailto:enquiry@roofseal.com.my"],
-        ["Contact Us", "mailto:enquiry@roofseal.com.my"],
+        ["Career", "/career"],
+        ["Contact Us", "/contact-us"],
       ],
     },
     {
       title: "Metal Roofing Division",
       items: [
-        ["Roof Covering", "/metal-roofing-division"],
-        ["Insulation", "/insulation"],
-        ["Gutter & Roof Component", "/gutter-roof-component"],
-        ["Structural", "/structural"],
-        ["Skylights", "/skylights"],
+        ["Roof Covering", "/roof-covering"],
+        ["Insulation", categoryHref("insulation")],
+        ["Gutter & Roof Component", categoryHref("gutter-roof-component")],
+        ["Structural", categoryHref("structural")],
+        ["Skylights", categoryHref("skylights")],
       ],
     },
     {
       title: "Doors & Frames Division",
       items: [
-        ["Metal Door Frames", "/metal-door-frames"],
-        ["Fire-Rated Door", "/fire-rated-door"],
+        ["Metal Door Frames", categoryHref("metal-door-frames")],
+        ["Fire-Rated Door", categoryHref("fire-rated-doors-supplier-malaysia")],
       ],
     },
     {
       title: "Resources",
-      items: [
-        ["Catalogues", ""],
-        ["News & Events", ""],
-        ["Materials", ""],
-        ["Blogs", ""],
-      ],
+      items: resourceNavigation.map((item) => [item.label, item.href]),
     },
   ];
   return (
@@ -302,26 +345,12 @@ function Footer() {
               <img src={asset("28318:4045", "imgMainLogo")} alt="Roofseal" />
             </Link>
             <div className="social-links">
-              <button
-                aria-label="Roofseal Facebook"
-                onClick={() =>
-                  notify(
-                    "The Facebook destination was not supplied with this prototype.",
-                  )
-                }
-              >
+              <a aria-label="Roofseal Facebook" href="https://www.facebook.com/roofsealmalaysia/" target="_blank" rel="noreferrer">
                 <Icon name="facebook" />
-              </button>
-              <button
-                aria-label="Roofseal LinkedIn"
-                onClick={() =>
-                  notify(
-                    "The LinkedIn destination was not supplied with this prototype.",
-                  )
-                }
-              >
+              </a>
+              <a aria-label="Roofseal LinkedIn" href="https://www.linkedin.com/company/roofseal-resources-m-sdn-bhd/home/" target="_blank" rel="noreferrer">
                 <Icon name="linkedin" />
-              </button>
+              </a>
             </div>
           </div>
           <div className="newsletter">
@@ -425,25 +454,13 @@ function Footer() {
         </div>
         <div className="footer-credits">
           <div className="legal-links">
-            <button
-              onClick={() =>
-                notify(
-                  "Terms & Conditions were not supplied with this prototype.",
-                )
-              }
-            >
+            <Link href="/terms-and-conditions">
               Terms &amp; Conditions
-            </button>
+            </Link>
             <span />
-            <button
-              onClick={() =>
-                notify(
-                  "Privacy Policy content was not supplied with this prototype.",
-                )
-              }
-            >
+            <Link href="/privacy-policy">
               Privacy Policy
-            </button>
+            </Link>
           </div>
           <div>
             <p>

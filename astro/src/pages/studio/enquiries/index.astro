@@ -1,0 +1,66 @@
+---
+import { env } from "cloudflare:workers";
+import { requireAdmin } from "../../../lib/admin-guard";
+import { listEnquiries, KINDS, STATUSES } from "../../../lib/enquiry-admin";
+import { ensureEnquiryTables, type D1Database } from "../../../lib/enquiry-store";
+
+// Outside /_emdash this page must refuse by itself: enquiries hold personal data.
+const refused = requireAdmin(Astro.locals);
+if (refused) return refused;
+const db = (env as unknown as { DB: D1Database }).DB;
+await ensureEnquiryTables(db);
+const { rows, total, page, pages, status, kind } = await listEnquiries(db, Astro.url.searchParams);
+Astro.response.headers.set("Cache-Control", "no-store");
+const link = (changes: Record<string, string | number | undefined>) => {
+  const params = new URLSearchParams();
+  const merged: Record<string, string | number | undefined> = { status, kind, ...changes };
+  for (const [key, value] of Object.entries(merged)) if (value !== undefined && value !== "") params.set(key, String(value));
+  const text = params.toString();
+  return `/studio/enquiries${text ? `?${text}` : ""}`;
+};
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Enquiries</title>
+    <style>
+      body { font: 15px/1.5 system-ui, sans-serif; margin: 2rem; color: #1a1a1a; }
+      table { border-collapse: collapse; width: 100%; }
+      th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid #ddd; vertical-align: top; }
+      nav { margin: 1rem 0; display: flex; gap: 1rem; flex-wrap: wrap; }
+      [aria-current] { font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <h1>Enquiries</h1>
+    <nav aria-label="Filters">
+      <span>Status:</span>
+      <a href={link({ status: undefined, page: undefined })} aria-current={!status ? "true" : undefined}>All</a>
+      {STATUSES.map((value) => <a href={link({ status: value, page: undefined })} aria-current={status === value ? "true" : undefined}>{value}</a>)}
+      <span>Type:</span>
+      <a href={link({ kind: undefined, page: undefined })} aria-current={!kind ? "true" : undefined}>All</a>
+      {KINDS.map((value) => <a href={link({ kind: value, page: undefined })} aria-current={kind === value ? "true" : undefined}>{value}</a>)}
+    </nav>
+    <p>{total} {total === 1 ? "enquiry" : "enquiries"}</p>
+    <table>
+      <thead><tr><th>Received</th><th>Type</th><th>Name</th><th>Email</th><th>Company</th><th>Status</th><th>Email delivery</th><th>Sheet delivery</th></tr></thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr>
+            <td><a href={`/studio/enquiries/${row.id}`}>{row.created_at}</a></td>
+            <td>{row.kind}</td><td>{row.name}</td><td>{row.email}</td><td>{row.company}</td><td>{row.status}</td><td>{row.email_status}</td><td>{row.sheet_status}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    {pages > 1 && (
+      <nav aria-label="Pages">
+        {page > 1 && <a href={link({ page: page - 1 })}>Previous</a>}
+        <span>Page {page} of {pages}</span>
+        {page < pages && <a href={link({ page: page + 1 })}>Next</a>}
+      </nav>
+    )}
+  </body>
+</html>

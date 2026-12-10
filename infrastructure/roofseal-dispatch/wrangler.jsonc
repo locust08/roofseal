@@ -1,0 +1,11 @@
+{
+  "name": "roofseal-dispatch",
+  "main": "./worker.js",
+  "account_id": "e7c515dde995479daacd82ad79dfc3e8",
+  "compatibility_date": "2026-10-23",
+  "workers_dev": true,
+  "preview_urls": false,
+  "routes": [{ "pattern": "roofseal.sites.locus-t.com/*", "zone_id": "505c3ab8007c8a0ef1c1b2b19df4a4f9" }],
+  "observability": { "enabled": true },
+  "dispatch_namespaces": [{ "binding": "SITES", "namespace": "landing-page-production" }]
+}

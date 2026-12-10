@@ -1,0 +1,74 @@
+{
+  "careers": {
+    "title": "Careers at Roofseal",
+    "heading": "",
+    "intro": "",
+    "image": "",
+    "seo_title": "Careers",
+    "seo_description": "Metal roofing, doors and frames manufacturer in Malaysia."
+  },
+  "portfolio": {
+    "title": "{Division} Projects",
+    "heading": "Projects Across Malaysia",
+    "intro": "Explore Roofseal’s {division} projects for residential, commercial and industrial developments across Malaysia.",
+    "image": "",
+    "seo_title": "{Division} Projects",
+    "seo_description": "Metal roofing, doors and frames manufacturer in Malaysia."
+  },
+  "resources": {
+    "title": "Resources",
+    "heading": "Roofseal Resources",
+    "intro": "Browse Roofseal catalogues, material guides and roofing information.",
+    "image": "",
+    "seo_title": "Resources",
+    "seo_description": "Metal roofing, doors and frames manufacturer in Malaysia."
+  },
+  "catalogues": {
+    "title": "Catalogues",
+    "heading": "Explore Our Catalogues",
+    "intro": "Browse Roofseal product catalogues and technical documents. Select a catalogue to open its PDF in a new tab.",
+    "image": "/sites/roofseal/banners/dekstop-banner-catalogue.webp",
+    "seo_title": "Catalogues",
+    "seo_description": "Metal roofing, doors and frames manufacturer in Malaysia."
+  },
+  "blogs": {
+    "title": "Blogs",
+    "heading": "Ideas, Updates & Events",
+    "intro": "Explore roofing articles, company news and event information from Roofseal.",
+    "image": "/sites/roofseal/banners/dekstop-banner-blogs-articles-news-events.webp",
+    "seo_title": "Blogs",
+    "seo_description": "Metal roofing, doors and frames manufacturer in Malaysia."
+  },
+  "articles": {
+    "title": "Articles",
+    "heading": "Articles",
+    "intro": "Explore roofing articles, company news and event information from Roofseal.",
+    "image": "/sites/roofseal/banners/dekstop-banner-blogs-articles-news-events.webp",
+    "seo_title": "Articles",
+    "seo_description": "Metal roofing, doors and frames manufacturer in Malaysia."
+  },
+  "news": {
+    "title": "News",
+    "heading": "News",
+    "intro": "Explore roofing articles, company news and event information from Roofseal.",
+    "image": "/sites/roofseal/banners/dekstop-banner-blogs-articles-news-events.webp",
+    "seo_title": "News",
+    "seo_description": "Metal roofing, doors and frames manufacturer in Malaysia."
+  },
+  "events": {
+    "title": "Events",
+    "heading": "Events",
+    "intro": "Explore roofing articles, company news and event information from Roofseal.",
+    "image": "/sites/roofseal/banners/dekstop-banner-blogs-articles-news-events.webp",
+    "seo_title": "Events",
+    "seo_description": "Metal roofing, doors and frames manufacturer in Malaysia."
+  },
+  "bluescope": {
+    "title": "BlueScope Materials",
+    "heading": "Trusted Colouring and Coating Supplier for Roofing Materials in Malaysia",
+    "intro": "",
+    "image": "/sites/roofseal/banners/dekstop-banner-materials.webp",
+    "seo_title": "BlueScope Materials",
+    "seo_description": "Metal roofing, doors and frames manufacturer in Malaysia."
+  }
+}

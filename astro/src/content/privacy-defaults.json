@@ -1,0 +1,37 @@
+{
+  "seo_title": "Privacy Policy — Draft for Client Review",
+  "seo_description": "Draft Roofseal website privacy policy in English for client review.",
+  "banner_title": "Privacy Policy",
+  "heading": "Privacy Notice",
+  "intro": "This draft describes personal information handled through the Roofseal Resources (M) Sdn Bhd website. It covers website enquiries and quote requests; Roofseal must confirm its wider business practices before approving this notice.",
+  "sections": [
+    {
+      "title": "Information you provide",
+      "paragraphs": "Contact and quote forms collect your name, company, email address, telephone number and message. Depending on the form, they also collect enquiry type, state or location, project type, project location, estimated quantities or requirements, and selected products. Successful submissions store an enquiry reference and the wording and time of your consent.\n\nFields marked with an asterisk and consent are required for online submission. Without them, the form cannot be submitted. Optional project details help explain your requirements. Please avoid sending sensitive personal information or other people’s details without authority."
+    },
+    {
+      "title": "Why information is used",
+      "paragraphs": "The proposed purposes are to respond to your enquiry, understand your project, prepare requested quotations and manage related follow-up. The website also checks submissions to prevent abuse and duplicate enquiries. Enquiry consent should not be treated as a separate subscription to promotional messages."
+    },
+    {
+      "title": "Website storage and security checks",
+      "paragraphs": "Selected quote products are saved in your browser’s local storage so the list remains available when you return. You can remove products or clear this data through your browser settings. Submitted enquiries are saved in the website’s enquiry system.\n\nThe server uses a keyed hash derived from the visitor’s IP address for submission rate limiting when a trusted IP header is configured; otherwise it uses a shared limit. This rate-limit record is separate from the enquiry content."
+    },
+    {
+      "title": "Service providers and embedded content",
+      "paragraphs": "The hosting setup uses Cloudflare infrastructure. BugHerd is used for website feedback and may process feedback, screenshots and browser or page details when its feedback tool is used. The Contact Us page embeds Google Maps; loading the map connects your browser to Google. These providers may process technical information under their own privacy notices.\n\nAutomated enquiry email delivery and Google Sheets synchronisation are currently disabled pending setup. This draft does not describe them as active recipients of enquiries. Roofseal must confirm provider access, processing locations and any transfers outside Malaysia before publication or enabling additional integrations."
+    },
+    {
+      "title": "Retention and handling",
+      "paragraphs": "Retention periods, deletion procedures and access arrangements for enquiries and technical records remain subject to Roofseal’s confirmation for this draft. No fixed retention period is approved here. Contact Roofseal if you have a question about a submitted enquiry or its handling."
+    },
+    {
+      "title": "Your choices and requests",
+      "paragraphs": "You may contact enquiry@roofseal.com.my to request access to or correction of your personal information, withdraw consent, or raise a privacy concern. Identify the enquiry and the request without sending unnecessary personal documents. Withdrawing consent may affect Roofseal’s ability to continue responding to the request. Roofseal should confirm any applicable identity checks and legal requirements when handling your request."
+    },
+    {
+      "title": "Review and changes",
+      "paragraphs": "This English notice is generated draft copy for client review. Roofseal must approve the information and confirm operational details before publication. An approved notice should be updated when the website’s data handling changes."
+    }
+  ]
+}

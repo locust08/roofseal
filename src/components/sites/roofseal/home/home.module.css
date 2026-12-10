@@ -38,40 +38,25 @@
   font-weight: 800;
   margin: 0;
 }
-.heroCopy h1 span {
+.heroCopy h1 span:not([data-blur-word]) {
   color: #ee1d24;
   display: block;
 }
 .heroCards {
   position: absolute;
   top: 170px;
-  left: 50.55%;
-  width: 49.45%;
+  /* Prototype canvas: deck starts at x=970 and spans 900px at 1920px.
+     Use the viewport width so the scrollbar does not shift its anchors. */
+  left: calc(50.520833333vw - 50px);
+  width: min(46.875vw, 900px);
   height: 700px;
-}
-.heroCards > article {
-  position: absolute;
-  width: 88.9%;
-  height: 600px;
-  transition: transform 0.1s ease-out;
-}
-.heroCards > article:hover {
-  transform: translateY(-5px);
 }
 .heroCards img {
   width: 100%;
   height: 100%;
   object-fit: fill;
 }
-.frontCard {
-  left: 0;
-  top: 0;
-}
-.backCard {
-  left: 11.1%;
-  top: 100px;
-}
-.heroCards > article > div {
+.heroCards :is(a, button) > div {
   position: absolute;
   bottom: 30px;
   left: 30px;
@@ -86,7 +71,7 @@
   gap: 20px;
 }
 .backCard > div {
-  opacity: 0.65;
+  opacity: 1;
 }
 .round {
   height: 60px;
@@ -101,11 +86,12 @@
   flex-shrink: 0;
 }
 .credentials {
+  --fade-distance: 56px;
   position: absolute;
   left: -50px;
   top: 732px;
   display: flex;
-  width: 800px;
+  width: min(800px, 48%);
   gap: 25px;
 }
 .credentials > div {
@@ -181,7 +167,7 @@
   padding-bottom: 50px;
   align-items: center;
 }
-.intro > .manufacturingVideo {
+.intro > img {
   width: 100%;
   height: 620px;
   object-fit: fill;
@@ -311,13 +297,18 @@
   background: white;
   padding: 20px;
 }
-.productPopup section > img {
+.hotspotArtwork {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   height: 200px;
-  object-fit: contain;
   background: #f5f5f5;
   margin-bottom: 20px;
 }
+.hotspotArtwork > img:first-child { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover; }
+.hotspotArtwork > .hotspotBrand { position: absolute; top: 8px; right: 8px; width: 42%; height: auto; }
+.frameArtwork { display: grid; grid-template-columns: 1.5fr 1fr; grid-template-rows: minmax(0, 1fr); align-items: start; background: white; }
+.frameArtwork > .hotspotBrand { position: static; width: 100%; max-height: calc(100% - 16px); object-fit: contain; margin-top: 8px; }
 .divisions {
   height: 1000px;
   position: relative;
@@ -357,7 +348,7 @@
   position: relative;
   display: block;
   aspect-ratio: 885/634;
-  transition: transform 0.1s ease-out;
+  transition: transform 1.2s cubic-bezier(.22,.61,.36,1), filter 1.2s ease, z-index 0s .6s;
 }
 .divisionCard:hover {
   transform: translateY(-5px);
@@ -417,7 +408,7 @@
   max-width: 1030px;
   margin: auto;
 }
-.projects h2 > span {
+.projects h2 > span:not([data-blur-word]) {
   color: #ee1d24;
 }
 .tabs {
@@ -494,11 +485,7 @@
   right: -28px;
 }
 @media (max-width: 1500px) {
-  .heroCards > article {
-    height: auto;
-    aspect-ratio: 4/3;
-  }
-  .heroCards > article > div {
+  .heroCards :is(a, button) > div {
     font-size: 24px;
   }
   .heroCards {
@@ -518,7 +505,7 @@
   .intro > div {
     padding-right: 0;
   }
-  .intro > .manufacturingVideo {
+  .intro > img {
     height: auto;
   }
   .divisionCard h2 {
@@ -580,7 +567,7 @@
     padding-top: 60px;
     padding-bottom: 60px;
   }
-  .intro > .manufacturingVideo {
+  .intro > img {
     max-height: 600px;
     object-fit: contain;
   }
@@ -594,7 +581,7 @@
   .productPopup {
     width: 240px;
   }
-  .productPopup section > img {
+  .hotspotArtwork {
     height: 120px;
   }
   .buildingImage {
@@ -678,14 +665,11 @@
     top: 350px;
     height: 370px;
   }
-  .heroCards > article > div {
+  .heroCards :is(a, button) > div {
     font-size: 17px;
     left: 15px;
     right: 15px;
     bottom: 20px;
-  }
-  .backCard {
-    top: 70px;
   }
   .heroCards .round {
     width: 35px;
@@ -745,7 +729,7 @@
   .productPopup > section {
     padding: 10px;
   }
-  .productPopup section > img {
+  .hotspotArtwork {
     height: 70px;
     margin-bottom: 10px;
   }
@@ -814,7 +798,6 @@
 }
 
 /* Exact Figma variants replace the default artwork and expose authored copy. */
-.heroCards > article:hover,
 .divisionCard:hover,
 .brands :is(a, button):hover {
   transform: none;
@@ -1032,57 +1015,135 @@
   text-transform: uppercase;
 }
 
-/* Separate frame swapping from the independent division navigation link. */
-.heroCards > article {
-  transition:
-    left 0.4s ease,
-    top 0.4s ease;
+/* BugHerd #3: every brand description stays inside its card at every width. */
+.brandHover > section {
+  top: 8%;
+  bottom: 8%;
+  transform: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding-right: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
 }
-.frontCard {
-  z-index: 2;
+.aboutLink {
+  display: inline-flex;
+  gap: 15px;
+  align-items: center;
+  margin-top: 24px;
+  padding: 15px 25px;
+  background: #ee1d24;
+  color: #fff;
+  text-transform: uppercase;
+  font-weight: 700;
 }
-.backCard {
-  z-index: 1;
-}
-.panelSwap {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.heroCards > article > div {
-  pointer-events: none;
-}
-.heroCards > article > div > a {
-  pointer-events: auto;
-  border-radius: 50%;
-}
-.panelSwap:focus-visible,
-.heroCards > article > div > a:focus-visible {
-  outline: 3px solid #fff;
-  outline-offset: 4px;
-}
-.manufacturingVideo {
-  clip-path: polygon(
-    40px 0,
-    100% 0,
-    100% calc(100% - 40px),
-    calc(100% - 40px) 100%,
-    0 100%,
-    0 40px
-  );
-  object-fit: cover !important;
-  aspect-ratio: 910 / 620;
-}
-.hotspotImagePlaceholder {
-  width: 100%;
-  height: 160px;
-  background: #f5f5f5;
-  margin-bottom: 20px;
-}
+.intro strong { color: #ee1d24; }
 @media (max-width: 600px) {
-  .hotspotImagePlaceholder {
-    height: 70px;
-    margin-bottom: 10px;
+  .brandHover > section {
+    top: auto;
+    bottom: auto;
+    max-height: 100%;
   }
 }
+.viewProjects { display: flex; justify-content: center; align-items: center; gap: 15px; margin: 30px auto; color: #ee1d24; font-weight: 700; text-transform: uppercase; }
+.projects { height: auto; padding-bottom: 50px; }
+.projectGrid article > img { object-fit: cover; }
+.projectGrid article > div { height: auto; min-height: 135px; }
+
+/* Full React Bits 3D engine owns slot transforms; preserve the original artwork. */
+.heroCards { isolation: isolate; }
+.heroCards > :global(.roofseal-card-swap) { position: absolute; inset: 0; }
+.heroCards .heroDivisionCard { position: relative; display: block; width: 100%; height: 100%; }
+.frontCard > div { opacity: 1; }
+.heroCards :is(a,button) > div { transition: opacity 1.2s ease; }
+.heroCards a:focus-visible { outline: 3px solid var(--red); outline-offset: 5px; }
+.manufacturingVideo { width: 100%; height: 620px; object-fit: cover; background: #181818; align-self: start; }
+
+@media (max-width: 1500px) { .manufacturingVideo { height: auto; aspect-ratio: 910/620; } }
+@media (max-width: 1100px) {
+  .hero { height: auto; min-height: 0; padding: 130px 0 65px; }
+  .heroInner { height: auto; display: flex; flex-direction: column; gap: 48px; padding-top: 0; }
+  .heroCopy { position: relative; top: auto; left: auto; width: 100%; }
+  .heroCopy h1 { font-size: clamp(58px,8.5vw,90px); max-width: 850px; }
+  .heroCards { position: relative; top: auto; left: auto; width: min(650px,100%); height: auto; aspect-ratio: 650/550; }
+  .credentials { position: relative; top: auto; left: auto; width: 100%; gap: 0; }
+  .credentials > div { min-width: 0; padding: 0 18px; }
+  .intro { grid-template-columns: 1fr; gap: 35px; padding-top: 60px; padding-bottom: 60px; }
+  .intro > div { padding-right: 0; }
+  .manufacturingVideo { max-height: 600px; object-fit: contain; }
+}
+@media (max-width: 600px) {
+  .hero { padding: 110px 0 50px; }
+  .heroInner { gap: 35px; }
+  .heroCards { aspect-ratio: 350/310; }
+  .credentials > div { padding: 0 8px; }
+  .productPopup { position: relative; top: auto; left: auto; width: calc(100% - 40px); margin: 20px auto 0; }
+  .buildingImage:has(.productPopup) { margin-bottom: 245px; }
+  .productPopup { transform: translateY(calc(100vw * 800 / 1240)); }
+  .hotspotArtwork { height: 110px; }
+  .productPopup > div { font-size: 15px; }
+  .hotspot { width: 24px; height: 24px; transform: translate(-12%, -12%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroCards :is(a,button) > div { transition: none; }
+}
+
+/* Keep labels readable; desktop arrows scale with the prototype artwork. */
+.heroCards { --hero-label-size: 30px; --hero-arrow-size: 60px; }
+.heroCards .heroDivisionCard {
+  --hero-arrow-render-size: var(--hero-arrow-size);
+  --hero-arrow-icon-size: 24px;
+}
+.heroCards .heroDivisionCard > div {
+  font-size: calc(var(--hero-label-size) / var(--swap-scale, 1));
+  /* Prototype: the 60px arrow is centred 60px from the right/bottom
+     of the 800x600 artwork; keep that anchor as the 3D deck scales. */
+  left: 3.75%;
+  right: calc(7.5% - var(--hero-arrow-render-size) / 2);
+  bottom: 10%;
+  transform: translateY(50%);
+  gap: calc(20px / var(--swap-scale, 1));
+}
+.heroCards .heroDivisionCard .round {
+  width: var(--hero-arrow-render-size);
+  height: var(--hero-arrow-render-size);
+  font-size: var(--hero-arrow-icon-size);
+}
+@media(max-width:1500px) { .heroCards { --hero-label-size: 24px; } }
+@media(max-width:1100px) {
+  .heroCards { --hero-arrow-size: 45px; }
+  .heroCards .heroDivisionCard {
+    --hero-arrow-render-size: calc(var(--hero-arrow-size) / var(--swap-scale, 1));
+    --hero-arrow-icon-size: calc(24px / var(--swap-scale, 1));
+  }
+}
+@media(max-width:600px) { .heroCards { --hero-label-size: 17px; --hero-arrow-size: 35px; } }
+
+/* The stack shade dims photography only; keep card labels and arrows readable. */
+.heroCards .heroDivisionCard > div { z-index: 4; }
+
+/* Keep the Figma caption anchor relative to the artwork as the deck scales.
+   Cut the photograph and its depth shade, leaving the arrow above the notch. */
+.heroCards :global(.roofseal-card-swap-slot) {
+  overflow: visible;
+}
+.heroCards .heroDivisionCard > img,
+.heroCards :global(.roofseal-card-swap-shade) {
+  /* Both prototype cards have this identical alpha outline. The replacement
+     Doors photograph must inherit it too, so its arrow meets the same notch. */
+  mask-image: url('/sites/roofseal/shared/ebd2ecd63c09808f-a64e9.png');
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+
+/* #88: match both diagonal corners in the supplied video reference. */
+.manufacturingVideo {
+  --video-corner: clamp(22px, 3.2vw, 50px);
+  clip-path: polygon(var(--video-corner) 0, 100% 0, 100% calc(100% - var(--video-corner)), calc(100% - var(--video-corner)) 100%, 0 100%, 0 var(--video-corner));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .productPopup { animation: hotspot-entry 850ms cubic-bezier(.22,.61,.36,1) both; }
+}
+@keyframes hotspot-entry { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }

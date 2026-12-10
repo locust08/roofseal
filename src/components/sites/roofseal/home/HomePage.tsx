@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { BlurHeading } from "@/components/sites/roofseal/shared/BlurHeading";
+import { useState, useRef, type ReactNode } from "react";
 import { useQuote } from "../shared/site-shell";
 
 import Link from "next/link";
@@ -10,6 +11,10 @@ import { asset } from "../shared/assets";
 import { Cta, Icon, SectionTitle } from "../shared/ui";
 
 import s from "./home.module.css";
+import { CardSwap, type CardSwapHandle } from "./motion/CardSwap";
+import type { BuildingHotspot } from "./building-hotspots";
+import { CompanyIntroduction, CompanyDetails } from "../shared/company-copy";
+import { portfolioDivisions } from "../portfolio/projects";
 
 const a = (node: string, v: string) => asset(node, v);
 
@@ -58,7 +63,8 @@ function RoundArrow() {
 }
 
 function Hero() {
-  const [doorsInFront, setDoorsInFront] = useState(false);
+  const [front, setFront] = useState(0);
+  const swap = useRef<CardSwapHandle>(null);
   return (
     <section className={s.hero}>
       <img
@@ -67,48 +73,34 @@ function Hero() {
         alt=""
       />
       <div className={`wide ${s.heroInner}`}>
-        <div className={s.heroCopy}>
+        <div className={s.heroCopy} data-fade>
           <p>Welcome to Roofseal</p>
-          <h1>
+          <BlurHeading as="h1">
             Building <span>Lasting Value</span>
-          </h1>
+          </BlurHeading>
         </div>
         <div className={s.heroCards}>
-          {[
-            {
-              title: "Doors & Frames Division",
-              image: "imgSubtract",
-              href: "/doors-frames-division",
-              front: doorsInFront,
-            },
-            {
-              title: "Metal Roofing Division",
-              image: "imgSubtract1",
-              href: divisionHref,
-              front: !doorsInFront,
-            },
-          ].map((card) => (
-            <article
-              key={card.title}
-              className={card.front ? s.frontCard : s.backCard}
+          <CardSwap ref={swap} width={800} height={600} cardDistance={100} verticalDistance={-100} padding={0} preserveCardSize
+            depth={100} skewAmount={0} visibleCards={2} autoplay={false} speed={0.65} bounce={0.25}
+            parallax={0} hoverSpread={0} dim={0.8} cardRadius={0} intro={false} onChange={setFront}>
+            {[
+              { label: "Metal Roofing Division", href: divisionHref, image: a("28585:5690", "imgSubtract1") },
+              { label: "Doors & Frames Division", href: "/doors-frames-division", image: "/sites/roofseal/home/hero-doors-frames.webp" },
+            ].map((card, index) => <Link
+              key={card.href}
+              href={card.href}
+              draggable={false}
+              className={`${s.heroDivisionCard} ${index === 0 ? s.metalHeroCard : ""} ${front === index ? s.frontCard : s.backCard}`}
+              role={front === index ? undefined : "button"}
+              aria-label={front === index ? card.label : `Show ${card.label} card`}
+              onKeyDown={(event) => {
+                if (front !== index && event.key === " ") { event.preventDefault(); swap.current?.next(); }
+              }}
             >
-              <button
-                type="button"
-                className={s.panelSwap}
-                aria-label={`Swap division panels: ${card.title}`}
-                aria-pressed={card.front}
-                onClick={() => setDoorsInFront((value) => !value)}
-              >
-                <img src={a("28585:5690", card.image)} alt={card.title} />
-              </button>
-              <div>
-                <span>{card.title}</span>
-                <Link href={card.href} aria-label={`Explore ${card.title}`}>
-                  <RoundArrow />
-                </Link>
-              </div>
-            </article>
-          ))}
+              <img src={card.image} alt="" draggable={false} />
+              <div>{card.label}<RoundArrow /></div>
+            </Link>)}
+          </CardSwap>
         </div>
         <div className={s.credentials}>
           {[
@@ -130,7 +122,7 @@ function Hero() {
             ],
             ["imgColor2", <>Excellent Manufacturing Practice</>],
           ].map(([image, label], i) => (
-            <div key={i}>
+            <div data-fade data-fade-sequence={i} key={i}>
               <span className={s.credentialIcon}>
                 <img src={a("28585:5690", String(image))} alt="" />
               </span>
@@ -144,114 +136,44 @@ function Hero() {
 }
 
 function Intro() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    const playSilently = () => {
-      video.defaultMuted = true;
-      video.muted = true;
-      if (document.visibilityState === "visible" && video.paused) {
-        void video.play().catch(() => {
-          // Retry when ready, visible, or after browser-required user activation.
-        });
-      }
-    };
-    video.addEventListener("canplay", playSilently);
-    document.addEventListener("visibilitychange", playSilently);
-    document.addEventListener("pointerdown", playSilently, { passive: true });
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) playSilently();
-    });
-    observer.observe(video);
-    playSilently();
-    return () => {
-      observer.disconnect();
-      video.removeEventListener("canplay", playSilently);
-      document.removeEventListener("visibilitychange", playSilently);
-      document.removeEventListener("pointerdown", playSilently);
-    };
-  }, []);
-
+  const [expanded, setExpanded] = useState(false);
   return (
     <section className={`wide ${s.intro}`}>
       <video
-        ref={videoRef}
         className={s.manufacturingVideo}
-        src="/sites/roofseal/shared/manufacturing.mp4"
+        controls muted playsInline preload="metadata"
         poster={a("28318:3279", "imgSubtract")}
-        aria-label="Roofseal manufacturing facility"
-        autoPlay
-        muted
-        playsInline
-        loop
-        preload="metadata"
-      />
+        aria-label="Roofseal metal roofing manufacturing process"
+      >
+        <source src="/sites/roofseal/video/roofseal-manufacturing.mp4" type="video/mp4" />
+        Your browser does not support this video. <a href="/sites/roofseal/video/roofseal-manufacturing.mp4">Download the manufacturing video</a>.
+      </video>
       <div>
-        <h2>Best Metal Roofing, Doors &amp; Frames Manufacturer in Malaysia</h2>
-        <p>
-          Since its establishment in 1990, Roofseal Malaysia has grown from a
-          metal roofing subcontractor into an established manufacturer and
-          supplier serving Malaysia’s construction industry. Today, our business
-          is built around two core divisions: the <b>Metal Roofing Division</b>{" "}
-          and the <b>Doors &amp; Frames Division</b>. We manufacture and supply{" "}
-          <b>sheet metal</b> roofing systems, roof insulation solutions, roof
-          components, structural products, metal door frames, and fire-rated
-          doors for residential, commercial, and industrial applications.
-        </p>
-        <p>
-          Backed by more than three decades of experience, quality coated steel
-          materials supplied by NS BlueScope Malaysia, and a skilled workforce,
-          Roofseal has built a strong reputation as one of{" "}
-          <b>Malaysia’s leading metal roof suppliers</b> while continuing to
-          expand its expertise in doors and frames. From complete{" "}
-          <b>roofing systems</b> to a dependable <b>home insulation solution</b>
-          , our focus is to deliver practical, durable, and reliable building
-          products that meet the needs of modern construction projects across
-          Malaysia.
-        </p>
-        <Link className={s.learn} href="/about">
-          Learn More <Icon name="chevron-down" />
-        </Link>
+        <BlurHeading>Best Metal Roofing, Doors &amp; Frames Manufacturer in Malaysia</BlurHeading>
+        <CompanyIntroduction />
+        {expanded && <div id="home-company-details"><CompanyDetails home /></div>}
+        <button className={s.learn} aria-expanded={expanded} aria-controls="home-company-details" onClick={() => setExpanded(!expanded)}>
+          {expanded ? "Read Less" : "Read More"} <Icon name={expanded ? "arrow-up" : "chevron-down"} />
+        </button>
+        {expanded && <Link className={s.aboutLink} href="/about">Learn About Us <Icon name="arrow-right" /></Link>}
       </div>
     </section>
   );
 }
 
-const points = [
-  { x: 514, y: 94, name: "Glass Wool", href: "/glasswool" },
-  { x: 620, y: 94, name: "Aluminium Foil", href: "/aluminium-foil" },
-  {
-    x: 726,
-    y: 94,
-    name: "Wire Netting",
-    href: "/products/hexagonal-galvanised-wire-netting",
-  },
-  { x: 778, y: 134, name: "Batten", href: "/structural" },
-  { x: 864, y: 436, name: "C Section", href: "/structural" },
-  { x: 966, y: 436, name: "Shingles Roof", href: "/shingles-roof-system" },
-  { x: 687, y: 163, name: "Gutter", href: "/gutter-system" },
-  {
-    x: 645,
-    y: 317,
-    name: "Metal Door Frame",
-    href: "/products/sealframe-customisable-metal-door-frames",
-  },
-  { x: 554, y: 456, name: "Skylight Roofing Sheet", href: "/skylights" },
-  { x: 463, y: 264, name: "Metal Roofing", href: "/metal-roof-system" },
-  {
-    x: 386,
-    y: 134,
-    name: "Corrosion Resistant Roof Fasteners",
-    href: "/fasteners",
-  },
-] as const;
-
-function Building() {
-  const [selected, setSelected] = useState<number | null>(null);
+function Building({ hotspots }: { hotspots: BuildingHotspot[] }) {
+  const [selected, setSelected] = useState<number | null>(() => {
+    const index = hotspots.findIndex((point) => point.label === "Metal Roof System");
+    return index < 0 ? null : index;
+  });
+  const triggers = useRef<(HTMLButtonElement | null)[]>([]);
+  const active = selected === null ? undefined : hotspots[selected];
+  function closePopup() {
+    setSelected(null);
+    if (selected !== null) triggers.current[selected]?.focus();
+  }
   return (
-    <section className={s.building}>
+    <section className={s.building} onKeyDown={(event) => { if (event.key === "Escape" && active) closePopup(); }}>
       <img
         className={s.topEdge}
         src={a("28318:3214", "imgSectionBackground")}
@@ -277,40 +199,28 @@ function Building() {
             alt="Cutaway of a building showing Roofseal roofing and door systems"
           />
         </div>
-        {points.map(({ x, y, name }, i) => (
+        {hotspots.map((point, i) => (
           <button
-            key={i}
+            key={point.label}
+            ref={(element) => { triggers.current[i] = element; }}
             className={`${s.hotspot} ${selected === i ? s.selected : ""}`}
-            style={{ left: `${(x / 1240) * 100}%`, top: `${(y / 800) * 100}%` }}
+            style={{ left: `${(point.x / 1240) * 100}%`, top: `${(point.y / 800) * 100}%` }}
             onClick={() => setSelected(selected === i ? null : i)}
-            aria-label={`View ${name}`}
+            aria-label={`View ${point.label}`}
+            title={point.label}
             aria-expanded={selected === i}
-            aria-controls="homepage-product-popup"
-          >
-            <span />
-          </button>
+            aria-controls={selected === i ? "building-product-information" : undefined}
+          ><span /></button>
         ))}
-        {selected !== null && (
-          <div
-            className={s.productPopup}
-            id="homepage-product-popup"
-            role="region"
-            aria-label={points[selected].name}
-          >
-            <div>
-              <strong>{points[selected].name}</strong>
-              <button
-                aria-label="Close product information"
-                onClick={() => setSelected(null)}
-              >
-                <Icon name="close" />
-              </button>
-            </div>
+        {active && (
+          <div key={active.label} className={s.productPopup} id="building-product-information" role="region" aria-label={active.label}>
+            <div><strong>{active.label}</strong><button aria-label="Close product information" onClick={closePopup}><Icon name="close" /></button></div>
             <section>
-              <div className={s.hotspotImagePlaceholder} aria-hidden="true" />
-              <Link href={points[selected].href} className={s.learn}>
-                Learn More <Icon name="chevron-right" />
-              </Link>
+              <div className={`${s.hotspotArtwork} ${active.brand === "sealframe" ? s.frameArtwork : ""}`}>
+                <img src={active.image} alt={active.label} />
+                {active.brand && <img className={s.hotspotBrand} src={`/sites/roofseal/hotspots/${active.brand}-logo.webp`} alt="" />}
+              </div>
+              <Link href={active.href} className={s.learn} aria-label={`Learn more about ${active.label}`}>Learn More <Icon name="chevron-right" /></Link>
             </section>
           </div>
         )}
@@ -374,7 +284,7 @@ function Divisions() {
               />
               <div>
                 <section>
-                  <h2>{card.title}</h2>
+                  <BlurHeading>{card.title}</BlurHeading>
                   <p>{card.description}</p>
                 </section>
                 <RoundArrow />
@@ -426,7 +336,7 @@ const brands = [
 function Brands() {
   return (
     <section className={`wide ${s.brands}`}>
-      <h2>Our Brands</h2>
+      <BlurHeading>Our Brands</BlurHeading>
       <div>
         {brands.map((card) => (
           <Destination key={card.name} label={card.name}>
@@ -448,27 +358,11 @@ function Brands() {
   );
 }
 
-const projects = [
-  {
-    image: "imgSubtract",
-    title: "Adelia 2 Apartment",
-    location: "Bangi Avenue, Kajang",
-  },
-  {
-    image: "imgSubtract2",
-    title: "Idaman Abadi Condominium",
-    location: "Tropicana Heights Kajang",
-  },
-  {
-    image: "imgSubtract3",
-    title: "Pavilion Damansara Heights",
-    location: "Damansara Heights, Kuala Lumpur",
-  },
-];
-
 function Projects() {
   const [tab, setTab] = useState(0);
   const [offset, setOffset] = useState(0);
+  const division = portfolioDivisions[tab];
+  const projects = division.projects;
   return (
     <section className={s.projects} id="projects">
       <SectionTitle description="With experience in commercial, residential, industrial, private, and government projects, Roofseal has supported a wide range of roofing, metal doors, frames, and building needs across Malaysia.">
@@ -490,26 +384,20 @@ function Projects() {
           </button>
         ))}
       </div>
-      {tab === 1 && (
-        <p className={s.projectNotice} role="status">
-          The supplied prototype does not include Metal Doors &amp; Frame
-          project content. Showing the available project references.
-        </p>
-      )}
       <div className={s.projectCarousel}>
         <button
           className={`${s.carouselArrow} ${s.previous}`}
           aria-label="Previous projects"
-          onClick={() => setOffset((offset + 2) % 3)}
+          onClick={() => setOffset((offset + projects.length - 1) % projects.length)}
         >
           <Icon name="chevron-left" />
         </button>
         <div className={s.projectGrid}>
-          {projects.map((_, i) => {
+          {projects.slice(0, 3).map((_, i) => {
             const p = projects[(i + offset) % projects.length];
             return (
-              <article key={p.title}>
-                <img src={a("28318:3075", p.image)} alt={p.title} />
+              <article data-fade key={p.title}>
+                <img src={p.image} alt={p.title} />
                 <div
                   style={{
                     backgroundImage: `url(${a("28318:3075", "imgSubtract1")})`,
@@ -525,21 +413,22 @@ function Projects() {
         <button
           className={`${s.carouselArrow} ${s.next}`}
           aria-label="Next projects"
-          onClick={() => setOffset((offset + 1) % 3)}
+          onClick={() => setOffset((offset + 1) % projects.length)}
         >
           <Icon name="chevron-right" />
         </button>
       </div>
+      <Link className={s.viewProjects} href={`/portfolio/${division.slug}`}>View All {division.title} Projects <Icon name="arrow-right" /></Link>
     </section>
   );
 }
 
-export function HomePage() {
+export function HomePage({ hotspots }: { hotspots: BuildingHotspot[] }) {
   return (
     <main>
       <Hero />
       <Intro />
-      <Building />
+      <Building hotspots={hotspots} />
       <Divisions />
       <Brands />
       <Projects />

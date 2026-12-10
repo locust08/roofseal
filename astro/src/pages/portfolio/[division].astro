@@ -1,0 +1,30 @@
+---
+// Base comes first: it imports the global styles, which component styles must override.
+import Base from "../../layouts/Base.astro";
+import { PortfolioRoot } from "../../components/portfolio/PortfolioRoot";
+import { forDivision, loadBanner } from "../../content/banners";
+import { loadProjects, portfolioDivisions } from "../../content/projects";
+import { loadSite } from "../../content/site";
+
+const [site, banner, divisions] = await Promise.all([loadSite(), loadBanner("portfolio"), loadProjects()]);
+const division = divisions.find((item) => item.slug === Astro.params.division);
+if (!division) return new Response(null, { status: 404 });
+// Finished banner artwork per division; an image on the banner entry replaces it.
+const artwork: Record<string, string> = { "metal-roof": "/sites/roofseal/banners/portfolio-metal-roof.webp", "metal-doors-frames": "/sites/roofseal/banners/portfolio-doors-frames.webp" };
+const { content } = banner;
+const fill = (value: string) => forDivision(value, division.title);
+---
+<Base title={fill(content.seo_title)} description={content.seo_description}>
+  <PortfolioRoot
+    client:load
+    site={site}
+    pathname={Astro.url.pathname}
+    division={division}
+    divisions={portfolioDivisions.map(({ slug, title }) => ({ slug, title }))}
+    banner={banner}
+    bannerImage={content.image || artwork[division.slug]}
+    title={fill(content.title)}
+    heading={content.heading}
+    intro={fill(content.intro)}
+  />
+</Base>

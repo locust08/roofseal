@@ -143,7 +143,6 @@ a:focus-visible {
   justify-content: flex-start;
   gap: 20px;
   padding: 15px 20px 15px 30px;
-  min-width: 0;
   background: var(--red);
   transition:
     background 0.3s ease-out,
@@ -200,7 +199,6 @@ a:focus-visible {
 }
 .quote-button {
   width: 205px;
-  position: relative;
 }
 .newsletter .diagonal-button {
   width: 165px;
@@ -240,16 +238,21 @@ a:focus-visible {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(15px);
   border-bottom: 1px solid #b7c3c099;
 }
+/* Keep the header glass on a sibling layer. A filter on the header itself
+   creates a backdrop root and prevents its dropdown from blurring the hero. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(15px);
+}
 .site-header.home-header {
-  position: sticky;
   margin-bottom: -90px;
-  top: 0;
-  left: 0;
-  right: 0;
 }
 .header-inner {
   height: 100%;
@@ -276,7 +279,8 @@ a:focus-visible {
   margin-left: auto;
 }
 .main-nav > a,
-.main-nav > button {
+.main-nav > button,
+.main-nav > .portfolio-nav > button {
   font-size: 16px;
   font-weight: 700;
   text-transform: uppercase;
@@ -299,15 +303,6 @@ a:focus-visible {
   border-radius: 20px;
   font-size: 12px;
   letter-spacing: 0;
-  position: absolute;
-  top: -7px;
-  right: -5px;
-  min-width: 20px;
-  height: 20px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--red);
-  line-height: 1;
 }
 .mobile-toggle {
   display: none;
@@ -444,7 +439,7 @@ a:focus-visible {
 .banner-back .icon-solid {
   color: var(--red);
 }
-.page-banner h1 {
+.page-banner :is(h1,h2) {
   position: absolute;
   bottom: 70px;
   left: 0;
@@ -459,6 +454,8 @@ a:focus-visible {
   clip-path: polygon(0 100%, 100% 0, 100% 100%);
 }
 .roof-cta {
+  --cta-background-top: 15px;
+  --cta-cut-height: 50px;
   height: 640px;
   position: relative;
   isolation: isolate;
@@ -467,24 +464,24 @@ a:focus-visible {
 }
 .cta-background {
   position: absolute;
-  top: 15px;
+  top: var(--cta-background-top);
   width: 100%;
-  height: 625px;
+  height: calc(100% - var(--cta-background-top));
   object-fit: cover;
   object-position: bottom;
   z-index: -1;
 }
 .cta-top {
   position: absolute;
-  top: 15px;
+  top: var(--cta-background-top);
   width: 100%;
-  height: 50px;
+  height: var(--cta-cut-height);
 }
 .cta-bottom {
   position: absolute;
   bottom: 0;
   width: 100%;
-  height: 50px;
+  height: var(--cta-cut-height);
   transform: rotate(180deg);
 }
 .cta-copy {
@@ -690,7 +687,8 @@ a:focus-visible {
   height: 26px;
   border-left: 1px solid white;
 }
-.legal-links button {
+.legal-links button,
+.legal-links a {
   padding: 0;
   color: #f8f8f8;
 }
@@ -786,6 +784,21 @@ a:focus-visible {
   color: var(--red);
   font-size: 14px;
 }
+.enquiry-form fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.enquiry-form label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 18px; }
+.enquiry-form label > span { font-weight: 400; }
+.enquiry-form input:not([type="checkbox"]), .enquiry-form textarea {
+  display: block; width: 100%; margin-top: 7px; padding: 12px;
+  border: 1px solid #c8c8c8; border-radius: 0; background: white; color: var(--black);
+  font: inherit; font-size: 16px;
+}
+.enquiry-form textarea { resize: vertical; }
+.enquiry-form .enquiry-consent { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; }
+.enquiry-consent input { flex-shrink: 0; width: 18px; height: 18px; margin-top: 2px; }
+.enquiry-form .enquiry-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.enquiry-form .enquiry-error { color: var(--red); font-size: 14px; }
+.enquiry-form fieldset:disabled { opacity: .65; }
+.enquiry-success strong { overflow-wrap: anywhere; }
 @media (max-width: 1650px) {
   .main-nav {
     gap: 24px;
@@ -794,7 +807,8 @@ a:focus-visible {
     width: 260px;
   }
   .main-nav > a,
-  .main-nav > button {
+  .main-nav > button,
+.main-nav > .portfolio-nav > button {
     font-size: 14px;
   }
   .footer-columns {
@@ -819,7 +833,8 @@ a:focus-visible {
     gap: 16px;
   }
   .main-nav > a,
-  .main-nav > button {
+  .main-nav > button,
+.main-nav > .portfolio-nav > button {
     font-size: 12px;
   }
   .header-inner {
@@ -857,7 +872,6 @@ a:focus-visible {
   .site-header {
     height: 80px;
   }
-  .site-header.home-header { margin-bottom: -80px; }
   .main-nav {
     display: none;
   }
@@ -885,7 +899,8 @@ a:focus-visible {
     box-shadow: 0 10px 20px #0002;
   }
   .main-nav.mobile-open > a,
-  .main-nav.mobile-open > button {
+  .main-nav.mobile-open > button,
+  .main-nav.mobile-open > .portfolio-nav > button {
     font-size: 16px;
   }
   .mega-menu {
@@ -909,7 +924,7 @@ a:focus-visible {
   .page-banner {
     height: 400px;
   }
-  .page-banner h1 {
+  .page-banner :is(h1,h2) {
     font-size: 48px;
   }
   .cta-copy h2 {
@@ -951,7 +966,6 @@ a:focus-visible {
   .site-header {
     height: 72px;
   }
-  .site-header.home-header { margin-bottom: -72px; }
   .header-inner {
     gap: 12px;
   }
@@ -992,7 +1006,7 @@ a:focus-visible {
   .page-banner {
     height: 280px;
   }
-  .page-banner h1 {
+  .page-banner :is(h1,h2) {
     font-size: 36px;
     bottom: 50px;
   }
@@ -1006,12 +1020,10 @@ a:focus-visible {
     margin-top: 15px;
   }
   .roof-cta {
+    --cta-background-top: 0px;
+    --cta-cut-height: 25px;
     height: auto;
     min-height: 570px;
-  }
-  .cta-background {
-    height: 100%;
-    top: 0;
   }
   .cta-copy {
     width: calc(100% - 40px);
@@ -1026,10 +1038,6 @@ a:focus-visible {
     font-size: 16px;
     line-height: 24px;
     margin: 0;
-  }
-  .cta-top,
-  .cta-bottom {
-    height: 25px;
   }
   .cta-decor {
     transform: scale(0.6);
@@ -1188,67 +1196,71 @@ a:focus-visible {
     gap: 12px;
   }
 }
-.quote-page {
-  padding-block: 60px 90px;
+
+.cms-preview { padding: 10px 24px; background: #181818; color: white; text-align: center; }
+.cms-preview a { text-decoration: underline; margin-left: 16px; }
+
+/* Portfolio navigation follows the existing header styles. */
+.portfolio-nav { position: relative; }
+.portfolio-nav > button { display: flex; align-items: center; gap: 8px; font: inherit; font-weight: 700; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
+.portfolio-nav > button:hover { color: #ee1d24; }
+.portfolio-nav > nav { position: absolute; top: calc(100% + 20px); left: 0; width: 260px; padding: 10px; background: #fff; color: #181818; box-shadow: 0 8px 24px #0002; z-index: 101; }
+.portfolio-nav > nav a { display: block; padding: 14px; font-size: 15px; font-weight: 600; }
+.portfolio-nav > nav a:hover, .portfolio-nav > nav a:focus-visible { background: #f5f5f5; color: #ee1d24; }
+@media (max-width: 1150px) {
+  .main-nav.mobile-open > .portfolio-nav { width: 100%; }
+  .portfolio-nav > button { width: 100%; padding: 15px 0; }
+  .portfolio-nav > nav { position: static; width: 100%; margin-top: 10px; box-shadow: none; padding: 0 15px; border-left: 2px solid #ee1d24; }
 }
-.quote-page h1 {
-  margin-bottom: 40px;
-}
-.quote-page h2 {
-  margin-bottom: 20px;
-}
-.quote-table {
-  margin-bottom: 60px;
-}
-.quote-row {
-  display: flex;
-  gap: 30px;
-  align-items: center;
-  padding: 25px 0;
-  border-bottom: 1px solid #b7c3c0;
-}
-.quote-row > a {
-  flex: 1;
-  font-weight: 700;
-}
-.quote-row input {
-  width: 75px;
-  margin-left: 15px;
-  padding: 8px;
-  border: 1px solid #b7c3c0;
-}
-.quote-row button {
-  color: var(--red);
-}
-.inquiry-form {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 25px;
-  margin-top: 30px;
-}
-.inquiry-form label {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.inquiry-form input,
-.inquiry-form textarea {
-  padding: 14px;
-  border: 1px solid #b7c3c0;
-  border-radius: 0;
-  font: inherit;
-}
-.inquiry-message {
-  grid-column: 1/-1;
-}
-@media (max-width: 650px) {
-  .inquiry-form {
-    grid-template-columns: 1fr;
+
+/* Dedicated contact and quotation pages: shared accessible form controls. */
+.enquiry-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+.enquiry-full { grid-column: 1 / -1; }
+.enquiry-form select { display: block; width: 100%; margin-top: 7px; padding: 12px; border: 1px solid #c8c8c8; border-radius: 0; background: white; color: var(--black); font: inherit; font-size: 16px; }
+.enquiry-form :is(input, select, textarea):focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+@media (max-width: 600px) { .enquiry-fields { grid-template-columns: 1fr; } }
+
+@media (max-width: 1150px) { .site-header.home-header { margin-bottom: -80px; } }
+@media (max-width: 767px) { .site-header.home-header { margin-bottom: -72px; } }
+
+/* BugHerd #41: mobile products expand in flow, without the desktop mega-menu. */
+.mobile-products-nav { display: none; }
+@media(max-width:1150px) {
+  .main-nav > .desktop-products-trigger, .mega-menu { display: none; }
+  .main-nav.mobile-open {
+    max-height: calc(100dvh - 80px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    align-items: stretch;
+    gap: 0;
   }
-  .quote-row {
-    flex-wrap: wrap;
+  .main-nav.mobile-open > a { padding: 15px 0; }
+  .mobile-products-nav { display: block; width: 100%; }
+  .mobile-products-nav > button {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    width: 100%; padding: 15px 0; font-size: 16px; font-weight: 700; text-transform: uppercase;
   }
-  .quote-page h1 {
-    font-size: 36px;
-  }
+  .mobile-products-nav > button[aria-expanded="true"] { color: var(--red); }
+  .mobile-products-nav > nav { border-left: 2px solid var(--red); padding-left: 18px; margin: 5px 0 16px; }
+  .mobile-products-nav .mobile-division-link { display: block; padding: 14px 0; font-size: 15px; font-weight: 700; }
+  .mobile-products-nav ul { list-style: none; padding: 0 0 8px 14px; margin: 0; }
+  .mobile-products-nav li > a { display: block; padding: 12px 0; font-size: 14px; line-height: 1.5; }
+  .mobile-products-nav a:hover, .mobile-products-nav a:focus-visible { color: var(--red); }
+  .mobile-products-nav > nav > div + div { border-top: 1px solid #b7c3c066; margin-top: 8px; }
 }
+@media(max-width:767px) { .main-nav.mobile-open { max-height: calc(100dvh - 72px); } }
+
+/* Align all mobile navigation dropdown indicators on the same right edge. */
+@media(max-width:1150px) {
+  .main-nav.mobile-open > .portfolio-nav > button,
+  .mobile-products-nav > button { justify-content: space-between; }
+  .main-nav.mobile-open > .portfolio-nav > button > .icon-solid,
+  .mobile-products-nav > button > .icon-solid { width: 16px; text-align: center; flex: none; }
+}
+
+/* BugHerd #55–56: dropdown labels match the uppercase main navigation. */
+#portfolio-menu a, #resources-menu a { text-transform: uppercase; }
+
+/* Supplied Drive banners are complete, pre-shaded exports. */
+.supplied-banner .banner-source { transform: none; }
+.supplied-banner .banner-photo { inset: 0; height: 100%; width: 100%; object-fit: cover; }

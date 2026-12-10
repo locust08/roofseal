@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS rf_enquiries (
+  id INTEGER PRIMARY KEY,
+  reference TEXT UNIQUE NOT NULL,
+  name TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS rf_enquiry_limits (
+  key TEXT PRIMARY KEY,
+  count INTEGER NOT NULL
+);

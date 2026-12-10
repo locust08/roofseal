@@ -1,0 +1,23 @@
+---
+import { getEmDashEntry } from "emdash";
+import { Note } from "../../components/Note";
+
+const { slug } = Astro.params;
+const { entry } = await getEmDashEntry("notes", slug!);
+if (!entry) return new Response("Not found", { status: 404 });
+// The stored image value has no `src`; build the public file URL from its storage key.
+const image = entry.data.photo;
+const photo = image && { src: `/_emdash/api/media/file/${image.meta.storageKey}`, alt: image.alt };
+---
+<html lang="en">
+  <head><meta charset="utf-8" /><title>{entry.data.title}</title></head>
+  <body><Note
+      client:load
+      title={entry.data.title}
+      photo={photo}
+      points={entry.data.points}
+      edit={entry.edit.title}
+      photoEdit={entry.edit.photo}
+      pointsEdit={entry.edit.points}
+    /></body>
+</html>

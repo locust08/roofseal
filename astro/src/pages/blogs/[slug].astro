@@ -1,0 +1,14 @@
+---
+// Base comes first: it imports the global styles, which component styles must override.
+import Base from "../../layouts/Base.astro";
+import { ResourceRoot } from "../../components/resources/ResourceRoot";
+import { loadResource } from "../../content/resources";
+import { loadSite } from "../../content/site";
+
+const post = await loadResource(Astro.params.slug!);
+if (!post || post.resource.type !== "article") return new Response(null, { status: 404 });
+const site = await loadSite();
+---
+<Base title={post.resource.title} description={post.resource.excerpt || undefined}>
+  <ResourceRoot client:load site={site} pathname={Astro.url.pathname} page="post" resource={post.resource} edit={post.edit} />
+</Base>
