@@ -13,9 +13,10 @@
 .details dl > div { display: flex; gap: 20px; flex-wrap: wrap; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #ddd; }
 .details dt { font-weight: 600; }
 .details dd { margin: 0; }
+.companies { padding-bottom: 20px; margin-bottom: 26px; border-bottom: 1px solid #ddd; }
+.details .companies h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.4; }
 .location { padding-bottom: 6px; margin-bottom: 26px; border-bottom: 1px solid #ddd; }
-.details .location h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.4; }
-.location h4 { margin: 12px 0 14px; font-size: 15px; color: var(--red); }
+.location h4 { margin: 0 0 14px; font-size: 15px; color: var(--red); }
 .details .location p { margin-bottom: 18px; }
 .gps, .waze, .line { display: block; }
 .gps { margin-top: 8px; color: #666; font-size: 14px; }

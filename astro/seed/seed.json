@@ -1862,16 +1862,16 @@
           "type": "string"
         },
         {
+          "slug": "group_companies",
+          "label": "Contact page: company names under the title (one per line)",
+          "type": "text"
+        },
+        {
           "slug": "locations",
           "label": "Locations",
           "type": "repeater",
           "validation": {
             "subFields": [
-              {
-                "slug": "companies",
-                "label": "Company names (one per line)",
-                "type": "text"
-              },
               {
                 "slug": "name",
                 "label": "Location name",

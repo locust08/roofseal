@@ -9,6 +9,7 @@
   "contact_intro": "Speak to Roofseal about your roofing, insulation, doors and frames requirements.",
   "contact_form_title": "Send Us an Enquiry",
   "details_heading": "Roofseal Group of Companies",
+  "group_companies": "Roofseal Resources (M) Sdn Bhd (200801001247)\nRoofseal (M) Sdn Bhd (199001017705)\nRoofseal Sealframe Marketing Sdn Bhd (202301037192)\nRoofseal Sealframe Industries Sdn Bhd (202301037194)",
   "hours_heading": "Opening Hours",
   "map_label": "Open in Google Maps",
   "quote_eyebrow": "Your project. Our expertise.",
@@ -24,7 +25,6 @@
   "quote_success_text": "Your quotation request has been received.",
   "locations": [
     {
-      "companies": "Roofseal Resources (M) Sdn Bhd (200801001247)",
       "name": "Sales Showroom",
       "address": "No.1 & 1-A, Jalan 1/7, Seksyen 1,\nBandar Teknologi Kajang,\n43500 Semenyih, Selangor, Malaysia",
       "waze_url": "https://waze.to/lr/hw282vhyt1",
@@ -34,7 +34,6 @@
       "email": "enquiry@roofseal.com.my"
     },
     {
-      "companies": "Roofseal (M) Sdn Bhd (199001017705)\nRoofseal Sealframe Marketing Sdn Bhd (202301037192)\nRoofseal Sealframe Industries Sdn Bhd (202301037194)",
       "name": "Head Office / Factory",
       "address": "No.24, Jalan P6/3, Seksyen 6,\nBandar Teknologi Kajang,\n43500 Semenyih, Selangor, Malaysia",
       "waze_url": "https://waze.to/lr/hw282udxu9",

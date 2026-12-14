@@ -30,3 +30,17 @@ test('#119 the footer no longer gives Sunday opening hours', async () => {
   assert.match(footer, /Closed on every Sunday and selected PH/);
   assert.doesNotMatch(footer, /12\.30PM/);
 });
+
+test('#119 the four companies are listed once, under the group name, and not again in the location blocks', async () => {
+  const page = await main();
+  const names = ['Roofseal Resources (M) Sdn Bhd (200801001247)', 'Roofseal (M) Sdn Bhd (199001017705)', 'Roofseal Sealframe Marketing Sdn Bhd (202301037192)', 'Roofseal Sealframe Industries Sdn Bhd (202301037194)'];
+  const heading = page.indexOf('aria-label="Roofseal Group of Companies"');
+  const firstLocation = page.indexOf('Sales Showroom');
+  let last = heading;
+  for (const name of names) {
+    assert.equal(page.split(name).length - 1, 1, `${name} appears once`);
+    const at = page.indexOf(name);
+    assert.ok(at > last && at < firstLocation, `${name} sits between the title and the first location`);
+    last = at;
+  }
+});
