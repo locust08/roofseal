@@ -16,9 +16,9 @@ function ContactDetails({ site, page }: { site: Site; page: EnquiryPageView }) {
   const { content } = page;
   return <div className={styles.details}>
     <Heading value={content.details_heading} edit={page.edit.details_heading} />
+    <div className={styles.companies} {...page.edit.group_companies}>{lines(content.group_companies).map((company) => <h3 key={company}>{company}</h3>)}</div>
     <div {...page.edit.locations}>
       {content.locations.map((place) => <section key={place.name} className={styles.location}>
-        {lines(place.companies).map((company) => <h3 key={company}>{company}</h3>)}
         <h4>{place.name}</h4>
         <p><Icon name="map-marker-alt" /><span>
           <span style={{ whiteSpace: "pre-line" }}>{place.address}</span>

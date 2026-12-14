@@ -121,3 +121,14 @@ failures compare `/about` and `/contact-us` with the live site, which does not h
 
 Code only: no CMS change. Measured at 1920x945: form top 110 px while scrolling, then it leaves with the end of the
 layout. Static at 1024x768, 768x1024 and 390x844. Typecheck 0 errors; full suite on a fresh database 276 of 276.
+
+## Task #119 revised by the client (14 Dec 2026)
+
+The client edited #119 after release: the four company names are listed once under "Roofseal Group of Companies",
+and the Sales Showroom and Head Office / Factory blocks carry no company names. The first release had put
+Roofseal Resources above the showroom and the other three above the head office.
+
+Done: one list of four names, plain bold lines, no numbers (user's choice). Content script for production:
+`astro/scripts/bugherd-119-companies.mjs` (adds `page_contact.group_companies`, drops the `companies` sub-field
+of `page_contact.locations`, rewrites both fields; needs content and schema permission).
+Typecheck 0 errors; related tests 35 of 35.
