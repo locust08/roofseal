@@ -132,3 +132,11 @@ Done: one list of four names, plain bold lines, no numbers (user's choice). Cont
 `astro/scripts/bugherd-119-companies.mjs` (adds `page_contact.group_companies`, drops the `companies` sub-field
 of `page_contact.locations`, rewrites both fields; needs content and schema permission).
 Typecheck 0 errors; related tests 35 of 35.
+
+## Task #120 follow-up (14 Dec 2026): sticky on shorter windows
+
+The first release pinned the form only on windows at least 800 px high, so laptop windows of 650-750 px did not
+get it. The limit is gone: the form pins 110 px from the top at any width above 900 px and scrolls inside itself
+(`max-height: calc(100vh - 130px)`) when the window is shorter than the form.
+Measured locally at 1920x945, 1920x800, 1536x730, 1440x780, 1366x650, 1280x720 and 1000x900: pinned at 110 px
+in every one. At 1366x650 the Send button is reachable by scrolling the form. Static at 900 px wide and below.
