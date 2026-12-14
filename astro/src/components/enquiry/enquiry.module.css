@@ -22,8 +22,10 @@
 .gps { margin-top: 8px; color: #666; font-size: 14px; }
 .waze { color: var(--red); font-weight: 600; }
 .formCard { min-width: 0; }
-/* #120: the Contact Us form stays in view while the longer details box scrolls past. */
-@media (min-width: 901px) and (min-height: 800px) { .formSticky { position: sticky; top: 110px; } }
+/* #120: the Contact Us form stays in view while the longer details box scrolls past; on a window shorter than the form it scrolls inside itself. */
+@media (min-width: 901px) {
+  .formSticky { position: sticky; top: 110px; max-height: calc(100vh - 130px); overflow-y: auto; }
+}
 .required { color: #666; margin: -10px 0 28px; font-size: 14px; }
 .products { list-style: none; margin: 0 0 30px; padding: 0; }
 .products li { padding: 20px 0; border-bottom: 1px solid #ddd; }
