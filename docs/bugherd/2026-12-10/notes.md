@@ -112,3 +112,12 @@ and schema permission).
 
 Verification: user confirmed locally. Typecheck 0 errors. Full suite on a fresh database: 272 of 274; the two
 failures compare `/about` and `/contact-us` with the live site, which does not have this change yet.
+
+## Fourth run (14 Dec 2026): task #120
+
+| Task | Page | Change |
+| --- | --- | --- |
+| #120 | /contact-us | The enquiry form stays 110 px below the top while the longer details box scrolls past. Desktop only (wider than 900 px) and screens at least 800 px high, so the form is never cut off. Quote List unchanged (agreed with the user). |
+
+Code only: no CMS change. Measured at 1920x945: form top 110 px while scrolling, then it leaves with the end of the
+layout. Static at 1024x768, 768x1024 and 390x844. Typecheck 0 errors; full suite on a fresh database 276 of 276.

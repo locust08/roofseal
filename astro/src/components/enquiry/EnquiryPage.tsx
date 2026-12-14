@@ -67,7 +67,7 @@ export function EnquiryPage({ kind, site, page }: { kind: "contact" | "quote"; s
           <div className={styles.assistance}><Plain as="h3" value={content.quote_help_heading} edit={edit.quote_help_heading} /><a href={`mailto:${site.settings.email}`}>{site.settings.email}</a><a href={telHref(site.settings.phone_office)}>{site.settings.phone_office}</a></div>
         </> : <ContactDetails site={site} page={page} />}
       </aside>
-      <div className={styles.formCard}>
+      <div className={`${styles.formCard} ${isQuote ? "" : styles.formSticky}`}>
         {reference ? <div role="status" tabIndex={-1} ref={successRef} className="enquiry-success">
           <Heading value={content.success_title} edit={edit.success_title} />
           <Plain value={isQuote ? content.quote_success_text : content.contact_success_text} edit={isQuote ? edit.quote_success_text : edit.contact_success_text} />
