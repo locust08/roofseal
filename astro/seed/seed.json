@@ -5,6 +5,7 @@
       "slug": "site_settings",
       "label": "Site settings",
       "labelSingular": "Site settings",
+      "sortOrder": 17,
       "supports": [
         "drafts",
         "revisions",
@@ -184,8 +185,10 @@
     },
     {
       "slug": "page_about",
-      "label": "About page",
-      "labelSingular": "About page",
+      "label": "About",
+      "labelSingular": "About",
+      "group": "Pages",
+      "sortOrder": 1,
       "supports": [
         "drafts",
         "revisions",
@@ -419,6 +422,8 @@
       "slug": "categories",
       "label": "Categories",
       "labelSingular": "Category",
+      "group": "Products",
+      "sortOrder": 6,
       "supports": [
         "drafts",
         "revisions",
@@ -585,6 +590,8 @@
       "slug": "products",
       "label": "Products",
       "labelSingular": "Product",
+      "group": "Products",
+      "sortOrder": 5,
       "supports": [
         "drafts",
         "revisions",
@@ -738,6 +745,7 @@
       "slug": "resources",
       "label": "Resources",
       "labelSingular": "Resource",
+      "sortOrder": 12,
       "supports": [
         "drafts",
         "revisions",
@@ -878,8 +886,10 @@
     },
     {
       "slug": "careers",
-      "label": "Career positions",
-      "labelSingular": "Career position",
+      "label": "Job openings",
+      "labelSingular": "Job opening",
+      "group": "Careers",
+      "sortOrder": 13,
       "supports": [
         "drafts",
         "revisions",
@@ -954,8 +964,10 @@
     },
     {
       "slug": "page_home",
-      "label": "Home page",
-      "labelSingular": "Home page",
+      "label": "Home",
+      "labelSingular": "Home",
+      "group": "Pages",
+      "sortOrder": 0,
       "supports": [
         "drafts",
         "revisions",
@@ -1198,8 +1210,10 @@
     },
     {
       "slug": "page_why",
-      "label": "Why Roofseal page",
-      "labelSingular": "Why Roofseal page",
+      "label": "Why Roofseal",
+      "labelSingular": "Why Roofseal",
+      "group": "Pages",
+      "sortOrder": 2,
       "supports": [
         "drafts",
         "revisions",
@@ -1269,6 +1283,8 @@
       "slug": "page_doors_frames",
       "label": "Doors & Frames page",
       "labelSingular": "Doors & Frames page",
+      "group": "Products",
+      "sortOrder": 10,
       "supports": [
         "drafts",
         "revisions",
@@ -1338,6 +1354,8 @@
       "slug": "page_metal_roofing",
       "label": "Metal Roofing Division page",
       "labelSingular": "Metal Roofing Division page",
+      "group": "Products",
+      "sortOrder": 7,
       "supports": [
         "drafts",
         "revisions",
@@ -1381,6 +1399,8 @@
       "slug": "page_roof_covering",
       "label": "Roof Covering page",
       "labelSingular": "Roof Covering page",
+      "group": "Products",
+      "sortOrder": 8,
       "supports": [
         "drafts",
         "revisions",
@@ -1429,6 +1449,8 @@
       "slug": "page_metal_roof_system",
       "label": "Metal Roof System page",
       "labelSingular": "Metal Roof System page",
+      "group": "Products",
+      "sortOrder": 9,
       "supports": [
         "drafts",
         "revisions",
@@ -1496,8 +1518,10 @@
     },
     {
       "slug": "page_privacy",
-      "label": "Privacy Policy page",
-      "labelSingular": "Privacy Policy page",
+      "label": "Privacy Policy",
+      "labelSingular": "Privacy Policy",
+      "group": "Legal",
+      "sortOrder": 15,
       "supports": [
         "drafts",
         "revisions",
@@ -1555,8 +1579,10 @@
     },
     {
       "slug": "page_terms",
-      "label": "Terms & Conditions page",
-      "labelSingular": "Terms & Conditions page",
+      "label": "Terms & Conditions",
+      "labelSingular": "Terms & Conditions",
+      "group": "Legal",
+      "sortOrder": 16,
       "supports": [
         "drafts",
         "revisions",
@@ -1616,6 +1642,8 @@
       "slug": "page_careers",
       "label": "Careers page",
       "labelSingular": "Careers page",
+      "group": "Careers",
+      "sortOrder": 14,
       "supports": [
         "drafts",
         "revisions",
@@ -1703,8 +1731,10 @@
     },
     {
       "slug": "page_banners",
-      "label": "Listing page banner",
+      "label": "Listing page banners",
       "labelSingular": "Listing page banner",
+      "group": "Pages",
+      "sortOrder": 4,
       "supports": [
         "drafts",
         "revisions",
@@ -1749,6 +1779,7 @@
       "slug": "projects",
       "label": "Projects",
       "labelSingular": "Project",
+      "sortOrder": 11,
       "supports": [
         "drafts",
         "revisions",
@@ -1802,8 +1833,10 @@
     },
     {
       "slug": "page_contact",
-      "label": "Contact and quote pages",
-      "labelSingular": "Contact and quote pages",
+      "label": "Contact & quote",
+      "labelSingular": "Contact & quote",
+      "group": "Pages",
+      "sortOrder": 3,
       "supports": [
         "drafts",
         "revisions",
