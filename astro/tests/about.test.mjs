@@ -45,7 +45,7 @@ test('cleared fields fall back to the bundled content', () => withData({team_tex
   assert.equal(r.status, 200);
   const body = await r.text();
   assert.match(body, /Our team brings practical industry knowledge/);
-  assert.match(body, /<img[^>]*src="\/sites\/roofseal\/shared\/09a3525fe03f55fa-4a56a\.png"/);
+  assert.match(body, /<img[^>]*src="\/sites\/roofseal\/bugherd\/about-team\.webp"/);
   assert.match(body, /1990/);
 }));
 
