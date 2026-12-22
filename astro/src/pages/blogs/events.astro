@@ -8,6 +8,6 @@ import { loadSite } from "../../content/site";
 
 const [posts, site, banner] = await Promise.all([loadResources("article", "event"), loadSite(), loadBanner("events")]);
 ---
-<Base title={banner.content.seo_title} description={banner.content.seo_description} canonical="/blogs/events">
+<Base title={banner.content.seo_title} description={banner.content.seo_description} seo={banner.panel} summary={[`${banner.content.title}. ${banner.content.intro}`]} noindex={posts.length === 0}>
   <ResourceRoot client:load site={site} pathname={Astro.url.pathname} page="blog" category="event" posts={posts}  banner={banner} />
 </Base>

@@ -14,6 +14,7 @@ export async function loadMaterials() {
     materials: resource.materials,
     introduction,
     sections,
+    panel: found.panel ?? banner.panel,
     seo: { title: found.seo.title, description: found.seo.description },
   };
 }

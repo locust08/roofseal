@@ -30,12 +30,12 @@ const noindex = /<meta name="robots" content="noindex, nofollow"/;
 const fixed = [
   ['/', false], ['/about', false], ['/why-roofseal', false], ['/metal-roofing-division', false], ['/doors-frames-division', false],
   ['/roof-covering', false], ['/metal-roof-system', false], ['/materials-from-bluescope-malaysia', false], ['/catalogues', false],
-  ['/resources', false], ['/blogs', false], ['/blogs/articles', false], ['/blogs/news', false], ['/blogs/events', false],
+  ['/resources', false], ['/blogs', false], ['/blogs/articles', false], ['/blogs/news', true], ['/blogs/events', true],
   ['/portfolio/metal-roof', false], ['/portfolio/metal-doors-frames', false],
-  ['/contact-us', false], ['/quote-list', false], ['/career', true], ['/privacy-policy', true], ['/terms-and-conditions', true],
+  ['/contact-us', false], ['/quote-list', true], ['/career', true], ['/privacy-policy', true], ['/terms-and-conditions', true],
 ];
 
-test('every fixed page answers 200, and only the careers and legal pages are kept out of search', async () => {
+test('every fixed page answers 200, and only careers, legal, quote list and empty listings are kept out of search', async () => {
   const wrong = [];
   for (const [path, hidden] of fixed) {
     const response = await fetch(base + path);

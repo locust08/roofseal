@@ -439,7 +439,7 @@ a:focus-visible {
 .banner-back .icon-solid {
   color: var(--red);
 }
-.page-banner :is(h1,h2) {
+.page-banner :is(h1,h2,p) {
   position: absolute;
   bottom: 70px;
   left: 0;
@@ -924,7 +924,7 @@ a:focus-visible {
   .page-banner {
     height: 400px;
   }
-  .page-banner :is(h1,h2) {
+  .page-banner :is(h1,h2,p) {
     font-size: 48px;
   }
   .cta-copy h2 {
@@ -1006,7 +1006,7 @@ a:focus-visible {
   .page-banner {
     height: 280px;
   }
-  .page-banner :is(h1,h2) {
+  .page-banner :is(h1,h2,p) {
     font-size: 36px;
     bottom: 50px;
   }
@@ -1306,4 +1306,18 @@ a:focus-visible {
 }
 @media (prefers-reduced-motion: reduce) {
   .floating-contacts ul, .floating-contacts .whatsapp-float, .floating-contacts .contact-float { transition: none; }
+}
+
+/* Out of sight until the keyboard reaches it. */
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -100px;
+  z-index: 1000;
+  padding: 10px 16px;
+  background: #fff;
+  color: #000;
+}
+.skip-link:focus {
+  top: 8px;
 }

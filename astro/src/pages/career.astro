@@ -8,6 +8,6 @@ import { loadSite } from "../content/site";
 
 const [positions, site, banner, page] = await Promise.all([loadCareers(), loadSite(), loadBanner("careers"), loadCareerPage()]);
 ---
-<Base title={page.content.seo_title} description={page.content.seo_description} noindex>
+<Base title={page.content.seo_title} description={page.content.seo_description} noindex seo={page.panel}>
   <CareerRoot client:load site={site} pathname={Astro.url.pathname} positions={positions} banner={banner} page={page} />
 </Base>

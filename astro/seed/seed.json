@@ -192,7 +192,8 @@
       "supports": [
         "drafts",
         "revisions",
-        "preview"
+        "preview",
+        "seo"
       ],
       "urlPattern": "/about",
       "fields": [
@@ -427,7 +428,8 @@
       "supports": [
         "drafts",
         "revisions",
-        "preview"
+        "preview",
+        "seo"
       ],
       "fields": [
         {
@@ -595,7 +597,8 @@
       "supports": [
         "drafts",
         "revisions",
-        "preview"
+        "preview",
+        "seo"
       ],
       "fields": [
         {
@@ -749,7 +752,8 @@
       "supports": [
         "drafts",
         "revisions",
-        "preview"
+        "preview",
+        "seo"
       ],
       "fields": [
         {
@@ -971,7 +975,8 @@
       "supports": [
         "drafts",
         "revisions",
-        "preview"
+        "preview",
+        "seo"
       ],
       "urlPattern": "/",
       "fields": [
@@ -1217,7 +1222,8 @@
       "supports": [
         "drafts",
         "revisions",
-        "preview"
+        "preview",
+        "seo"
       ],
       "urlPattern": "/why-roofseal",
       "fields": [
@@ -1288,7 +1294,8 @@
       "supports": [
         "drafts",
         "revisions",
-        "preview"
+        "preview",
+        "seo"
       ],
       "urlPattern": "/doors-frames-division",
       "fields": [
@@ -1359,7 +1366,8 @@
       "supports": [
         "drafts",
         "revisions",
-        "preview"
+        "preview",
+        "seo"
       ],
       "urlPattern": "/metal-roofing-division",
       "fields": [
@@ -1404,7 +1412,8 @@
       "supports": [
         "drafts",
         "revisions",
-        "preview"
+        "preview",
+        "seo"
       ],
       "urlPattern": "/roof-covering",
       "fields": [
@@ -1454,7 +1463,8 @@
       "supports": [
         "drafts",
         "revisions",
-        "preview"
+        "preview",
+        "seo"
       ],
       "urlPattern": "/metal-roof-system",
       "fields": [
@@ -1525,7 +1535,8 @@
       "supports": [
         "drafts",
         "revisions",
-        "preview"
+        "preview",
+        "seo"
       ],
       "urlPattern": "/privacy-policy",
       "fields": [
@@ -1586,7 +1597,8 @@
       "supports": [
         "drafts",
         "revisions",
-        "preview"
+        "preview",
+        "seo"
       ],
       "urlPattern": "/terms-and-conditions",
       "fields": [
@@ -1647,7 +1659,8 @@
       "supports": [
         "drafts",
         "revisions",
-        "preview"
+        "preview",
+        "seo"
       ],
       "urlPattern": "/career",
       "fields": [
@@ -1738,7 +1751,8 @@
       "supports": [
         "drafts",
         "revisions",
-        "preview"
+        "preview",
+        "seo"
       ],
       "urlPattern": "",
       "fields": [
@@ -1840,7 +1854,8 @@
       "supports": [
         "drafts",
         "revisions",
-        "preview"
+        "preview",
+        "seo"
       ],
       "urlPattern": "/contact-us",
       "fields": [

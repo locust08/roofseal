@@ -53,7 +53,7 @@ function view(data: Data): CareerPosition {
 
 /** The careers page's own text, with bundled values where a field is empty. */
 export async function loadCareerPage() {
-  const { content, edit } = await loadEntry("page_careers", "careers", careerDefaults);
-  return { content: { ...content, benefits: fixedRows(content.benefits, careerDefaults.benefits) }, edit };
+  const { content, edit, panel } = await loadEntry("page_careers", "careers", careerDefaults);
+  return { content: { ...content, benefits: fixedRows(content.benefits, careerDefaults.benefits) }, edit, panel };
 }
 export type CareerPageView = Awaited<ReturnType<typeof loadCareerPage>>;

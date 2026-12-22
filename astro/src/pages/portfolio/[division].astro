@@ -14,7 +14,7 @@ const artwork: Record<string, string> = { "metal-roof": "/sites/roofseal/banners
 const { content } = banner;
 const fill = (value: string) => forDivision(value, division.title);
 ---
-<Base title={fill(content.seo_title)} description={content.seo_description}>
+<Base title={fill(content.seo_title)} description={content.seo_description} seo={banner.panel} summary={[`${fill(content.title)}. ${fill(content.intro)}`]} image={content.image || artwork[division.slug]}>
   <PortfolioRoot
     client:load
     site={site}

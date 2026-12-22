@@ -6,6 +6,7 @@ import { PageFades } from "./PageFades";
 import { Plain } from "./Text";
 import { DiagonalButton, Icon } from "./ui";
 import { FloatingContacts } from "./FloatingContacts";
+import { Img } from "./Img";
 
 export type EnquiryFields = { [K in "name" | "email" | "phone" | "company" | "message" | "enquiryType" | "state" | "projectType" | "projectLocation" | "estimatedRequirements"]?: string } & { consent?: boolean };
 export type EnquiryDraft = { fields?: EnquiryFields; attempt?: { fingerprint: string; reference: string } };
@@ -76,6 +77,7 @@ export function SiteShell({ site, pathname, children }: { site: Site; pathname: 
     <QuoteContext.Provider value={{ items, addQuote, notify, ready, removeQuote: (id) => persist(items.filter((item) => item.id !== id)), clearQuote: () => persist([]), drafts, setDraft }}>
       <EnquiryContext.Provider value={openEnquiry}>
       <Header primary={site.menus.primary} pathname={pathname} quoteCount={items.length} />
+      <span id="content" tabIndex={-1} />
       <PageFades pathname={pathname}>{children}</PageFades>
       <Footer site={site} />
       <FloatingContacts settings={site.settings} />
@@ -136,7 +138,7 @@ function Header({ primary, pathname, quoteCount }: { primary: NavItem[]; pathnam
     <header ref={headerRef} className={`site-header ${pathname === "/" ? "home-header" : ""}`}>
       <div className="header-inner wide">
         <a href="/" onClick={close} className="main-logo" aria-label="Roofseal Home">
-          <img src="/sites/roofseal/bugherd/logo-dark.png" alt="Roofseal Group of Companies" />
+          <Img priority src="/sites/roofseal/bugherd/logo-dark.png" alt="Roofseal Group of Companies" />
         </a>
         <nav className={mobile ? "main-nav mobile-open" : "main-nav"} aria-label="Main navigation">
           {primary.map((item) => {
@@ -230,7 +232,7 @@ function Footer({ site }: { site: Site }) {
         <div className="footer-top">
           <div>
             <a href="/" className="main-logo">
-              <img src="/sites/roofseal/bugherd/logo-white.png" alt="Roofseal Group of Companies" />
+              <Img src="/sites/roofseal/bugherd/logo-white.png" alt="Roofseal Group of Companies" />
             </a>
             <div className="social-links">
               <a aria-label="Roofseal Facebook" href={settings.facebook_url} target="_blank" rel="noreferrer">

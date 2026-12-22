@@ -88,3 +88,14 @@ Point the proxy's `UPSTREAM_ORIGIN` back to `https://roofseal.easondev.workers.d
 - No sitemap, search page or image resizing beyond the card pictures: the live site has none.
 - No change to the old site's data. Email and Google Sheets delivery stay off; career applications stay closed.
 - The `roofseal-spike*` resources in the account stay until the owner says to delete them.
+
+## Search (SEO) settings
+
+After the first deploy that has them, turn on the SEO panel for the public collections (once; safe to run again):
+
+```bash
+BASE=https://roofseal.sites.locus-t.com ALLOW_REMOTE=yes node scripts/enable-seo.mjs
+```
+
+It needs `EMDASH_TOKEN` (administrator scope) in your shell. Each entry then has title, description, social image,
+canonical and "hide from search" fields. `/sitemap.xml`, the canonical tags and the structured data are built by the site.

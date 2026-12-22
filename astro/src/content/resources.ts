@@ -1,4 +1,5 @@
 import { getEmDashCollection, getEmDashEntry } from "emdash";
+import type { PanelSeo } from "../lib/seo";
 import { edits, list, text, type Data } from "./catalogue";
 import { type EditAttr, mediaAlt, mediaSrc } from "./defaults";
 import type { BlogCategory, ResourceView } from "./resource-links";
@@ -62,6 +63,7 @@ export async function loadResource(slug: string) {
   };
   return {
     resource,
+    panel: data.seo as PanelSeo | undefined,
     seo: { title: text(data.seo_title) || base.title, description: text(data.seo_description) || base.excerpt || undefined },
     edit: edits(entry.edit, RESOURCE_EDITS),
   };

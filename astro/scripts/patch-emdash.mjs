@@ -21,12 +21,20 @@ const patches = [
     added: 'if (revision.collection === "categories" && restoredData._references) { const { products, children, ...own } = restoredData._references; restoredData._references = own; }',
     replacement: (added) => `${added}\n\t\t\t$&`,
   },
+  {
+    name: 'an editor redirect keeps the query string',
+    in: 'astro/middleware/',
+    before: /return context\.redirect\(encodeLocation\(destination\), code\);/g,
+    added: 'const target = encodeLocation(destination); return context.redirect(/[?#]/.test(target) ? target : target + context.url.search, code);',
+    replacement: (added) => added,
+  },
 ];
 
-const files = readdirSync(dist).filter((name) => name.endsWith('.mjs'));
+const list = (folder) => readdirSync(new URL(folder, dist)).filter((name) => name.endsWith('.mjs')).map((name) => folder + name);
 const read = (name) => readFileSync(new URL(name, dist), 'utf8');
 
-for (const {name, before, added, replacement} of patches) {
+for (const {name, before, added, replacement, in: folder = './'} of patches) {
+  const files = list(folder);
   if (files.some((file) => read(file).includes(added))) continue;
   const targets = files.flatMap((file) => (read(file).match(before) ?? []).map(() => file));
   if (targets.length !== 1) throw new Error(`patch-emdash: "${name}" expected one place to fix, found ${targets.length}. Check whether this EmDash version still needs the fix.`);

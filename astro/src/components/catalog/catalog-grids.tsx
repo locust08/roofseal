@@ -1,6 +1,7 @@
 import type { ProductCardView } from "../../content/catalogue";
 import { CategoryCard } from "../shared/ui";
 import styles from "./catalog.module.css";
+import { Img } from "../shared/Img";
 
 export type CategoryCardView = { id: string; title: string; href: string; image: string };
 
@@ -17,7 +18,7 @@ export function ProductGrid({ products }: { products: ProductCardView[] }) {
     <div className={styles.products}>
       {products.map((product) => (
         <a data-fade className={styles.product} key={product.id} href={product.href}>
-          {product.image && <img src={product.image} alt={product.title} />}
+          {product.image && <Img sizes="(max-width: 700px) 100vw, 33vw" src={product.image} alt={product.title} />}
           <div className={styles.productCopy}>
             <span>{product.category}</span>
             <h3>{product.title}</h3>

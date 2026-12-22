@@ -9,6 +9,7 @@ import { Copy, Heading, inline, Plain } from "../shared/Text";
 import { Cta, Icon, SectionTitle } from "../shared/ui";
 import { CardSwap, type CardSwapHandle } from "./motion/CardSwap";
 import s from "./home.module.css";
+import { Img } from "../shared/Img";
 
 const a = (node: string, v: string) => asset(node, v);
 const divisionHrefs = ["/metal-roofing-division", "/doors-frames-division"];
@@ -34,7 +35,7 @@ function Hero({ content, edit }: Pick<Props, "content" | "edit">) {
   const swap = useRef<CardSwapHandle>(null);
   return (
     <section className={s.hero}>
-      <img className={s.heroBackground} src="/sites/roofseal/shared/hero-shader-background.png" alt="" />
+      <Img priority className={s.heroBackground} src="/sites/roofseal/shared/hero-shader-background.png" alt="" />
       <div className={`wide ${s.heroInner}`}>
         <div className={s.heroCopy} data-fade>
           <Plain value={content.hero_eyebrow} edit={edit.hero_eyebrow} />
@@ -55,7 +56,7 @@ function Hero({ content, edit }: Pick<Props, "content" | "edit">) {
                 if (front !== index && event.key === " ") { event.preventDefault(); swap.current?.next(); }
               }}
             >
-              <img src={card.image} alt="" draggable={false} />
+              <Img priority src={card.image} alt="" draggable={false} />
               <div>{card.label}<RoundArrow /></div>
             </a>)}
           </CardSwap>
@@ -67,7 +68,7 @@ function Hero({ content, edit }: Pick<Props, "content" | "edit">) {
         <div className={s.credentials} {...edit.credentials}>
           {content.credentials.map((credential, i) => (
             <div data-fade data-fade-sequence={i} key={i}>
-              <span className={s.credentialIcon}><img src={credential.image} alt="" /></span>
+              <span className={s.credentialIcon}><Img src={credential.image} alt="" /></span>
               <strong>{credential.label.split("\n").flatMap((line, row) => (row ? [<br key={row} />, line] : [line]))}</strong>
             </div>
           ))}
@@ -116,14 +117,14 @@ function Building({ content, edit, markers }: Pick<Props, "content" | "edit" | "
   }
   return (
     <section className={s.building} onKeyDown={(event) => { if (event.key === "Escape" && active) closePopup(); }}>
-      <img className={s.topEdge} src={a("28318:3214", "imgSectionBackground")} alt="" />
+      <Img className={s.topEdge} src={a("28318:3214", "imgSectionBackground")} alt="" />
       <SectionTitle description={<span {...edit.building_text}>{content.building_text}</span>}>
         {inline(content.building_heading)}
       </SectionTitle>
       <div className={s.buildingImage} {...edit.markers}>
-        <img className={s.ellipse} src={a("28318:3214", "imgEllipse4")} alt="" />
+        <Img className={s.ellipse} src={a("28318:3214", "imgEllipse4")} alt="" />
         <div className={s.buildingMask} style={{ maskImage: `url(${a("28318:3214", "imgRoofsealBuilding3")})` }}>
-          <img src={a("28318:3214", "imgRoofsealBuilding2")} alt="Cutaway of a building showing Roofseal roofing and door systems" />
+          <Img src={a("28318:3214", "imgRoofsealBuilding2")} alt="Cutaway of a building showing Roofseal roofing and door systems" />
         </div>
         {markers.map((point, i) => (
           <button
@@ -143,8 +144,8 @@ function Building({ content, edit, markers }: Pick<Props, "content" | "edit" | "
             <div><strong>{active.label}</strong><button aria-label="Close product information" onClick={closePopup}><Icon name="close" /></button></div>
             <section>
               <div className={`${s.hotspotArtwork} ${active.brand === "sealframe" ? s.frameArtwork : ""}`}>
-                <img src={active.image} alt={active.label} />
-                {active.brand && <img className={s.hotspotBrand} src={`/sites/roofseal/hotspots/${active.brand}-logo.webp`} alt="" />}
+                <Img src={active.image} alt={active.label} />
+                {active.brand && <Img className={s.hotspotBrand} src={`/sites/roofseal/hotspots/${active.brand}-logo.webp`} alt="" />}
               </div>
               <a href={active.href} className={s.learn} aria-label={`Learn more about ${active.label}`}>Learn More <Icon name="chevron-right" /></a>
             </section>
@@ -158,16 +159,16 @@ function Building({ content, edit, markers }: Pick<Props, "content" | "edit" | "
 function Divisions({ content, edit }: Pick<Props, "content" | "edit">) {
   return (
     <section className={s.divisions}>
-      <img className={s.divisionBg} src={a("28318:3194", "imgSectionBackground")} alt="" />
+      <Img className={s.divisionBg} src={a("28318:3194", "imgSectionBackground")} alt="" />
       <div className={s.blueOverlay} />
-      <img className={s.topEdge} src={a("28318:3194", "imgSectionBackground1")} alt="" />
+      <Img className={s.topEdge} src={a("28318:3194", "imgSectionBackground1")} alt="" />
       <div className={`wide ${s.divisionContent}`}>
         <SectionTitle description={<span {...edit.divisions_text}>{content.divisions_text}</span>}>{inline(content.divisions_heading)}</SectionTitle>
         <div className={s.divisionGrid} {...edit.divisions}>
           {content.divisions.map((card, index) => (
             <Destination href={divisionHrefs[index]} label={card.title} key={index} className={s.divisionCard}>
-              <img src={card.image} alt={card.title} />
-              <img className={s.hoverImage} src={card.hover} alt="" />
+              <Img src={card.image} alt={card.title} />
+              <Img className={s.hoverImage} src={card.hover} alt="" />
               <div>
                 <section>
                   <BlurHeading>{card.title}</BlurHeading>
@@ -179,7 +180,7 @@ function Divisions({ content, edit }: Pick<Props, "content" | "edit">) {
           ))}
         </div>
       </div>
-      <img className={s.bottomEdge} src={a("28318:3194", "imgSectionBackground2")} alt="" />
+      <Img className={s.bottomEdge} src={a("28318:3194", "imgSectionBackground2")} alt="" />
     </section>
   );
 }
@@ -191,9 +192,9 @@ function Brands({ content, edit }: Pick<Props, "content" | "edit">) {
       <div {...edit.brands}>
         {content.brands.map((card, index) => (
           <Destination key={index} label={card.name}>
-            <img src={card.image} alt={card.name} />
+            <Img src={card.image} alt={card.name} />
             <div className={s.brandHover}>
-              <img src={card.hover} alt="" />
+              <Img src={card.hover} alt="" />
               <section>
                 <h3>{card.title}</h3>
                 <p><b>{card.name}</b> {card.text}</p>
@@ -231,7 +232,7 @@ function Projects({ content, edit, projects: divisions }: Pick<Props, "content" 
             const p = projects[(i + offset) % projects.length];
             return (
               <article data-fade key={p.id}>
-                {p.image && <img src={p.image} alt={p.alt} />}
+                {p.image && <Img src={p.image} alt={p.alt} />}
                 <div style={{ backgroundImage: `url(${a("28318:3075", "imgSubtract1")})` }}>
                   <strong>{p.title}</strong>
                   <p>{p.location}</p>

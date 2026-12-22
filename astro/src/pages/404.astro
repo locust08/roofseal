@@ -1,10 +1,12 @@
 ---
+// Base comes first: it imports the global styles, which component styles must override.
 import Base from "../layouts/Base.astro";
+import { NotFoundRoot } from "../components/shared/NotFoundRoot";
+import { loadSite } from "../content/site";
+
 Astro.response.status = 404;
+const site = await loadSite();
 ---
-<Base title="Page not found">
-  <main class="wide" style="padding: 120px 0; text-align: center">
-    <h1>Page not found</h1>
-    <p><a href="/">Back to Home</a></p>
-  </main>
+<Base title="Page not found" noindex>
+  <NotFoundRoot client:load site={site} pathname={Astro.url.pathname} />
 </Base>

@@ -3,10 +3,11 @@
 import Base from "../layouts/Base.astro";
 import { EnquiryRoot } from "../components/enquiry/EnquiryRoot";
 import { loadEnquiryPage } from "../content/enquiry-page";
+import { localBusinessLd } from "../lib/seo";
 import { loadSite } from "../content/site";
 
 const [site, page] = await Promise.all([loadSite(), loadEnquiryPage("contact")]);
 ---
-<Base title={page.seo.title} description={page.seo.description}>
+<Base title={page.seo.title} description={page.seo.description} seo={page.panel} ld={(origin) => localBusinessLd(origin, page.content.locations)}>
   <EnquiryRoot client:load site={site} pathname={Astro.url.pathname} kind="contact" page={page} />
 </Base>

@@ -3,9 +3,9 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {test} from 'node:test';
-import {base, live} from './helpers.mjs';
+import {base, live, originalPicture} from './helpers.mjs';
 
-const sources = (body) => [...body.matchAll(/<img\b[^>]*?\ssrc="([^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, '&')).filter((src) => !/^data:|\/@vite|\/_next\/static|\/_astro\//.test(src));
+const sources = (body) => [...body.matchAll(/<img\b[^>]*?\ssrc="([^"]+)"/g)].map((m) => originalPicture(m[1].replace(/&(amp|#38);/g, '&'))).filter((src) => !/^data:|\/@vite|\/_next\/static|\/_astro\//.test(src));
 const digest = async (origin, src) => {
   const r = await fetch(new URL(src, origin));
   return r.ok ? createHash('sha256').update(Buffer.from(await r.arrayBuffer())).digest('hex').slice(0, 12) : `HTTP ${r.status}`;

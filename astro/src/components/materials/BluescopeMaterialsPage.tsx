@@ -6,6 +6,7 @@ import { Banner, Breadcrumbs, Cta } from "../shared/ui";
 import { Heading } from "../shared/Text";
 import { MaterialTabs } from "./MaterialTabs";
 import styles from "./materials.module.css";
+import { Img } from "../shared/Img";
 
 export function BluescopeMaterialsPage({ site, page }: { site: Site; page: MaterialsView }) {
   const { banner, introduction, sections, materials, excerpt } = page;
@@ -39,7 +40,7 @@ export function BluescopeMaterialsPage({ site, page }: { site: Site; page: Mater
           {section.content.length ? <RichText value={section.content} /> : <BlurHeading>{section.label} Steel</BlurHeading>}
           <figure className={styles.colourChart}>
             <a href={section.image} target="_blank" rel="noreferrer" aria-label={`Open full-size ${section.label} colour chart in a new tab`}>
-              <img src={section.image} alt={section.alt} width={1811} height={2560} loading="lazy" />
+              <Img src={section.image} alt={section.alt} width={1811} height={2560} />
             </a>
             <figcaption>{section.label} colour chart. Select the chart to view full size. Colours shown are for reference; confirm your selection with Roofseal.</figcaption>
           </figure>

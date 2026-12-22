@@ -8,6 +8,6 @@ import { loadSite } from "../content/site";
 const [site, page] = await Promise.all([loadSite(), loadDivision()]);
 
 ---
-<Base title={page.content.seo_title} description={page.content.seo_description}>
+<Base title={page.content.seo_title} description={page.content.seo_description} seo={page.panel} summary={[page.content.intro_text]}>
   <CatalogPageRoot client:load site={site} pathname={Astro.url.pathname} kind="division" page={page} />
 </Base>

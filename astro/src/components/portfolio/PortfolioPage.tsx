@@ -3,6 +3,7 @@ import { Banner, Breadcrumbs, Cta } from "../shared/ui";
 import { Heading, Plain } from "../shared/Text";
 import type { PortfolioProps } from "./PortfolioRoot";
 import styles from "./portfolio.module.css";
+import { Img } from "../shared/Img";
 
 export function PortfolioPage({ site, division, divisions, banner, bannerImage, heading, intro, title }: PortfolioProps & { site: Site }) {
   const { edit } = banner;
@@ -18,7 +19,7 @@ export function PortfolioPage({ site, division, divisions, banner, bannerImage, 
       </nav>
       <div className={`${styles.grid} ${division.slug === "metal-doors-frames" ? styles.four : ""}`}>
         {division.projects.map((project) => <article data-fade key={project.id}>
-          {project.image && <img src={project.image} alt={project.alt} />}
+          {project.image && <Img src={project.image} alt={project.alt} />}
           <div><h3>{project.title}</h3><p>{project.location}</p></div>
         </article>)}
       </div>

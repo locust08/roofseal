@@ -10,8 +10,8 @@ const sources = { privacy: { collection: "page_privacy", defaults: privacyDefaul
 /** One draft legal page: its text, with each section's paragraphs split at blank lines. */
 export async function loadLegal(document: LegalDocument) {
   const { collection, defaults } = sources[document];
-  const { content, edit } = await loadEntry(collection, document, defaults);
+  const { content, edit, panel } = await loadEntry(collection, document, defaults);
   const sections = (content.sections as Array<Record<string, unknown>>).map((row) => ({ title: text(row.title), paragraphs: paragraphs(text(row.paragraphs)) }));
-  return { content: { ...content, sections }, edit };
+  return { content: { ...content, sections }, edit, panel };
 }
 export type LegalView = Awaited<ReturnType<typeof loadLegal>>;

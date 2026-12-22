@@ -9,6 +9,6 @@ const category = await loadCategory(Astro.params.slug!);
 if (!category) return new Response(null, { status: 404 });
 const site = await loadSite();
 ---
-<Base title={category.seo.title} description={category.seo.description}>
+<Base title={category.seo.title} description={category.seo.description} seo={category.panel} summary={[category.view.description]} image={category.view.banner}>
   <CategoryRoot client:load site={site} pathname={Astro.url.pathname} category={category.view} subcategories={category.subcategories} products={category.products} edit={category.edit} />
 </Base>
