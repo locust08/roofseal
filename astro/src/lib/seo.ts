@@ -112,8 +112,13 @@ export const productLd = (origin: string, url: string, product: { title: string;
   ...(product.images.length ? { image: product.images.map((src) => absolute(origin, src)) } : {}),
 });
 
-/** No author or dates: the site shows none, and migrated publish dates are not the writing dates. */
-export const blogPostingLd = (origin: string, url: string, post: { title: string; excerpt: string; cover: string }) => ({
+const day = (value: string | undefined) => (/^\d{4}-\d{2}-\d{2}$/.test(value ?? "") ? value : null);
+
+/** Author and dates only as an editor wrote them: migrated publish dates are not the writing dates. */
+export const blogPostingLd = (origin: string, url: string, post: { title: string; excerpt: string; cover: string; author?: string; publishedOn?: string; updatedOn?: string }) => ({
+  ...(post.author ? { author: { "@type": "Person", name: post.author } } : {}),
+  ...(day(post.publishedOn) ? { datePublished: post.publishedOn } : {}),
+  ...(day(post.updatedOn) ? { dateModified: post.updatedOn } : {}),
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   headline: post.title,
@@ -123,3 +128,6 @@ export const blogPostingLd = (origin: string, url: string, post: { title: string
   ...(post.excerpt ? { description: summarize(post.excerpt, 300) } : {}),
   ...(post.cover ? { image: absolute(origin, post.cover) } : {}),
 });
+
+/** A Google Tag Manager container ID, or null: the value is written into a script. */
+export const gtmId = (value: string | undefined) => (/^GTM-[A-Z0-9]+$/.test(value ?? "") ? value! : null);

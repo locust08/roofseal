@@ -7,7 +7,7 @@ import "../styles/roofseal.css";
 import icon from "../assets/icon.svg?url";
 import { loadSettings } from "../content/site";
 import { publicOrigin } from "../lib/public-origin";
-import { canonicalUrl, describe, jsonLd, metaTitle, organizationLd, type PanelSeo, websiteLd } from "../lib/seo";
+import { canonicalUrl, describe, gtmId, jsonLd, metaTitle, organizationLd, type PanelSeo, websiteLd } from "../lib/seo";
 
 interface Props {
   title: string;
@@ -25,6 +25,8 @@ interface Props {
 }
 const { title, description, summary = [], seo, image, noindex, bare, ld } = Astro.props;
 
+// Analytics stay off until a container ID is configured (needs the client's approval and consent wording).
+const gtm = gtmId((env as unknown as Record<string, string | undefined>).GTM_ID);
 const origin = publicOrigin((env as unknown as Record<string, string | undefined>).EMDASH_SITE_URL, Astro.url.origin, true)!;
 const url = canonicalUrl(origin, Astro.url.pathname, seo?.canonical);
 const shownTitle = seo?.title ? metaTitle(seo.title) : bare ? title : metaTitle(title);
@@ -58,6 +60,11 @@ const found = Astro.response.status !== 404;
         {data.map((item) => <script is:inline type="application/ld+json" set:html={jsonLd(item)} />)}
       </Fragment>
     )}
+    {gtm && found && <script is:inline define:vars={{ gtm }}>
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      document.head.appendChild(Object.assign(document.createElement("script"), { async: true, src: `https://www.googletagmanager.com/gtm.js?id=${gtm}` }));
+    </script>}
     <link rel="icon" href={icon} type="image/svg+xml" />
   </head>
   <body class="min-h-full">

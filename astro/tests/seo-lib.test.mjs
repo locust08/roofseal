@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {breadcrumbLd, canonicalUrl, describe, jsonLd, metaTitle, organizationLd, slugProblem, redirectPath, summarize} from '../src/lib/seo.ts';
+import {blogPostingLd, breadcrumbLd, canonicalUrl, describe, gtmId, jsonLd, metaTitle, organizationLd, slugProblem, redirectPath, summarize} from '../src/lib/seo.ts';
 
 const origin = 'https://example.test';
 
@@ -58,4 +58,19 @@ test('an editor description is kept; the boilerplate one gives way to the page t
   assert.equal(describe('Written by hand.', 'Page text.'), 'Written by hand.');
   assert.equal(describe('Metal roofing, doors and frames manufacturer in Malaysia.', '', 'Page text.'), 'Page text.');
   assert.equal(describe(undefined), 'Metal roofing, doors and frames manufacturer in Malaysia.');
+});
+
+test('a tag manager container is used only when its ID is well formed', () => {
+  assert.equal(gtmId('GTM-ABC123'), 'GTM-ABC123');
+  for (const value of [undefined, '', 'G-12345', "GTM-X');alert(1)//"]) assert.equal(gtmId(value), null);
+});
+
+test('a blog post names its author and dates only when an editor wrote them', () => {
+  const post = {title: 'T', excerpt: '', cover: ''};
+  const plain = blogPostingLd('https://x.test', 'https://x.test/blogs/t', post);
+  assert.ok(!('author' in plain) && !('datePublished' in plain) && !('dateModified' in plain));
+  const full = blogPostingLd('https://x.test', 'https://x.test/blogs/t', {...post, author: 'A Person', publishedOn: '2026-01-05', updatedOn: 'next week'});
+  assert.deepEqual(full.author, {'@type': 'Person', name: 'A Person'});
+  assert.equal(full.datePublished, '2026-01-05');
+  assert.ok(!('dateModified' in full), 'a date that is not YYYY-MM-DD is not a machine date');
 });

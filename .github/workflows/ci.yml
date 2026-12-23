@@ -70,4 +70,4 @@ jobs:
         run: npm run check:bundle
 
       - name: Unit tests
-        run: node --test --test-force-exit tests/{seo-lib,images-lib,format,enquiry-lib,bundle-check,client-imports,deploy-script,lexical,remote-scripts}.test.mjs
+        run: node --test --test-force-exit tests/{seo-lib,images-lib,redirects-csv,asset-budget,check-links,format,enquiry-lib,bundle-check,client-imports,deploy-script,lexical,remote-scripts}.test.mjs

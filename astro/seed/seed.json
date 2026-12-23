@@ -885,6 +885,26 @@
           "slug": "source_url",
           "label": "Original address",
           "type": "string"
+        },
+        {
+          "slug": "author_name",
+          "label": "Author",
+          "type": "string"
+        },
+        {
+          "slug": "published_on",
+          "label": "Published on (YYYY-MM-DD)",
+          "type": "string"
+        },
+        {
+          "slug": "updated_on",
+          "label": "Updated on (YYYY-MM-DD)",
+          "type": "string"
+        },
+        {
+          "slug": "sources",
+          "label": "Sources (one per line)",
+          "type": "text"
         }
       ]
     },

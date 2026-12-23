@@ -151,3 +151,13 @@ test('the 404 page keeps the navigation, and every page can skip to its content'
   const contact = await html('/contact-us');
   for (const [frame] of contact.matchAll(/<iframe[^>]*>/g)) assert.match(frame, /title="[^"]+"/);
 });
+
+test('a blog post shows its author, dates and sources once an editor fills them in, and nothing before', async () => {
+  const slug = 'the-ultimate-guide-to-choosing-the-right-roofing-material-for-your-home-or-business';
+  assert.doesNotMatch(await html(`/blogs/${slug}`), /Written by|Sources<\/h2>/);
+  await withEntry(cookie, 'resources', slug, {author_name: 'Test Author', published_on: '2026-01-05', updated_on: '2026-02-06', sources: 'First source\nSecond source'}, async () => {
+    const body = await html(`/blogs/${slug}`);
+    for (const text of ['Written by Test Author', 'Published 2026-01-05', 'Updated 2026-02-06', 'First source', 'Second source']) assert.ok(body.replace(/<!--[^>]*-->/g, '').includes(text), text);
+    assert.equal(ld(body).find((item) => item['@type'] === 'BlogPosting').author.name, 'Test Author');
+  });
+});
