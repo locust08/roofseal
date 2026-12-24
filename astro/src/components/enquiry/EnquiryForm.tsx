@@ -46,6 +46,8 @@ export function EnquiryForm({ kind, productSlugs = [], onSuccess, onPendingChang
       const result = await response.json();
       if (!mounted.current) return;
       if (!response.ok) { setError(result.error || "Your enquiry could not be saved. Please try again."); return; }
+      // The lead event, for a tag manager when one is configured. It carries no personal details.
+      (window as unknown as { dataLayer?: object[] }).dataLayer?.push({ event: "generate_lead", form: kind });
       onSuccess(result.reference);
     } catch {
       if (mounted.current) setError("We could not confirm your submission. Please retry this form; the same enquiry will not be duplicated.");

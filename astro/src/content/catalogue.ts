@@ -1,6 +1,7 @@
 import { getEmDashEntry, getEmDashReferences } from "emdash";
 import { parseProductApplication, type ProductApplication } from "../lib/application";
 import type { QuoteItem } from "../lib/links";
+import type { PanelSeo } from "../lib/seo";
 import { type EditAttr, mediaAlt, mediaSrc } from "./defaults";
 
 export type Data = Record<string, unknown> & { id: string; slug: string; status: string };
@@ -86,6 +87,7 @@ export async function loadProduct(slug: string) {
   return {
     view,
     related: await Promise.all(related.map((product) => productCard(product))),
+    panel: data.seo as PanelSeo | undefined,
     seo: { title: text(data.seo_title) || view.title, description: text(data.seo_description) || undefined },
     edit: edits(entry.edit, PRODUCT_EDITS),
   };
@@ -138,6 +140,7 @@ export async function loadCategory(slug: string) {
     subcategories: subcategories.sort(byOrder).map(categoryCard),
     faqs: list(data.faqs).map((faq) => ({ question: text(faq.question), answer: text(faq.answer), group: text(faq.group) })),
     products: await Promise.all(products.sort(byOrder).map((product) => productCard(product))),
+    panel: data.seo as PanelSeo | undefined,
     seo: { title: text(data.seo_title) || view.title, description: text(data.seo_description) || undefined },
     edit: edits(entry.edit, CATEGORY_EDITS),
   };

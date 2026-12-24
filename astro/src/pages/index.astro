@@ -7,6 +7,6 @@ import { loadSite } from "../content/site";
 
 const [site, home] = await Promise.all([loadSite(), loadHome()]);
 ---
-<Base bare title={home.content.seo_title} description={home.content.seo_description}>
+<Base bare title={home.content.seo_title} description={home.content.seo_description} seo={home.panel} summary={[home.content.building_text]}>
   <HomeRoot client:load site={site} pathname={Astro.url.pathname} {...home} />
 </Base>

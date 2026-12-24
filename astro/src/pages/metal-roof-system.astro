@@ -8,6 +8,6 @@ import { loadSite } from "../content/site";
 const [site, page] = await Promise.all([loadSite(), loadSystem()]);
 if (!page) return new Response(null, { status: 404 });
 ---
-<Base title={page.content.seo_title} description={page.content.seo_description}>
+<Base title={page.content.seo_title} description={page.content.seo_description} seo={page.panel} summary={[page.description]}>
   <CatalogPageRoot client:load site={site} pathname={Astro.url.pathname} kind="system" page={page} />
 </Base>

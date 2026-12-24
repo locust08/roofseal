@@ -3,13 +3,14 @@ import type { ProductApplication } from "../../lib/application";
 import { BlurHeading } from "../shared/BlurHeading";
 import { Copy, Heading, Plain } from "../shared/Text";
 import styles from "./product-information.module.css";
+import { Img } from "../shared/Img";
 
 export function ProductInformation({ more, application, edit }: { more: ProductView["more"]; application: ProductApplication | null; edit: ProductEdit }) {
   if (application) return <section className={`narrow ${styles.information}`} aria-label="More Information">
     <div className={styles.label}>More Information</div>
     <div className={styles.body}>
       <BlurHeading>Application</BlurHeading>
-      <img className={styles.applicationImage} src={application.image} alt={application.imageAlt} width={application.imageWidth} height={application.imageHeight} />
+      <Img className={styles.applicationImage} src={application.image} alt={application.imageAlt} width={application.imageWidth} height={application.imageHeight} />
       <div className={styles.tableScroll} role="region" aria-label="Fastener application table" tabIndex={0}>
         <table className={styles.applicationTable}>
           <caption className={styles.tableCaption}>Fastener application and model selection</caption>

@@ -192,7 +192,8 @@
       "supports": [
         "drafts",
         "revisions",
-        "preview"
+        "preview",
+        "seo"
       ],
       "urlPattern": "/about",
       "fields": [
@@ -427,7 +428,8 @@
       "supports": [
         "drafts",
         "revisions",
-        "preview"
+        "preview",
+        "seo"
       ],
       "fields": [
         {
@@ -595,7 +597,8 @@
       "supports": [
         "drafts",
         "revisions",
-        "preview"
+        "preview",
+        "seo"
       ],
       "fields": [
         {
@@ -749,7 +752,8 @@
       "supports": [
         "drafts",
         "revisions",
-        "preview"
+        "preview",
+        "seo"
       ],
       "fields": [
         {
@@ -881,6 +885,26 @@
           "slug": "source_url",
           "label": "Original address",
           "type": "string"
+        },
+        {
+          "slug": "author_name",
+          "label": "Author",
+          "type": "string"
+        },
+        {
+          "slug": "published_on",
+          "label": "Published on (YYYY-MM-DD)",
+          "type": "string"
+        },
+        {
+          "slug": "updated_on",
+          "label": "Updated on (YYYY-MM-DD)",
+          "type": "string"
+        },
+        {
+          "slug": "sources",
+          "label": "Sources (one per line)",
+          "type": "text"
         }
       ]
     },
@@ -971,7 +995,8 @@
       "supports": [
         "drafts",
         "revisions",
-        "preview"
+        "preview",
+        "seo"
       ],
       "urlPattern": "/",
       "fields": [
@@ -1217,7 +1242,8 @@
       "supports": [
         "drafts",
         "revisions",
-        "preview"
+        "preview",
+        "seo"
       ],
       "urlPattern": "/why-roofseal",
       "fields": [
@@ -1288,7 +1314,8 @@
       "supports": [
         "drafts",
         "revisions",
-        "preview"
+        "preview",
+        "seo"
       ],
       "urlPattern": "/doors-frames-division",
       "fields": [
@@ -1359,7 +1386,8 @@
       "supports": [
         "drafts",
         "revisions",
-        "preview"
+        "preview",
+        "seo"
       ],
       "urlPattern": "/metal-roofing-division",
       "fields": [
@@ -1404,7 +1432,8 @@
       "supports": [
         "drafts",
         "revisions",
-        "preview"
+        "preview",
+        "seo"
       ],
       "urlPattern": "/roof-covering",
       "fields": [
@@ -1454,7 +1483,8 @@
       "supports": [
         "drafts",
         "revisions",
-        "preview"
+        "preview",
+        "seo"
       ],
       "urlPattern": "/metal-roof-system",
       "fields": [
@@ -1525,7 +1555,8 @@
       "supports": [
         "drafts",
         "revisions",
-        "preview"
+        "preview",
+        "seo"
       ],
       "urlPattern": "/privacy-policy",
       "fields": [
@@ -1586,7 +1617,8 @@
       "supports": [
         "drafts",
         "revisions",
-        "preview"
+        "preview",
+        "seo"
       ],
       "urlPattern": "/terms-and-conditions",
       "fields": [
@@ -1647,7 +1679,8 @@
       "supports": [
         "drafts",
         "revisions",
-        "preview"
+        "preview",
+        "seo"
       ],
       "urlPattern": "/career",
       "fields": [
@@ -1738,7 +1771,8 @@
       "supports": [
         "drafts",
         "revisions",
-        "preview"
+        "preview",
+        "seo"
       ],
       "urlPattern": "",
       "fields": [
@@ -1840,7 +1874,8 @@
       "supports": [
         "drafts",
         "revisions",
-        "preview"
+        "preview",
+        "seo"
       ],
       "urlPattern": "/contact-us",
       "fields": [

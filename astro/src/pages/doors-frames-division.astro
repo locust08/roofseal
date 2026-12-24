@@ -7,6 +7,6 @@ import { loadSite } from "../content/site";
 
 const [site, page] = await Promise.all([loadSite(), loadDoorsFrames()]);
 ---
-<Base title={page.content.seo_title} description={page.content.seo_description}>
+<Base title={page.content.seo_title} description={page.content.seo_description} seo={page.panel} summary={[page.content.intro_text]}>
   <DoorsFramesRoot client:load site={site} pathname={Astro.url.pathname} page={page} />
 </Base>

@@ -1,4 +1,5 @@
 import {execFile, execFileSync} from 'node:child_process';
+import {readFileSync} from 'node:fs';
 import {promisify} from 'node:util';
 export const base = process.env.ASTRO_BASE ?? 'http://localhost:4322';
 export const html = async (path, headers) => (await fetch(base + path, {headers})).text();
@@ -45,8 +46,14 @@ const region = (body) => body.match(/<main[\s\S]*<\/main>/)?.[0] ?? body.match(/
 export const mainText = (body) => region(body)
   .replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, '');
 
-// A page title with the live site's repeated suffix ("X | Roofseal | Roofseal") collapsed.
-export const titleOf = (body) => (body.match(/<title>([^<]*)<\/title>/)?.[1] ?? '').replace(/( \| Roofseal)+$/, ' | Roofseal');
+// A page title with the live site's repeated brand ("X | Roofseal | Roofseal") collapsed: the site name
+// is added once, and not at all when the title already names it.
+export const titleOf = (body) => (body.match(/<title>([^<]*)<\/title>/)?.[1] ?? '').replace(/( \| Roofseal)+$/, ' | Roofseal')
+  .replace(/^(.*Roofseal.*) \| Roofseal$/, '$1');
+
+// The picture behind a resized or converted address: /_image of a media file, or a WebP copy of a bundled one.
+const copies = Object.fromEntries(Object.entries(JSON.parse(readFileSync(new URL('../src/content/optimized-images.json', import.meta.url), 'utf8'))).map(([from, to]) => [to, from]));
+export const originalPicture = (src) => (src.startsWith('/_image?') ? new URL(src, 'http://x').searchParams.get('href') : copies[src] ?? src);
 
 // Change fields of a fixed entry, run the check, put the old values back.
 export async function withEntry(cookie, collection, slug, data, check) {

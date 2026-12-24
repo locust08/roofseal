@@ -1,0 +1,3 @@
+# Pictures and fonts change rarely but keep their file names, so they are cached for a day and refreshed in the background.
+/sites/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

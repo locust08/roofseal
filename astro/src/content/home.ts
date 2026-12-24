@@ -49,7 +49,7 @@ async function resolveMarkers(rows: Row[]): Promise<BuildingMarker[]> {
 }
 
 export async function loadHome() {
-  const [{ content: raw, edit }, divisions] = await Promise.all([loadEntry("page_home", "home", defaults), loadProjects()]);
+  const [{ content: raw, edit, panel }, divisions] = await Promise.all([loadEntry("page_home", "home", defaults), loadProjects()]);
   const rows = (key: "hero_cards" | "credentials" | "divisions" | "brands" | "markers") => fixedRows(raw[key], defaults[key] as Row[]);
   const markers = await resolveMarkers(rows("markers"));
   const content = {
@@ -60,6 +60,6 @@ export async function loadHome() {
     brands: rows("brands").map((row, i) => ({ title: text(row.title), name: text(row.name), text: text(row.text), image: mediaSrc(row.image, defaults.brands[i].image), hover: mediaSrc(row.hover_image, defaults.brands[i].hover_image) })),
     first_marker: raw.first_marker,
   };
-  return { content, edit, markers, projects: divisions };
+  return { content, edit, panel, markers, projects: divisions };
 }
 export type HomeView = Awaited<ReturnType<typeof loadHome>>;

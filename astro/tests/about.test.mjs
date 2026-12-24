@@ -5,7 +5,7 @@ import {adminCookie, api, base, html, listAll, seedContent} from './helpers.mjs'
 const live = process.env.BASELINE ?? 'https://roofseal.sites.locus-t.com';
 // Visible text of <main> and <footer>, ignoring whitespace.
 const visible = (body) => ['main', 'footer'].map((tag) => (body.match(new RegExp(`<${tag}[\\s\\S]*</${tag}>`))?.[0] ?? '')
-  .replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, '')).join('|');
+  .replace(/<script[\s\S]*?<\/script>/g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, '')).join('|');
 
 let cookie;
 before(async () => {
@@ -29,11 +29,13 @@ test('About reads the same as the live page', async () => {
   assert.equal(r.status, 200);
   const body = await r.text();
   assert.match(body, /<title>About Us \| Roofseal<\/title>/);
-  assert.equal(visible(body), visible(await (await fetch(live + '/about')).text()));
+  // A blog category is left out of the menu while it has no posts, and a new database has none yet.
+  const menu = (text) => text.replace(/(Articles)?(News)?(Events)?ContactDetails/, 'ContactDetails');
+  assert.equal(menu(visible(body)), menu(visible(await (await fetch(live + '/about')).text())));
 });
 
 test('images come from the media library', async () => {
-  assert.match(await html('/about'), /src="\/_emdash\/api\/media\/file\//);
+  assert.match(await html('/about'), /src="\/_image\?href=%2F_emdash%2Fapi%2Fmedia%2Ffile%2F/);
 });
 
 test('a published change shows, with its highlight', () => withData({team_heading: 'Changed *heading*'}, async () => {

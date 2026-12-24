@@ -8,6 +8,7 @@ import { Copy, Heading, Plain } from "../shared/Text";
 import { Testimonials } from "../shared/Testimonials";
 import { Breadcrumbs, Icon } from "../shared/ui";
 import styles from "./about.module.css";
+import { Img } from "../shared/Img";
 
 const a = (node: string, name: string) => asset(`28318:${node}`, name);
 // Icons and the stagger order are part of the design, not content.
@@ -41,7 +42,7 @@ export function AboutPage({ content, edit, site }: { content: AboutContent; edit
     <main className={styles.about}>
       <Breadcrumbs items={[{ label: "About Us" }]} />
       <section className={styles.intro}>
-        <img
+        <Img
           className={styles.introBackground}
           src={a("3860", "imgSectionBackground")}
           alt=""
@@ -67,29 +68,29 @@ export function AboutPage({ content, edit, site }: { content: AboutContent; edit
           </div>
           <div className={styles.collage}>
             <div className={styles.collageTop} {...edit.collage_top}>
-              <img
+              <Img
                 src={content.collage_top.src}
                 alt={content.collage_top.alt}
               />
             </div>
             <div className={styles.collageBottom} {...edit.collage_bottom}>
-              <img
+              <Img
                 src={content.collage_bottom.src}
                 alt={content.collage_bottom.alt}
               />
             </div>
             <div className={styles.collageRight} {...edit.collage_right}>
-              <img
+              <Img
                 src={content.collage_right.src}
                 alt={content.collage_right.alt}
               />
             </div>
-            <img
+            <Img
               className={styles.decor}
               src={a("3860", "imgGroup1171274887")}
               alt=""
             />
-            <img
+            <Img
               className={styles.decorSmall}
               src={a("3860", "imgGroup1171274886")}
               alt=""
@@ -99,9 +100,9 @@ export function AboutPage({ content, edit, site }: { content: AboutContent; edit
       </section>
       <section className={styles.values} id="core-values">
         <div className={styles.responsiveValuesBackground} aria-hidden="true">
-          <img src="/sites/roofseal/about/core-values-mobile.webp" alt="" />
+          <Img src="/sites/roofseal/about/core-values-mobile.webp" alt="" />
         </div>
-        <img
+        <Img
           className={styles.valuesBackground}
           src="/sites/roofseal/about/core-values-desktop.webp"
           alt=""
@@ -139,12 +140,12 @@ export function AboutPage({ content, edit, site }: { content: AboutContent; edit
         </div>
       </section>
       <section className={styles.team}>
-        <img
+        <Img
           className={styles.teamLayer}
           src={a("3787", "imgSectionBackground1")}
           alt=""
         />
-        <img
+        <Img
           className={styles.teamPhoto}
           {...edit.team_photo}
           src={content.team_photo.src}
@@ -154,7 +155,7 @@ export function AboutPage({ content, edit, site }: { content: AboutContent; edit
           <Heading value={content.team_heading} edit={edit.team_heading} />
           <Plain value={content.team_text} edit={edit.team_text} />
         </div>
-        <img
+        <Img
           className={styles.bottomCut}
           src={a("3787", "imgSectionBackground3")}
           alt=""
@@ -168,7 +169,7 @@ export function AboutPage({ content, edit, site }: { content: AboutContent; edit
             <div className={styles.logos} {...edit.cert_logos}>
               {content.cert_logos.map((logo, i) => (
                 <div key={i} className={styles[`logo${i}`]}>
-                  <img src={logo.image} alt={logo.alt} />
+                  <Img src={logo.image} alt={logo.alt} />
                 </div>
               ))}
             </div>
@@ -176,7 +177,7 @@ export function AboutPage({ content, edit, site }: { content: AboutContent; edit
           <div className={styles.certificateImages} {...edit.certificates}>
             {content.certificates.map((certificate, i) => (
               <div key={i}>
-                <img
+                <Img
                   className={i ? styles.certificateSecond : styles.certificateFirst}
                   src={certificate.image}
                   alt={certificate.alt}
@@ -187,7 +188,7 @@ export function AboutPage({ content, edit, site }: { content: AboutContent; edit
         </div>
       </section>
       <section className={styles.milestones}>
-        <img
+        <Img
           className={styles.topCut}
           src={a("3735", "imgSectionBackground")}
           alt=""
@@ -238,7 +239,7 @@ export function AboutPage({ content, edit, site }: { content: AboutContent; edit
                     <BlurHeading>
                       <em>{year}</em>
                     </BlurHeading>
-                    {image && <img src={image} alt={`Roofseal in ${year}`} />}
+                    {image && <Img src={image} alt={`Roofseal in ${year}`} />}
                     <p>{text}</p>
                   </article>
                 );
@@ -247,7 +248,7 @@ export function AboutPage({ content, edit, site }: { content: AboutContent; edit
             </div>
           </div>
         </div>
-        <img
+        <Img
           className={styles.bottomCut}
           src={a("3735", "imgSectionBackground1")}
           alt=""
@@ -255,7 +256,7 @@ export function AboutPage({ content, edit, site }: { content: AboutContent; edit
       </section>
       <div className={styles.pageEnd}>
         <Testimonials site={site} />
-        <img className={styles.bottomCut} src={a("3966", "imgSectionBackground")} alt="" />
+        <Img className={styles.bottomCut} src={a("3966", "imgSectionBackground")} alt="" />
       </div>
     </main>
   );

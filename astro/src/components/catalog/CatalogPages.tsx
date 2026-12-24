@@ -5,6 +5,7 @@ import { Banner, Breadcrumbs, Cta } from "../shared/ui";
 import { Copy, Heading, Plain, Title } from "../shared/Text";
 import { CategoryGrid, ProductGrid } from "./catalog-grids";
 import styles from "./catalog.module.css";
+import { Img } from "../shared/Img";
 
 const productsCrumb = { label: "Products", href: "/metal-roofing-division" };
 const divisionCrumb = { label: "Metal Roofing Division", href: "/metal-roofing-division" };
@@ -41,7 +42,7 @@ export function CoveringPage({ site, page }: { site: Site; page: CoveringView })
       <CategoryGrid categories={page.categories} />
     </section>
     <section className={styles.faq}>
-      <img className={styles.cut} src={asset("28352:1975", "imgSectionBackground")} alt="" />
+      <Img className={styles.cut} src={asset("28352:1975", "imgSectionBackground")} alt="" />
       <div className={styles.columns}>
         {groups.map((group) => <div key={group.key}>
           <Title value={group.heading} edit={group.edit} />
@@ -69,7 +70,7 @@ export function SystemPage({ site, page }: { site: Site; page: SystemView }) {
       <ProductGrid products={page.products} />
     </section>
     <section className={styles.info}>
-      <img className={styles.cut} src={asset("28401:5604", "imgSectionBackground")} alt="" />
+      <Img className={styles.cut} src={asset("28401:5604", "imgSectionBackground")} alt="" />
       <div className={styles.columns}>
         <div>
           <Title value={content.more_title} edit={edit.more_title} />

@@ -37,3 +37,37 @@ jobs:
         env:
           # Payload refuses to build without a secret. This one only satisfies the build and protects nothing.
           PAYLOAD_SECRET: ci-build-only-not-a-secret
+
+  # The live site. Tests that need a running site with migrated content are run locally: that content is not in git.
+  astro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: astro
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: astro/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+
+      - name: Check the Worker size
+        run: npm run check:bundle
+
+      - name: Unit tests
+        run: node --test --test-force-exit tests/{seo-lib,images-lib,redirects-csv,asset-budget,check-links,format,enquiry-lib,bundle-check,client-imports,deploy-script,lexical,remote-scripts}.test.mjs

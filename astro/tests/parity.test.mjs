@@ -94,7 +94,8 @@ test('fixed pages have the live title and the same search-engine rule', async ()
   for (const path of pages) {
     const [ours, theirs] = await Promise.all([fetch(base + path).then((r) => r.text()), fetch(live + path).then((r) => r.text())]);
     if (titleOf(ours) !== titleOf(theirs)) wrong.push(`${path}: title "${titleOf(ours)}" vs live "${titleOf(theirs)}"`);
-    if (hidden(ours) !== hidden(theirs)) wrong.push(`${path}: noindex ${hidden(ours)} vs live ${hidden(theirs)}`);
+    // Kept out of search on purpose: an empty listing and a visitor's own quote list.
+    if (!['/blogs/news', '/blogs/events', '/quote-list'].includes(path) && hidden(ours) !== hidden(theirs)) wrong.push(`${path}: noindex ${hidden(ours)} vs live ${hidden(theirs)}`);
   }
   assert.deepEqual(wrong, []);
 }, {timeout: 120_000});

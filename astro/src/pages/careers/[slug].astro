@@ -13,6 +13,6 @@ const [published, site, banner, page] = await Promise.all([loadCareers(), loadSi
 // The previewed version takes the place of the published one.
 const positions = [position, ...published.filter((other) => other.id !== position.id)];
 ---
-<Base title={page.content.seo_title} description={page.content.seo_description} noindex>
+<Base title={page.content.seo_title} description={page.content.seo_description} noindex seo={page.panel}>
   <CareerRoot client:load site={site} pathname="/career" positions={positions} banner={banner} page={page} />
 </Base>

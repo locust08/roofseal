@@ -1,31 +1,74 @@
 ---
+import { env } from "cloudflare:workers";
+import { getSeoMeta } from "emdash";
 import "../styles/fonts.css";
 import "../styles/globals.css";
 import "../styles/roofseal.css";
 import icon from "../assets/icon.svg?url";
+import { loadSettings } from "../content/site";
+import { publicOrigin } from "../lib/public-origin";
+import { canonicalUrl, describe, gtmId, jsonLd, metaTitle, organizationLd, type PanelSeo, websiteLd } from "../lib/seo";
 
 interface Props {
   title: string;
   description?: string;
-  canonical?: string;
+  /** The page's own words, used when there is no written description. */
+  summary?: (string | undefined)[];
+  /** The entry's SEO panel; anything set there wins. */
+  seo?: PanelSeo;
+  image?: string;
   noindex?: boolean;
   /** The title as given, without the site name added. */
   bare?: boolean;
+  /** Structured data for this page, given the site's public origin. */
+  ld?: (origin: string, url: string) => unknown[];
 }
-const { title, description = "Metal roofing, doors and frames manufacturer in Malaysia.", canonical, noindex, bare } = Astro.props;
+const { title, description, summary = [], seo, image, noindex, bare, ld } = Astro.props;
+
+// Analytics stay off until a container ID is configured (needs the client's approval and consent wording).
+const gtm = gtmId((env as unknown as Record<string, string | undefined>).GTM_ID);
+const origin = publicOrigin((env as unknown as Record<string, string | undefined>).EMDASH_SITE_URL, Astro.url.origin, true)!;
+const url = canonicalUrl(origin, Astro.url.pathname, seo?.canonical);
+const shownTitle = seo?.title ? metaTitle(seo.title) : bare ? title : metaTitle(title);
+const shownDescription = describe(seo?.description || description, ...summary);
+const panelImage = seo?.image ? getSeoMeta({ data: {}, seo: { ...seo, image: seo.image } as never }, { siteUrl: origin }).ogImage : null;
+const shareImage = new URL(panelImage || image || "/sites/roofseal/bugherd/logo-dark.png", origin).href;
+// A preview shows unpublished text: it never belongs in search results.
+const hidden = noindex || seo?.noIndex || Astro.url.searchParams.has("_preview");
+const settings = (await loadSettings()).content;
+const data = [organizationLd(origin, settings), ...(Astro.url.pathname === "/" ? [websiteLd(origin)] : []), ...(ld?.(origin, url) ?? [])];
+const found = Astro.response.status !== 404;
 ---
 <!doctype html>
 <html lang="en" data-scroll-behavior="smooth" class="h-full antialiased">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{bare ? title : `${title} | Roofseal`}</title>
-    <meta name="description" content={description} />
-    {canonical && <link rel="canonical" href={canonical} />}
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <title>{shownTitle}</title>
+    <meta name="description" content={shownDescription} />
+    {hidden && <meta name="robots" content="noindex, nofollow" />}
+    {found && <link rel="canonical" href={url} />}
+    {found && (
+      <Fragment>
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Roofseal" />
+        <meta property="og:title" content={shownTitle} />
+        <meta property="og:description" content={shownDescription} />
+        <meta property="og:url" content={url} />
+        <meta property="og:image" content={shareImage} />
+        <meta name="twitter:card" content="summary_large_image" />
+        {data.map((item) => <script is:inline type="application/ld+json" set:html={jsonLd(item)} />)}
+      </Fragment>
+    )}
+    {gtm && found && <script is:inline define:vars={{ gtm }}>
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      document.head.appendChild(Object.assign(document.createElement("script"), { async: true, src: `https://www.googletagmanager.com/gtm.js?id=${gtm}` }));
+    </script>}
     <link rel="icon" href={icon} type="image/svg+xml" />
   </head>
   <body class="min-h-full">
+    <a class="skip-link" href="#content">Skip to content</a>
     <slot />
     {/* The client pins review feedback with BugHerd. The key is the public one the previous site used. */}
     {import.meta.env.PROD && <script is:inline async src="https://www.bugherd.com/sidebarv2.js?apikey=5vkosux5eqxxs3z2ogxsjw"></script>}

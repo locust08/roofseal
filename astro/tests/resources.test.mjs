@@ -87,7 +87,7 @@ test('a new resource: file labels, rich text and materials; a catalogue without 
 });
 
 test('category pages name their canonical address', async () => {
-  for (const path of ['/blogs/articles', '/blogs/news', '/blogs/events']) assert.ok((await html(path)).includes(`rel="canonical" href="${path}"`), path);
+  for (const path of ['/blogs/articles', '/blogs/news', '/blogs/events']) assert.ok((await html(path)).includes(`rel="canonical" href="${base}${path}"`), path);
 });
 
 test('catalogue PDFs open in the browser instead of downloading', async () => {

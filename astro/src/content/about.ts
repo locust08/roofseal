@@ -14,7 +14,7 @@ const images = {
 
 /** Entry values resolved to plain strings, so the components never see a null or an EmDash image. */
 export async function loadAbout() {
-  const { content: raw, edit } = await loadEntry("page_about", "about", defaults);
+  const { content: raw, edit, panel } = await loadEntry("page_about", "about", defaults);
   const rows = (key: "values" | "cert_logos" | "certificates" | "milestones" | "esg") => raw[key] as Row[];
   const image = (key: keyof typeof images) => ({
     src: mediaSrc(raw[key], defaults[key]),
@@ -34,7 +34,7 @@ export async function loadAbout() {
     milestones: rows("milestones").map((row, i) => ({ year: text(row.year), text: text(row.text), image: rowImage(row, i, defaults.milestones) })),
     esg: rows("esg").map((row, i) => ({ title: text(row.title), bullets: text(row.bullets), image: rowImage(row, i, defaults.esg) })),
   };
-  return { content, edit };
+  return { content, edit, panel };
 }
 
 export type AboutContent = Awaited<ReturnType<typeof loadAbout>>["content"];

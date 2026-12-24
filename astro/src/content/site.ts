@@ -1,3 +1,5 @@
+import { blogCategories } from "./resource-links";
+import { loadResources } from "./resources";
 import { getMenu } from "emdash";
 import seed from "../../seed/seed.json";
 import { loadEntry } from "./entry";
@@ -21,9 +23,18 @@ async function menu(name: string) {
     : { title: seeded.label, items: fromSeed(seeded.items) };
 }
 
+/** The site settings alone, for what every document head needs. */
+export const loadSettings = () => loadEntry("site_settings", "main", defaults);
+
+/** A blog category with no published post has no menu link until it has one. */
+function withPosts(items: NavItem[], empty: Set<string>): NavItem[] {
+  return items.filter((item) => !empty.has(item.href)).map((item) => ({ ...item, children: withPosts(item.children ?? [], empty) }));
+}
+
 export async function loadSite(): Promise<Site> {
-  const [settings, primary, legal, ...footer] = await Promise.all([
-    loadEntry("site_settings", "main", defaults),
+  const [posts, settings, primary, legal, ...footer] = await Promise.all([
+    loadResources("article"),
+    loadSettings(),
     menu("primary"),
     menu("footer-legal"),
     menu("footer-quick"),
@@ -31,9 +42,14 @@ export async function loadSite(): Promise<Site> {
     menu("footer-doors"),
     menu("footer-resources"),
   ]);
+  const empty = new Set<string>(blogCategories.filter((category) => !posts.some((post) => post.category === category.value)).map((category) => category.href));
   return {
     settings: settings.content,
     edit: settings.edit,
-    menus: { primary: primary.items, legal: legal.items, footer },
+    menus: {
+      primary: withPosts(primary.items, empty),
+      legal: legal.items,
+      footer: footer.map((column) => ({ ...column, items: withPosts(column.items, empty) })),
+    },
   };
 }

@@ -332,6 +332,10 @@ export interface Resource {
   seo_description?: string;
   editorial_notes?: string;
   source_url?: string;
+  author_name?: string;
+  published_on?: string;
+  updated_on?: string;
+  sources?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;

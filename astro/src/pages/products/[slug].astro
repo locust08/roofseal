@@ -3,12 +3,13 @@
 import Base from "../../layouts/Base.astro";
 import { ProductRoot } from "../../components/product/ProductRoot";
 import { loadProduct } from "../../content/catalogue";
+import { productLd } from "../../lib/seo";
 import { loadSite } from "../../content/site";
 
 const product = await loadProduct(Astro.params.slug!);
 if (!product) return new Response(null, { status: 404 });
 const site = await loadSite();
 ---
-<Base title={product.seo.title} description={product.seo.description}>
+<Base title={product.seo.title} description={product.seo.description} seo={product.panel} summary={[product.view.description]} image={product.view.image} ld={(origin, url) => [productLd(origin, url, { ...product.view, category: product.view.category, images: product.view.gallery.map((image) => image.url) })]}>
   <ProductRoot client:load site={site} pathname={Astro.url.pathname} product={product.view} related={product.related} edit={product.edit} />
 </Base>

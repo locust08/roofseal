@@ -38,7 +38,7 @@ test('the BlueScope page reads the same as the live page', async () => {
   const [ours, theirs] = await Promise.all([html(path), (await fetch(live + path)).text()]);
   assert.equal(titleOf(ours), titleOf(theirs));
   assert.equal(mainText(ours), mainText(theirs));
-  assert.match(ours, /<link rel="canonical" href="\/materials-from-bluescope-malaysia"/);
+  assert.match(ours, /<link rel="canonical" href="https?:\/\/[^"]+\/materials-from-bluescope-malaysia"/);
 });
 
 test('it has three tabs, a steel table and colour charts that load', async () => {

@@ -88,3 +88,36 @@ Point the proxy's `UPSTREAM_ORIGIN` back to `https://roofseal.easondev.workers.d
 - No sitemap, search page or image resizing beyond the card pictures: the live site has none.
 - No change to the old site's data. Email and Google Sheets delivery stay off; career applications stay closed.
 - The `roofseal-spike*` resources in the account stay until the owner says to delete them.
+
+## Search (SEO) settings
+
+After the first deploy that has them, turn on the SEO panel for the public collections (once; safe to run again):
+
+```bash
+BASE=https://roofseal.sites.locus-t.com ALLOW_REMOTE=yes node scripts/enable-seo.mjs
+```
+
+It needs `EMDASH_TOKEN` (administrator scope) in your shell. Each entry then has title, description, social image,
+canonical and "hide from search" fields. `/sitemap.xml`, the canonical tags and the structured data are built by the site.
+
+The same script adds the optional blog fields (author, published on, updated on, sources). Nothing shows until they are filled in.
+
+### Old-domain redirects (only when `www.roofseal.com.my` is approved to move)
+
+`scripts/data/old-site-redirects.csv` holds the old addresses that have a matching page here. The SEO lead approves it first.
+Old PDFs and unmatched addresses are not in it. With `EMDASH_TOKEN` set as above:
+
+```bash
+BASE=https://roofseal.sites.locus-t.com ALLOW_REMOTE=yes node scripts/redirects.mjs import scripts/data/old-site-redirects.csv --dry-run
+```
+
+Run it again without `--dry-run` to add the rules. `export` and `export-404` write the current rules and the 404 log to CSV.
+
+### Analytics
+
+No tag manager loads until the client approves the container and the consent wording. Then add `GTM_ID:GTM-XXXXXXX`
+to `VARS` in `scripts/deploy.mjs` and deploy. A saved enquiry pushes `generate_lead` to `dataLayer`, without personal details.
+
+### After a deploy
+
+Run the "Site check" workflow on GitHub (internal links and Lighthouse reports), or `BASE=<site> node scripts/check-links.mjs`.

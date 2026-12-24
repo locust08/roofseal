@@ -8,6 +8,6 @@ import { loadSite } from "../content/site";
 
 const [resources, site, banner] = await Promise.all([loadResources("catalogue"), loadSite(), loadBanner("catalogues")]);
 ---
-<Base title={banner.content.seo_title} description={banner.content.seo_description}>
+<Base title={banner.content.seo_title} description={banner.content.seo_description} seo={banner.panel} summary={[`${banner.content.title}. ${banner.content.intro}`]}>
   <ResourceRoot client:load site={site} pathname={Astro.url.pathname} page="listing" kind="catalogues" resources={resources}  banner={banner} />
 </Base>

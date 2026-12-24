@@ -8,6 +8,7 @@ import { Heading, Plain } from "../shared/Text";
 import { Banner, Breadcrumbs, DiagonalButton, Icon } from "../shared/ui";
 import { EnquiryForm } from "./EnquiryForm";
 import styles from "./enquiry.module.css";
+import { Img } from "../shared/Img";
 
 const lines = (value: string) => value.split("\n").filter((line) => line.trim());
 
@@ -59,7 +60,7 @@ export function EnquiryPage({ kind, site, page }: { kind: "contact" | "quote"; s
           {!ready ? <p role="status">Loading your quote list…</p> : items.length ? <>
             <p>{items.length} {items.length === 1 ? "product" : "products"} in your quote list.</p>
             <ul className={styles.products}>{items.map((item) => <li key={item.slug}>
-              <a href={`/products/${encodeURIComponent(item.slug)}`} tabIndex={pending ? -1 : undefined}>{item.image && <img src={item.image} alt="" />}<span>{item.title}</span></a>
+              <a href={`/products/${encodeURIComponent(item.slug)}`} tabIndex={pending ? -1 : undefined}>{item.image && <Img src={item.image} alt="" />}<span>{item.title}</span></a>
               <button type="button" disabled={pending} aria-label={`Remove ${item.title}`} onClick={() => removeQuote(item.id)}>Remove <Icon name="close" /></button>
             </li>)}</ul>
           </> : <Plain value={content.quote_empty_text} edit={edit.quote_empty_text} />}

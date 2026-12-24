@@ -1,4 +1,5 @@
 import { getEmDashCollection, getEmDashEntry } from "emdash";
+import type { PanelSeo } from "../lib/seo";
 import { edits, list, text, type Data } from "./catalogue";
 import { type EditAttr, mediaAlt, mediaSrc } from "./defaults";
 import type { BlogCategory, ResourceView } from "./resource-links";
@@ -41,6 +42,10 @@ export type ResourceDetail = ResourceView & {
   materials: { name: string; coatingMass: string; warranty: string }[];
   images: { url: string; alt: string }[];
   draft: boolean;
+  author: string;
+  publishedOn: string;
+  updatedOn: string;
+  sources: string[];
 };
 
 /** Null when there is no resource a visitor (or this preview) may see. */
@@ -59,9 +64,14 @@ export async function loadResource(slug: string) {
     materials: list(data.materials).map((m) => ({ name: text(m.name), coatingMass: text(m.coating_mass), warranty: text(m.warranty) })),
     images: list<{ image?: unknown }>(data.images).map((row) => ({ url: mediaSrc(row.image, ""), alt: mediaAlt(row.image, base.title) })).filter((image) => image.url),
     draft: data.status !== "published",
+    author: text(data.author_name).trim(),
+    publishedOn: text(data.published_on).trim(),
+    updatedOn: text(data.updated_on).trim(),
+    sources: text(data.sources).split("\n").map((line) => line.trim()).filter(Boolean),
   };
   return {
     resource,
+    panel: data.seo as PanelSeo | undefined,
     seo: { title: text(data.seo_title) || base.title, description: text(data.seo_description) || base.excerpt || undefined },
     edit: edits(entry.edit, RESOURCE_EDITS),
   };

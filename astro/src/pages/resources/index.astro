@@ -12,6 +12,6 @@ const destinations: Record<string, string> = { catalogue: "/catalogues", materia
 if (Object.hasOwn(destinations, type)) return Astro.redirect(destinations[type], 307);
 const [resources, site, banner] = await Promise.all([loadResources(), loadSite(), loadBanner("resources")]);
 ---
-<Base title={banner.content.seo_title} description={banner.content.seo_description}>
+<Base title={banner.content.seo_title} description={banner.content.seo_description} seo={banner.panel} summary={[`${banner.content.title}. ${banner.content.intro}`]}>
   <ResourceRoot client:load site={site} pathname={Astro.url.pathname} page="listing" kind="resources" resources={resources}  banner={banner} />
 </Base>

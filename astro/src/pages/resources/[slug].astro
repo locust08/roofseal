@@ -14,6 +14,6 @@ const preview = Astro.url.searchParams.has("_preview");
 if (canonical !== `/resources/${resource.slug}`) return Astro.redirect(preview ? canonical + Astro.url.search : canonical, preview ? 307 : 308);
 const site = await loadSite();
 ---
-<Base title={found.seo.title} description={found.seo.description}>
+<Base title={found.seo.title} description={found.seo.description} seo={found.panel} summary={[resource.excerpt, resource.title]} image={resource.cover}>
   <ResourceRoot client:load site={site} pathname={Astro.url.pathname} page="detail" resource={resource} edit={found.edit} />
 </Base>

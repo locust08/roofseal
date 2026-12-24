@@ -17,6 +17,7 @@ import {
 } from 'react';
 import './CardSwap.css';
 import { stackBounds, projectCardPose, type Bounds } from './card-swap-geometry';
+import { Img } from "../../shared/Img";
 
 // Adapted from React Bits CardSwap (David Haz, 2026).
 // https://github.com/DavidHDev/react-bits/tree/main/src/ts-default/Components/CardSwap
@@ -209,7 +210,7 @@ const ItemCard = ({ item }: { item: CardSwapItem }) => (
       )}
       {item.image && (
         <div className="roofseal-card-swap-media">
-          <img src={item.image} alt={item.alt ?? item.title ?? ''} draggable={false} />
+          <Img src={item.image} alt={item.alt ?? item.title ?? ''} draggable={false} />
         </div>
       )}
     </div>

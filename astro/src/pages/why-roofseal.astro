@@ -7,6 +7,6 @@ import { loadWhy } from "../content/why";
 
 const [site, page] = await Promise.all([loadSite(), loadWhy()]);
 ---
-<Base title={page.content.seo_title} description={page.content.seo_description}>
+<Base title={page.content.seo_title} description={page.content.seo_description} seo={page.panel} summary={[page.content.intro_text]}>
   <WhyRoot client:load site={site} pathname={Astro.url.pathname} page={page} />
 </Base>

@@ -5,6 +5,7 @@ import { Breadcrumbs, Cta, Icon } from "../shared/ui";
 import type { DetailProps } from "./BlogArticle";
 import { RichText } from "./RichText";
 import styles from "./detail.module.css";
+import { Img } from "../shared/Img";
 
 export function ResourceDetailPage({ site, resource, edit }: DetailProps & { site: Site }) {
   const { files, materials, images } = resource;
@@ -20,7 +21,7 @@ export function ResourceDetailPage({ site, resource, edit }: DetailProps & { sit
         <thead><tr><th>Material</th><th>Coating mass</th><th>Warranty against perforation by corrosion</th></tr></thead>
         <tbody>{materials.map((material, i) => <tr key={i}><th>{material.name}</th><td>{material.coatingMass}</td><td>{material.warranty}</td></tr>)}</tbody>
       </table></div>}
-      {images.length > 0 && <div className={styles.gallery}>{images.map((image) => <a href={image.url} target="_blank" rel="noreferrer" key={image.url}><img src={image.url} alt={image.alt} /></a>)}</div>}
+      {images.length > 0 && <div className={styles.gallery}>{images.map((image) => <a href={image.url} target="_blank" rel="noreferrer" key={image.url}><Img src={image.url} alt={image.alt} /></a>)}</div>}
     </article>
     <Cta site={site} />
   </main>;

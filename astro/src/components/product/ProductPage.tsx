@@ -7,6 +7,7 @@ import { isEditing, Plain, Raw } from "../shared/Text";
 import { Breadcrumbs, DiagonalButton, Icon } from "../shared/ui";
 import { ProductInformation } from "./ProductInformation";
 import styles from "./product.module.css";
+import { Img } from "../shared/Img";
 
 export function ProductPage({ product, related, edit }: { product: ProductView; related: ProductCardView[]; edit: ProductEdit }) {
   const [selected, setSelected] = useState(0);
@@ -23,11 +24,11 @@ export function ProductPage({ product, related, edit }: { product: ProductView; 
               <Icon name="chevron-left" /> Back
             </a>
             <div className={styles.largeImage} {...edit.gallery}>
-              {images.length ? <img src={images[selected]?.url || images[0].url} alt={images[selected]?.alt || product.title} /> : <div className={styles.pendingImage}>Product image awaiting approval</div>}
+              {images.length ? <Img priority sizes="(max-width: 900px) 100vw, 50vw" src={images[selected]?.url || images[0].url} alt={images[selected]?.alt || product.title} /> : <div className={styles.pendingImage}>Product image awaiting approval</div>}
             </div>
             <div className={styles.thumbnails}>
               {images.map((image, i) => <button key={`${image.url}-${i}`} aria-label={`View ${image.alt || `image ${i + 1}`}`} aria-pressed={selected === i} onClick={() => setSelected(i)}>
-                <img src={image.url} alt="" />
+                <Img src={image.url} alt={image.alt} />
               </button>)}
             </div>
           </div>
@@ -51,14 +52,14 @@ export function ProductPage({ product, related, edit }: { product: ProductView; 
       </section>
       <ProductInformation more={product.more} application={product.applicationInformation} edit={edit} />
       {related.length > 0 && <section className={styles.recommendations}>
-        <img className={styles.topCut} src={asset("28318:4405", "imgSectionBackground1")} alt="" />
+        <Img className={styles.topCut} src={asset("28318:4405", "imgSectionBackground1")} alt="" />
         <div className="narrow">
           <BlurHeading>You Might Also Like</BlurHeading>
           <div className={styles.cards}>{related.map((item) => <a data-fade key={item.id} className={styles.card} href={item.href}>
-            {item.image && <img src={item.image} alt={item.title} />}<div><p>{item.category}</p><h3>{item.title}</h3></div>
+            {item.image && <Img sizes="(max-width: 700px) 100vw, 33vw" src={item.image} alt={item.title} />}<div><p>{item.category}</p><h3>{item.title}</h3></div>
           </a>)}</div>
         </div>
-        <img className={styles.bottomCut} src={asset("28318:4405", "imgSectionBackground")} alt="" />
+        <Img className={styles.bottomCut} src={asset("28318:4405", "imgSectionBackground")} alt="" />
       </section>}
     </main>
   );
